@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-29T07:34:00Z",
+  "generated": "2026-11-29T20:36:31Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 15915,
-    "activeWeeks": 51,
+    "total": 15952,
+    "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
       {
@@ -54,16 +54,16 @@
       },
       {
         "month": "2026-11",
-        "total": 2320
+        "total": 2357
       }
     ]
   },
-  "streakDays": 9,
+  "streakDays": 10,
   "totals": {
-    "contributions": 20799,
+    "contributions": 20836,
     "private": 85,
-    "commits": 16361,
-    "pullRequests": 3595,
+    "commits": 16394,
+    "pullRequests": 3598,
     "reviews": 92,
     "repositories": 44,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 15438,
+      "total": 15475,
       "private": 0,
-      "commits": 11396,
-      "prs": 3390,
+      "commits": 11429,
+      "prs": 3393,
       "reviews": 60
     }
   ],
@@ -517,8 +517,8 @@
     },
     {
       "month": "2026-11",
-      "total": 2320,
-      "commits": 1635
+      "total": 2357,
+      "commits": 1668
     }
   ],
   "days": [
@@ -2134,13 +2134,18 @@
     },
     {
       "date": "2026-11-27",
-      "total": 82,
-      "commits": 39
+      "total": 86,
+      "commits": 43
     },
     {
       "date": "2026-11-28",
-      "total": 67,
-      "commits": 45
+      "total": 77,
+      "commits": 55
+    },
+    {
+      "date": "2026-11-29",
+      "total": 23,
+      "commits": 19
     }
   ],
   "languages": [
@@ -2165,21 +2170,21 @@
       "share": 1.4
     },
     {
-      "name": "Dart",
+      "name": "Astro",
       "share": 1.4
     }
   ],
   "lastPush": {
-    "at": "2026-11-28T20:11:49Z",
-    "repo": "will-break-it",
-    "url": "https://github.com/will-break-it/will-break-it",
-    "private": false
+    "at": "2026-11-29T19:53:55Z",
+    "repo": null,
+    "url": null,
+    "private": true
   },
   "recentPublic": [
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-11-28T20:11:49Z",
+      "pushedAt": "2026-11-29T07:35:44Z",
       "language": "JavaScript"
     },
     {
