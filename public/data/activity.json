@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-08T02:07:29Z",
+  "generated": "2026-12-08T18:36:18Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 17117,
+    "total": 17300,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,18 +54,18 @@
       },
       {
         "month": "2026-12",
-        "total": 1052
+        "total": 1235
       }
     ]
   },
-  "streakDays": 18,
+  "streakDays": 19,
   "totals": {
-    "contributions": 22238,
+    "contributions": 22421,
     "private": 85,
-    "commits": 17478,
-    "pullRequests": 3871,
-    "reviews": 107,
-    "repositories": 46,
+    "commits": 17592,
+    "pullRequests": 3927,
+    "reviews": 112,
+    "repositories": 47,
     "publicRepositories": 11
   },
   "years": [
@@ -167,11 +167,11 @@
     },
     {
       "year": 2026,
-      "total": 16877,
+      "total": 17060,
       "private": 0,
-      "commits": 12513,
-      "prs": 3666,
-      "reviews": 75
+      "commits": 12627,
+      "prs": 3722,
+      "reviews": 80
     }
   ],
   "monthly": [
@@ -522,8 +522,8 @@
     },
     {
       "month": "2026-12",
-      "total": 1052,
-      "commits": 766
+      "total": 1235,
+      "commits": 880
     }
   ],
   "days": [
@@ -2124,8 +2124,8 @@
     },
     {
       "date": "2026-12-04",
-      "total": 160,
-      "commits": 109
+      "total": 161,
+      "commits": 110
     },
     {
       "date": "2026-12-05",
@@ -2139,22 +2139,27 @@
     },
     {
       "date": "2026-12-07",
-      "total": 185,
-      "commits": 119
+      "total": 201,
+      "commits": 136
+    },
+    {
+      "date": "2026-12-08",
+      "total": 166,
+      "commits": 96
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "share": 68.7
+      "share": 68.8
     },
     {
       "name": "PLpgSQL",
-      "share": 9.8
+      "share": 9.9
     },
     {
       "name": "HTML",
-      "share": 9.6
+      "share": 9.5
     },
     {
       "name": "JavaScript",
@@ -2162,7 +2167,7 @@
     },
     {
       "name": "Astro",
-      "share": 1.5
+      "share": 1.6
     },
     {
       "name": "CSS",
@@ -2170,7 +2175,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-07T20:03:44Z",
+    "at": "2026-12-08T18:36:58Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2179,7 +2184,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-07T08:22:57Z",
+      "pushedAt": "2026-12-08T02:09:19Z",
       "language": "JavaScript"
     },
     {
