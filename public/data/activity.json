@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-09T11:31:55Z",
+  "generated": "2026-12-10T03:11:05Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 17348,
+    "total": 17530,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,17 +54,17 @@
       },
       {
         "month": "2026-12",
-        "total": 1294
+        "total": 1478
       }
     ]
   },
   "streakDays": 20,
   "totals": {
-    "contributions": 22480,
+    "contributions": 22664,
     "private": 85,
-    "commits": 17627,
-    "pullRequests": 3948,
-    "reviews": 112,
+    "commits": 17747,
+    "pullRequests": 3981,
+    "reviews": 115,
     "repositories": 47,
     "publicRepositories": 11
   },
@@ -167,11 +167,11 @@
     },
     {
       "year": 2026,
-      "total": 17119,
+      "total": 17303,
       "private": 0,
-      "commits": 12662,
-      "prs": 3743,
-      "reviews": 80
+      "commits": 12782,
+      "prs": 3776,
+      "reviews": 83
     }
   ],
   "monthly": [
@@ -522,16 +522,11 @@
     },
     {
       "month": "2026-12",
-      "total": 1294,
-      "commits": 915
+      "total": 1478,
+      "commits": 1035
     }
   ],
   "days": [
-    {
-      "date": "2025-11-09",
-      "total": 68,
-      "commits": 66
-    },
     {
       "date": "2025-11-10",
       "total": 97,
@@ -2139,13 +2134,13 @@
     },
     {
       "date": "2026-12-08",
-      "total": 211,
-      "commits": 125
+      "total": 222,
+      "commits": 136
     },
     {
       "date": "2026-12-09",
-      "total": 12,
-      "commits": 4
+      "total": 185,
+      "commits": 113
     }
   ],
   "languages": [
@@ -2159,11 +2154,11 @@
     },
     {
       "name": "HTML",
-      "share": 9.5
+      "share": 9.4
     },
     {
       "name": "JavaScript",
-      "share": 2.4
+      "share": 2.3
     },
     {
       "name": "Astro",
@@ -2175,7 +2170,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-09T11:27:39Z",
+    "at": "2026-12-10T00:04:34Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2184,7 +2179,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-08T18:38:07Z",
+      "pushedAt": "2026-12-09T11:33:47Z",
       "language": "JavaScript"
     },
     {
