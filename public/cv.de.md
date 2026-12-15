@@ -135,9 +135,9 @@ Plattformübergreifende Anwendung mit Ende-zu-Ende-Verschlüsselung und ausgefei
 
 ### Pagebase – Freelance-Entwicklungsagentur
 
-Gründer · 2024 – Heute
+Gründer · 2024 – 2026
 
-Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baut.
+Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baute. Im Dezember 2026 eingestellt; die Arbeit läuft unter meinem eigenen Namen weiter.
 
 - **Stack:** Supabase, PostgreSQL, React/React Native, Edge Functions, CI/CD
 
@@ -189,4 +189,4 @@ Betrieb von Cardano-Consensus-Nodes zur Netzwerk-Dezentralisierung.
 
 ---
 
-Stand: 2026-11-18
+Stand: 2026-12-15

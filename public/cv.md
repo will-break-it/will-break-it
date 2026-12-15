@@ -135,9 +135,9 @@ Cross-platform application with end-to-end encryption and sophisticated AI proce
 
 ### Pagebase – Freelance Development Agency
 
-Founder · 2024 – Present
+Founder · 2024 – 2026
 
-Berlin-based agency building Supabase/PostgreSQL backends, web and mobile apps, and AI automation.
+Berlin-based agency that built Supabase/PostgreSQL backends, web and mobile apps, and AI automation. Retired in December 2026; the work continues under my own name.
 
 - **Stack:** Supabase, PostgreSQL, React/React Native, edge functions, CI/CD
 
@@ -189,4 +189,4 @@ Operated Cardano consensus nodes contributing to network decentralization.
 
 ---
 
-Last updated: 2026-11-18
+Last updated: 2026-12-15

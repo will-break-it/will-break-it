@@ -207,11 +207,12 @@
     },
     {
       "name": "Pagebase – Freelance Development Agency",
-      "description": "Berlin-based agency building Supabase/PostgreSQL backends, web and mobile apps, and AI automation.",
+      "description": "Berlin-based agency that built Supabase/PostgreSQL backends, web and mobile apps, and AI automation. Retired in December 2026; the work continues under my own name.",
       "highlights": [
         "Stack: Supabase, PostgreSQL, React/React Native, edge functions, CI/CD"
       ],
       "startDate": "2024",
+      "endDate": "2026",
       "roles": [
         "Founder"
       ]
@@ -357,7 +358,7 @@
   "meta": {
     "canonical": "https://williwolff.com/cv.json",
     "version": "v1.0.0",
-    "lastModified": "2026-11-18",
+    "lastModified": "2026-12-15",
     "language": "en"
   }
 }

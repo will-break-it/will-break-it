@@ -949,6 +949,10 @@ test('the retired studio is not offered as a live one, and running dates are wor
         assert.doesNotMatch(file(name), /https:\/\/pagebase\.dev/, name + ' still links to pagebase.dev');
     }
     assert.doesNotMatch(file('/'), /"@id":"https:\/\/williwolff\.com\/#pagebase"/);
+    // Not counted or badged as live, and the CV text agrees with the site.
+    const stats = JSON.parse(file('/data/stats.json'));
+    assert.notEqual(stats.projects.find(project => project.card === 'p-pagebase').status, 'live');
+    for (const name of ['/cv.md', '/cv.de.md']) assert.match(file(name), /Pagebase[^\n]*\n[^\n]*2024 – 2026|Pagebase[\s\S]{0,200}2024 – 2026/, name);
     assert.doesNotMatch(file('/'), /\{\{since:/);
     assert.match(file('/'), /\d+ yrs?(?: \d+ mo)? · Remote · Contract · Nov 2021 – Present/);
     assert.match(file('/de/'), /\d+ Jahre?(?:, \d+ Monate?)? · Remote · Auf Vertragsbasis · Nov\. 2021 – heute/);

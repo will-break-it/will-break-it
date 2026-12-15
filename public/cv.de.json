@@ -207,11 +207,12 @@
     },
     {
       "name": "Pagebase – Freelance-Entwicklungsagentur",
-      "description": "Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baut.",
+      "description": "Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baute. Im Dezember 2026 eingestellt; die Arbeit läuft unter meinem eigenen Namen weiter.",
       "highlights": [
         "Stack: Supabase, PostgreSQL, React/React Native, Edge Functions, CI/CD"
       ],
       "startDate": "2024",
+      "endDate": "2026",
       "roles": [
         "Gründer"
       ]
@@ -357,7 +358,7 @@
   "meta": {
     "canonical": "https://williwolff.com/cv.de.json",
     "version": "v1.0.0",
-    "lastModified": "2026-11-18",
+    "lastModified": "2026-12-15",
     "language": "de"
   }
 }
