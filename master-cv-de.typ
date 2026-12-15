@@ -160,8 +160,8 @@ Software Engineer mit über 10 Jahren Erfahrung, von Enterprise (Deloitte) über
   #b[*Traction:* 5k+ Notizen, 200+ Nutzer, 70% wöchentliche Retention; ausgeliefert im App Store und bei Google Play]
 ]
 
-#exp("Pagebase – Freelance-Entwicklungsagentur", "2024 – Heute", "Gründer")[
-  Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baut.
+#exp("Pagebase – Freelance-Entwicklungsagentur", "2024 – 2026", "Gründer")[
+  Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baute. Im Dezember 2026 eingestellt; die Arbeit läuft unter meinem eigenen Namen weiter.
   #v(2pt)
   #b[*Stack:* Supabase, PostgreSQL, React/React Native, Edge Functions, CI/CD]
 ]

@@ -160,8 +160,8 @@ Software engineer with 10+ years across enterprise (Deloitte), blockchain infras
   #b[*Traction:* 5k+ notes, 200+ users, 70% weekly retention; shipped to App Store and Google Play]
 ]
 
-#exp("Pagebase – Freelance Development Agency", "2024 – Present", "Founder")[
-  Berlin-based agency building Supabase/PostgreSQL backends, web and mobile apps, and AI automation.
+#exp("Pagebase – Freelance Development Agency", "2024 – 2026", "Founder")[
+  Berlin-based agency that built Supabase/PostgreSQL backends, web and mobile apps, and AI automation. Retired in December 2026; the work continues under my own name.
   #v(2pt)
   #b[*Stack:* Supabase, PostgreSQL, React/React Native, edge functions, CI/CD]
 ]
