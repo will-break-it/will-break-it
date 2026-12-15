@@ -4,7 +4,7 @@ title: "Websites, Buchungssysteme und Mobile-Apps"
 description: "Freelancer in Berlin für Websites, Buchungssysteme und Mobile-Apps: React Native, natives iOS und Android, Supabase, PostgreSQL. Vom Prototyp bis zum Release."
 lead: "Von der Unternehmenswebsite mit Online-Buchung bis zur App im App Store: React Native, natives iOS und Android, Backends mit Supabase und PostgreSQL. Eine Person, die ein Produkt von der Idee bis zum Release bringt."
 order: 4
-updated: 2026-11-21
+updated: 2026-12-15
 brief: web_mobile
 related: [alwayssandy]
 facts:
@@ -14,8 +14,6 @@ proof:
     href: "https://alwayssandy.com"
   - label: "Hausnummer, ein Screening-Tool für Immobilien auf Cloudflare Workers"
     href: "https://hausnummer.pages.dev/"
-  - label: "Pagebase, mein Studio für Kunden-Websites und Apps"
-    href: "https://pagebase.dev"
 ---
 
 ## Was ich übernehme
@@ -38,7 +36,7 @@ Ich baue früh eine erste lauffähige Version und gebe sie Nutzern in die Hand. 
 - **Drip Dropz.** Ein NFT-Marktplatz auf Cardano mit mehr als 10.000 Listings und erstem Umsatz innerhalb von 48 Stunden nach dem Start.
 - **CityXcape.** Als Mitgründer und CTO habe ich die native iOS-App und das Backend vom Konzept bis zum Start im App Store gebaut.
 - **Underwater Journeys.** Website und Buchungssystem für ein Tauchcenter auf Zypern, mobile-first gebaut.
-- **Kunden-Websites über Pagebase.** Portfolio-, Buchungs- und Unternehmensseiten für kleine Unternehmen und Selbstständige, zum Festpreis.
+- **Kunden-Websites.** Portfolio-, Buchungs- und Unternehmensseiten für kleine Unternehmen und Selbstständige, von 2024 bis 2026 unter dem Studionamen Pagebase gebaut.
 
 ## Wann ich gut passe
 
