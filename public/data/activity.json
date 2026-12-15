@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-14T14:16:20Z",
+  "generated": "2026-12-15T13:59:27Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 17973,
+    "total": 18170,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,17 +54,17 @@
       },
       {
         "month": "2026-12",
-        "total": 1940
+        "total": 2137
       }
     ]
   },
-  "streakDays": 25,
+  "streakDays": 26,
   "totals": {
-    "contributions": 23126,
+    "contributions": 23323,
     "private": 85,
-    "commits": 18099,
-    "pullRequests": 4070,
-    "reviews": 130,
+    "commits": 18256,
+    "pullRequests": 4100,
+    "reviews": 135,
     "repositories": 48,
     "publicRepositories": 11
   },
@@ -167,11 +167,11 @@
     },
     {
       "year": 2026,
-      "total": 17765,
+      "total": 17962,
       "private": 0,
-      "commits": 13134,
-      "prs": 3865,
-      "reviews": 98
+      "commits": 13291,
+      "prs": 3895,
+      "reviews": 103
     }
   ],
   "monthly": [
@@ -522,16 +522,11 @@
     },
     {
       "month": "2026-12",
-      "total": 1940,
-      "commits": 1387
+      "total": 2137,
+      "commits": 1544
     }
   ],
   "days": [
-    {
-      "date": "2025-11-14",
-      "total": 30,
-      "commits": 30
-    },
     {
       "date": "2025-11-15",
       "total": 20,
@@ -2134,8 +2129,8 @@
     },
     {
       "date": "2026-12-11",
-      "total": 149,
-      "commits": 106
+      "total": 153,
+      "commits": 110
     },
     {
       "date": "2026-12-12",
@@ -2144,13 +2139,18 @@
     },
     {
       "date": "2026-12-13",
-      "total": 49,
-      "commits": 42
+      "total": 50,
+      "commits": 43
     },
     {
       "date": "2026-12-14",
-      "total": 37,
-      "commits": 24
+      "total": 178,
+      "commits": 148
+    },
+    {
+      "date": "2026-12-15",
+      "total": 51,
+      "commits": 28
     }
   ],
   "languages": [
@@ -2160,11 +2160,11 @@
     },
     {
       "name": "PLpgSQL",
-      "share": 10.1
+      "share": 10.3
     },
     {
       "name": "HTML",
-      "share": 9.3
+      "share": 9.2
     },
     {
       "name": "JavaScript",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-14T14:05:07Z",
+    "at": "2026-12-15T13:58:42Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-13T21:46:39Z",
+      "pushedAt": "2026-12-14T14:18:04Z",
       "language": "JavaScript"
     },
     {
