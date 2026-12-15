@@ -4,7 +4,7 @@ title: "Websites, booking systems and mobile apps"
 description: "Freelance engineer in Berlin for websites, booking systems and mobile apps: React Native, native iOS and Android, Supabase, PostgreSQL. Prototype to release."
 lead: "From a business website with online booking to an app in the app store: React Native, native iOS and Android, and backends on Supabase and PostgreSQL. One person who can take a product from idea to release."
 order: 4
-updated: 2026-11-21
+updated: 2026-12-15
 brief: web_mobile
 related: [alwayssandy]
 facts:
@@ -14,8 +14,6 @@ proof:
     href: "https://alwayssandy.com"
   - label: "Hausnummer, a property screening tool on Cloudflare Workers"
     href: "https://hausnummer.pages.dev/"
-  - label: "Pagebase, my studio for client websites and apps"
-    href: "https://pagebase.dev"
 ---
 
 ## What I take on
@@ -38,7 +36,7 @@ I build a rough working version early and put it in front of users. What they do
 - **Drip Dropz.** An NFT marketplace on Cardano with more than 10,000 listings and first revenue within 48 hours of launch.
 - **CityXcape.** As co-founder and CTO I built the native iOS app and the backend from concept to App Store launch.
 - **Underwater Journeys.** Website and booking system for a dive center in Cyprus, built mobile-first.
-- **Client websites through Pagebase.** Portfolio, booking and business sites for small companies and freelancers, at a fixed price.
+- **Client websites.** Portfolio, booking and business sites for small companies and freelancers, built from 2024 to 2026 under the studio name Pagebase.
 
 ## When I am a good fit
 

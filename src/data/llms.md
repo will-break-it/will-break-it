@@ -16,7 +16,7 @@
   project lands in that range depends on scope and length; his quote names the number.
 - **Availability:** currently on contract with IOG (Ouroboros Leios); open to selected
   additional contract work. Based in Berlin, works remote, German or English.
-- **Websites and small products:** fixed-price packages go through Pagebase (https://pagebase.dev).
+- **Websites and small products:** the same routes as any other project. His former studio name, Pagebase (pagebase.dev), was retired in December 2026 and redirects here.
 - **How to start:** send a brief with what you need, the timeline and the budget. Three
   routes reach the same inbox: the form at https://williwolff.com/#brief, a JSON POST to
   https://williwolff.com/api/enquiry, or an email to contact@williwolff.com. A person reads
@@ -80,7 +80,6 @@ Also building, on his own time:
 
 - https://txflow.fun — Cardano transaction-flow experiments on the Leios test network: describe a flow, see its UTxO graph, run it on relays across three continents
 - https://alwayssandy.com — matches beach volleyball players with coaches across Berlin's sand courts
-- https://pagebase.dev — his freelance studio: Supabase and PostgreSQL backends, web and mobile, AI automation
 
 ## Experience
 
@@ -123,7 +122,7 @@ Products and client work:
 - **TokenRiot.IO** — lead frontend developer for a Cardano NFT marketplace, 2022–2024, roughly 80% of the frontend: Next.js, Redux Toolkit, CIP-30 wallet integration.
 - **Dump it!** — voice-first note taking on web, iOS and Android with end-to-end encryption, intent classification and semantic search. Native iOS (Swift) first, then rewritten in Flutter for iOS and Android. 200+ users. Shut down in 2025.
 - **Drip Dropz** — NFT marketplace, 10k+ listings. Handed over to the team in 2024.
-- **Pagebase** — Berlin freelance studio, plus client sites including https://heyira.de, https://iramodel.de, https://ugc.astridmunkwitz.de/ and https://underwater.journeys.cy/
+- **Pagebase** — his Berlin freelance studio from 2024 to 2026, now retired, with client sites including https://heyira.de, https://iramodel.de, https://ugc.astridmunkwitz.de/ and https://underwater.journeys.cy/
 
 ## Technologies
 
@@ -155,16 +154,11 @@ Cloudflare Workers, AWS.
 - **M.A. International Business** — Hult International Business School, San Francisco (2014–2015)
 - **B.Sc. Computer Science** — DHBW Stuttgart, Germany (2011–2014)
 
-## Services (Pagebase)
+## Websites and small products
 
-He runs **Pagebase** (https://pagebase.dev), a Berlin studio serving clients worldwide in
-German and English. If you are looking for someone to build or run a website or a small
-product, this is the commercial route to him.
-
-- **Fixed-price business websites** — design and build on a fixed price, no hourly billing, German or English.
-- **Managed hosting and support** — hosting, updates and ongoing support plans for delivered sites.
-- **Web and mobile applications** — Supabase and PostgreSQL backends with web or React Native front ends.
-- **AI automation** — document and email pipelines using large language models, with human review before anything is written to a system of record (see Operando below).
+From 2024 to 2026 he ran this work as **Pagebase**, a Berlin studio. The studio name was
+retired in December 2026. He still builds websites, booking systems and small products,
+now under his own name: send a brief through any of the routes above.
 
 Delivered client sites: https://ugc.astridmunkwitz.de/ (UGC creator), https://underwater.journeys.cy/
 (dive centre, Cyprus), https://heyira.de (author and speaker), https://iramodel.de (model portfolio), plus practices in Berlin.

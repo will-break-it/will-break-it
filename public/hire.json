@@ -35,7 +35,6 @@
     "data_and_infrastructure": ["PostgreSQL", "Supabase", "Redis", "Docker", "Terraform", "Ansible", "GitHub Actions", "Cloudflare Workers", "AWS"],
     "distributed_systems": ["Cardano (eUTxO)", "Plutus", "consensus protocols", "CQRS", "event sourcing", "formal verification"]
   },
-  "fixed_price_websites": "https://pagebase.dev",
   "contact": {
     "email": "contact@williwolff.com",
     "enquiry": {
@@ -59,5 +58,5 @@
     }
   },
   "profile": "https://williwolff.com/llms.txt",
-  "updated": "2026-11-21"
+  "updated": "2026-12-15"
 }

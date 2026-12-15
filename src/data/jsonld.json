@@ -169,11 +169,6 @@
           "contentType": "application/json"
         }
       },
-      "founder": [
-        {
-          "@id": "https://williwolff.com/#pagebase"
-        }
-      ],
       "sameAs": [
         "https://github.com/will-break-it",
         "https://linkedin.com/in/wwolff",
@@ -241,76 +236,6 @@
           "url": "https://williwolff.com/cv.de.json",
           "encodingFormat": "application/json",
           "inLanguage": "de"
-        }
-      ]
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://williwolff.com/#pagebase",
-      "name": "Pagebase",
-      "url": "https://pagebase.dev",
-      "description": "Fixed-price website packages, managed hosting and optional support plans for small businesses and independent professionals. Berlin-based, working with clients worldwide.",
-      "founder": {
-        "@id": "https://williwolff.com/#willi"
-      },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Worldwide"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Berlin",
-        "addressCountry": "DE"
-      },
-      "availableLanguage": [
-        "de",
-        "en"
-      ],
-      "knowsAbout": [
-        "Web development",
-        "Website design",
-        "Managed hosting",
-        "Astro",
-        "Supabase",
-        "PostgreSQL",
-        "React",
-        "React Native",
-        "Cloudflare Workers",
-        "AI automation",
-        "Internationalisation"
-      ],
-      "makesOffer": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Fixed-price business websites",
-            "description": "Design and build of a business website on a fixed price, in German or English."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Managed hosting and support",
-            "description": "Hosting, updates and ongoing support plans for delivered sites."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Web and mobile application development",
-            "description": "Supabase and PostgreSQL backends with web or React Native front ends."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "AI automation",
-            "description": "Document and email pipelines using large language models, with human review before anything is written to a system of record."
-          }
         }
       ]
     },

@@ -6,6 +6,8 @@ import Footer from './Footer.astro';
 import { type Lang, HOME, ORIGIN, home, T } from '../lib/site';
 import { localize } from '../lib/localize';
 import graph from '../data/jsonld.json';
+import hire from '../../public/hire.json';
+import { entries } from '../lib/content';
 
 import lead from '../partials/home/lead.html?raw';
 import work from '../partials/home/work.html?raw';
@@ -32,6 +34,9 @@ const SECTION_NAMES: Record<Lang, Record<string, string>> = {
     },
 };
 
+// The page changes whenever its content or the terms change; say so in the structured data.
+const lastChange = entries.map(e => e.updated).concat(hire.updated).sort().at(-1)!;
+
 // One graph for both languages; only the page node differs.
 const jsonld = structuredClone(graph) as { '@graph': Record<string, unknown>[] };
 for (const node of jsonld['@graph']) {
@@ -40,6 +45,7 @@ for (const node of jsonld['@graph']) {
         node['@id'] = `${ORIGIN}${paths[lang]}#page`;
         node.name = meta.title;
         node.inLanguage = lang;
+        node.dateModified = lastChange;
         // The sections are anchors on this page, under this page's headings.
         for (const part of (node.hasPart ?? []) as { name: string; url: string }[]) {
             const id = part.url.split('#')[1];
@@ -48,7 +54,18 @@ for (const node of jsonld['@graph']) {
         }
     }
 }
-const sections = [work, brief, cv, now, projects, experience, technologies, publications];
+// "{{since:2021-11:en}}" in a partial becomes the time since that month, worked out
+// at build time, so a running engagement never shows a stale length.
+function since(html: string) {
+    return html.replace(/\{\{since:(\d{4})-(\d{2}):(en|de)\}\}/g, (_, year, month, language) => {
+        const now = new Date();
+        const months = (now.getUTCFullYear() - Number(year)) * 12 + now.getUTCMonth() + 1 - Number(month);
+        const y = Math.floor(months / 12), m = months % 12;
+        if (language === 'de') return [y && `${y} ${y === 1 ? 'Jahr' : 'Jahre'}`, m && `${m} ${m === 1 ? 'Monat' : 'Monate'}`].filter(Boolean).join(', ');
+        return [y && `${y} ${y === 1 ? 'yr' : 'yrs'}`, m && `${m} mo`].filter(Boolean).join(' ');
+    });
+}
+const sections = [work, brief, cv, now, projects, since(experience), technologies, publications];
 ---
 <Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths} jsonld={jsonld} markdownPath="/llms.txt" onHome>
     <Fragment slot="head">
