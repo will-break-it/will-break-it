@@ -13,6 +13,14 @@ export const home = (lang: Lang) => (lang === 'de' ? '/de/' : '/');
 export const abs = (path: string) => ORIGIN + path;
 export const other = (lang: Lang): Lang => (lang === 'de' ? 'en' : 'de');
 
+// Pages that are not written as content files: the two overviews and the legal pages.
+export const PAGES = {
+    services: { en: '/services/', de: '/de/leistungen/' },
+    work: { en: '/work/', de: '/de/projekte/' },
+    imprint: { en: '/imprint/', de: '/de/impressum/' },
+    privacy: { en: '/privacy/', de: '/de/datenschutz/' },
+} as const;
+
 export const HOME = {
     en: {
         title: 'Willi Wolff – Freelance Software Engineer & Architect, Berlin',
@@ -36,6 +44,9 @@ export const T = {
         switchText: 'DE',
         theme: { toDark: 'Switch to the dark theme', toLight: 'Switch to the light theme' },
         forAgents: 'For agents',
+        legal: { imprint: 'Imprint', privacy: 'Privacy' },
+        allServices: 'All services',
+        allWork: 'All case studies',
         serviceKicker: 'Service',
         workKicker: 'Case study',
         facts: { client: 'Client', role: 'Role', period: 'Period', team: 'Team', stack: 'Stack', result: 'Result' },
@@ -57,6 +68,9 @@ export const T = {
         switchText: 'EN',
         theme: { toDark: 'Zum dunklen Design wechseln', toLight: 'Zum hellen Design wechseln' },
         forAgents: 'Für Agenten',
+        legal: { imprint: 'Impressum', privacy: 'Datenschutz' },
+        allServices: 'Alle Leistungen',
+        allWork: 'Alle Fallstudien',
         serviceKicker: 'Leistung',
         workKicker: 'Fallstudie',
         facts: { client: 'Kunde', role: 'Rolle', period: 'Zeitraum', team: 'Team', stack: 'Stack', result: 'Ergebnis' },

@@ -23,6 +23,10 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 | `src/lib/site.ts` | Shared strings, URLs and the rate (read from `public/hire.json`). |
 | `src/data/llms.md` | The prose of `/llms.txt`. The list of pages is added at build time. |
 | `public/` | Files served as they are: images, CV files, `hire.json`, `openapi.json`, `_headers`. |
+| `src/components/Legal.astro` | Imprint and privacy notice, both languages. Update the privacy notice when the form, the mail route or the analytics change. |
+| `src/components/Overview.astro` | `/services/`, `/work/` and their German twins: lists built from the content files. |
+| `public/_headers` | Caching and security headers. The content policy names the two inline scripts of `Base.astro` by hash; `npm test` prints the new hash when one changes. |
+| `public/_routes.json` | Paths answered without running the Pages Function (static assets). |
 | `functions/`, `lib/` | Cloudflare Pages Functions: the brief endpoint, the MCP server, redirects and Markdown for agents. |
 | `master-cv.typ`, `master-cv-de.typ` | The CV sources. The PDFs in `public/` are compiled from them with Typst. |
 

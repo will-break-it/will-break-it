@@ -1,7 +1,7 @@
 // Every page with its language twin, then the documents and data files.
 import type { APIRoute } from 'astro';
 import { entries, find } from '../lib/content';
-import { abs, home } from '../lib/site';
+import { abs, home, PAGES } from '../lib/site';
 import cv from '../../public/cv.json';
 import hire from '../../public/hire.json';
 
@@ -22,6 +22,7 @@ export const GET: APIRoute = () => {
     const urls = [
         page(homes.en, newest, homes),
         page(homes.de, newest, homes),
+        ...Object.values(PAGES).flatMap(paths => [page(paths.en, newest, paths), page(paths.de, newest, paths)]),
         ...entries.map(e => page(e.path, e.updated, { en: find(e.kind, e.key, 'en').path, de: find(e.kind, e.key, 'de').path })),
         ...['/willi-wolff-cv-en.pdf', '/willi-wolff-cv-de.pdf', '/cv.md', '/cv.de.md', '/cv.json', '/cv.de.json'].map(p => page(p, cvDate)),
         page('/hire.json', hire.updated),

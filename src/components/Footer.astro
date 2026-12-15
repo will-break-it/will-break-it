@@ -1,11 +1,11 @@
 ---
-import { type Lang, T, EMAIL } from '../lib/site';
+import { type Lang, T, EMAIL, PAGES } from '../lib/site';
 interface Props { lang: Lang; markdownPath?: string }
 const { lang, markdownPath } = Astro.props;
 const t = T[lang];
 ---
 <footer class="site-foot">
-    <p><span>Willi Wolff, Berlin</span> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    <p><span>Willi Wolff, Berlin</span> <a href={`mailto:${EMAIL}`}>{EMAIL}</a> <a href={PAGES.imprint[lang]}>{t.legal.imprint}</a> <a href={PAGES.privacy[lang]}>{t.legal.privacy}</a></p>
     <p class="agents-row">
         <strong>{t.forAgents}</strong>
         {markdownPath && <a href={markdownPath}>{t.markdown}</a>}
