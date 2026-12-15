@@ -643,7 +643,7 @@ test('the rate is the same on the page, in llms.txt and in hire.json', () => {
         }
     }
     // The home pages and the service pages each carry the price as structured data.
-    for (const path of pages.filter(p => p === '/' || p === '/de/' || /\/(services|leistungen)\//.test(p))) {
+    for (const path of pages.filter(p => p === '/' || p === '/de/' || /\/(services|leistungen)\/[a-z0-9-]+\/$/.test(p))) {
         const page = file(path);
         assert.match(page, new RegExp('"minPrice":\\s*' + from + '\\b'), path);
         assert.match(page, new RegExp('"maxPrice":\\s*' + to + '\\b'), path);
@@ -681,7 +681,7 @@ test('the technologies recruiters search for are named where they look', () => {
     }
 
     // Every service page carries a Stack line, in the page and in its Markdown twin.
-    const services = readdirSync(join(dist, 'services'));
+    const services = readdirSync(join(dist, 'services')).filter(name => name !== 'index.html');
     assert.equal(services.filter(name => !name.endsWith('.md')).length, 4);
     for (const name of services) {
         const file = name.endsWith('.md') ? join(dist, 'services', name) : join(dist, 'services', name, 'index.html');
@@ -693,7 +693,7 @@ test('every page has its own title, description and link preview image', () => {
     const pages = (function walk(dir) {
         return readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(join(dir, item.name)) : [join(dir, item.name)]);
     })(dist).filter(file => file.endsWith('index.html'));
-    assert.equal(pages.length, 20);
+    assert.equal(pages.length, 28);
     const cards = JSON.parse(readFileSync(join(dist, 'og', 'cards.json'), 'utf8'));
     const lock = JSON.parse(readFileSync(join(root, 'scripts', 'previews.lock.json'), 'utf8'));
     const plain = text => text.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
@@ -704,6 +704,8 @@ test('every page has its own title, description and link preview image', () => {
         const html = readFileSync(file, 'utf8');
         const name = file.slice(dist.length);
         const isHome = /^\/(de\/)?index\.html$/.test(name);
+        // The two overviews and the legal pages have no card of their own; they show the home card of their language.
+        const isPlain = /^\/(services|work|imprint|privacy|de\/(leistungen|projekte|impressum|datenschutz))\/index\.html$/.test(name);
         const title = plain(html.match(/<title>([^<]*)<\/title>/)[1]);
         const description = plain(meta(html, 'description'));
 
@@ -722,13 +724,14 @@ test('every page has its own title, description and link preview image', () => {
         const card = cards.find(entry => 'https://williwolff.com' + entry.image === image);
         assert.ok(card, name + ' shows an image that is not a card: ' + image);
         assert.equal(card.lang, html.match(/<html lang="(\w+)"/)[1], name + ' image language');
-        assert.equal(card.kind === 'home', isHome, name + ' image kind');
+        assert.equal(card.kind === 'home', isHome || isPlain, name + ' image kind');
         assert.equal(plain(meta(html, 'og:image:alt')), card.alt, name);
-        if (!isHome) assert.ok(plain(html).includes(card.title), name + ' card title is the page title');
+        if (!isHome && !isPlain) assert.ok(plain(html).includes(card.title), name + ' card title is the page title');
         assert.equal(meta(html, 'og:type'), card.kind === 'work' ? 'article' : 'website', name);
         if (card.kind === 'work') assert.match(meta(html, 'article:modified_time'), /^\d{4}-\d\d-\d\dT/, name);
 
         for (const [kind, value] of [['title', title], ['description', description], ['image', image]]) {
+            if (kind === 'image' && isPlain) continue;
             assert.ok(!seen[kind].has(value), name + ' shares its ' + kind + ' with ' + seen[kind].get(value));
             seen[kind].set(value, name);
         }
@@ -770,7 +773,7 @@ test('the design holds the rules of the November 2026 audit', () => {
     assert.match(css, /html, body \{ overflow-x: clip; \}/);
 
     // Contrast, worked out from the tokens: the edge of a field 3:1 in both palettes, button
-    // text 4.5:1 in dark. In light Will chose the brand teal for buttons, which is 3.7:1.
+    // text 4.5:1 in both.
     const token = (block, name) => block.match(new RegExp(name + ':\\s*(#[0-9a-f]{6})', 'i'))[1];
     const luminance = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
         .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
@@ -780,7 +783,7 @@ test('the design holds the rules of the November 2026 audit', () => {
     const dark = css.slice(css.indexOf('\n:root[data-theme="dark"] {'));
     for (const [name, palette] of [['light', light], ['dark', dark]]) {
         for (const fill of ['--action', '--action-hover']) {
-            assert.ok(contrast(token(palette, '--brand-ink'), token(palette, fill)) >= (name === 'light' ? 3.7 : 4.5), name + ' button text on ' + fill);
+            assert.ok(contrast(token(palette, '--brand-ink'), token(palette, fill)) >= 4.5, name + ' button text on ' + fill);
         }
         assert.ok(contrast(token(palette, '--field-edge'), token(palette, '--bg')) >= 3, name + ' field edge');
         assert.ok(contrast(token(palette, '--brand'), token(palette, '--bg')) >= 3, name + ' focus ring');
@@ -878,4 +881,78 @@ test('the dark palette is complete and every page carries the switch', () => {
         assert.match(button, page.startsWith('de/') ? /aria-label="Zum dunklen Design wechseln"/ : /aria-label="Switch to the dark theme"/, page);
         assert.match(html, /getElementById\('theme-toggle'\)/, page);
     }
+});
+
+// --- December 2026 review ---------------------------------------------------------
+
+test('the legal pages name the operator, and every page links to them', () => {
+    for (const [path, heading] of [['/imprint/', 'Imprint'], ['/de/impressum/', 'Impressum']]) {
+        const html = file(path);
+        assert.match(html, new RegExp('<h1>' + heading + '</h1>'), path);
+        assert.match(html, /§ 5 DDG/, path);
+        assert.match(html, /DE\d{9}/, path + ' names the VAT identification number');
+        assert.match(html, /\d{5} Berlin/, path + ' names the address');
+    }
+    for (const path of ['/privacy/', '/de/datenschutz/']) {
+        const html = file(path);
+        for (const word of ['Cloudflare', 'Art. 15', 'theme']) assert.ok(html.includes(word), path + ' mentions ' + word);
+    }
+    for (const path of pages) {
+        const html = file(path);
+        const german = path.startsWith('/de/');
+        assert.ok(html.includes(`href="${german ? '/de/impressum/' : '/imprint/'}"`), path + ' links to the imprint');
+        assert.ok(html.includes(`href="${german ? '/de/datenschutz/' : '/privacy/'}"`), path + ' links to the privacy notice');
+    }
+    // The form says what happens to the details, next to the button.
+    assert.match(file('/'), /class="brief-privacy">[^<]*<a href="\/privacy\/">/);
+    assert.match(file('/de/'), /class="brief-privacy">[^<]*<a href="\/de\/datenschutz\/">/);
+});
+
+test('the overviews list every service page and case study', () => {
+    for (const [overview, prefix] of [['/services/', '/services/'], ['/work/', '/work/'], ['/de/leistungen/', '/de/leistungen/'], ['/de/projekte/', '/de/projekte/']]) {
+        const html = file(overview);
+        const listed = subpages.filter(path => path.startsWith(prefix));
+        assert.ok(listed.length >= 4, overview);
+        for (const path of listed) {
+            assert.ok(html.includes(`href="${path}"`), overview + ' does not list ' + path);
+            assert.ok(file(path).includes(`href="${overview}"`), path + ' does not link back to ' + overview);
+        }
+    }
+});
+
+test('the content policy names every script written into a page', async () => {
+    const { createHash } = await import('node:crypto');
+    const headers = readFileSync(join(dist, '_headers'), 'utf8');
+    const policy = headers.match(/Content-Security-Policy: (.*)/)[1];
+    for (const path of pages) {
+        for (const [, attributes, body] of file(path).matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+            if (/\bsrc=/.test(attributes)) { assert.match(attributes, /src="\/js\//, path + ' loads a script from elsewhere'); continue; }
+            if (/application\/ld\+json/.test(attributes)) continue;
+            const hash = "'sha256-" + createHash('sha256').update(body).digest('base64') + "'";
+            assert.ok(policy.includes(hash), path + ' has an inline script the policy does not name: ' + hash);
+        }
+        assert.doesNotMatch(file(path), / on(click|load|error|submit)="/, path + ' has an inline event handler');
+    }
+    for (const part of ["default-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "form-action 'self' mailto:"]) assert.ok(policy.includes(part), part);
+    for (const name of ['Strict-Transport-Security: max-age=', 'X-Frame-Options: DENY', 'Permissions-Policy: ']) assert.ok(headers.includes(name), name);
+    // Static files are answered without running the Function.
+    const routes = JSON.parse(readFileSync(join(dist, '_routes.json'), 'utf8'));
+    assert.deepEqual(routes.include, ['/*']);
+    for (const prefix of ['/_astro/*', '/assets/*', '/og/*', '/js/*', '/data/*']) assert.ok(routes.exclude.includes(prefix), prefix);
+    assert.match(readFileSync(join(dist, '.well-known', 'security.txt'), 'utf8'), /^Contact: mailto:/);
+    const icon = readFileSync(join(dist, 'favicon.ico'));
+    assert.deepEqual([icon.readUInt16LE(0), icon.readUInt16LE(2)], [0, 1], 'favicon.ico is an icon file');
+});
+
+test('the retired studio is not offered as a live one, and running dates are worked out', () => {
+    for (const name of ['/', '/de/', '/llms.txt', '/hire.json', '/services/web-mobile-products/', '/de/leistungen/web-mobile-produkte/']) {
+        assert.doesNotMatch(file(name), /https:\/\/pagebase\.dev/, name + ' still links to pagebase.dev');
+    }
+    assert.doesNotMatch(file('/'), /"@id":"https:\/\/williwolff\.com\/#pagebase"/);
+    assert.doesNotMatch(file('/'), /\{\{since:/);
+    assert.match(file('/'), /\d+ yrs?(?: \d+ mo)? · Remote · Contract · Nov 2021 – Present/);
+    assert.match(file('/de/'), /\d+ Jahre?(?:, \d+ Monate?)? · Remote · Auf Vertragsbasis · Nov\. 2021 – heute/);
+    // Role dates are in the page language.
+    assert.doesNotMatch(file('/de/'), /class="job-date">[^<]*(Present|Oct )/);
+    assert.match(file('/de/'), /class="job-date">Okt\. 2026 – heute</);
 });

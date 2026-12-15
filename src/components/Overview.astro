@@ -1,0 +1,112 @@
+---
+// /services/ and /work/: every service page or case study on one page, so the
+// address a visitor gets by shortening a URL exists, and search engines have a
+// page for the broader question.
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { type Kind, list } from '../lib/content';
+import { type Lang, T, ORIGIN, PERSON_ID, PAGES, abs, home } from '../lib/site';
+
+interface Props { lang: Lang; kind: Kind }
+const { lang, kind } = Astro.props;
+const t = T[lang];
+const isWork = kind === 'work';
+const paths = PAGES[kind];
+const items = list(kind, lang);
+
+const TEXT = {
+    services: {
+        en: {
+            title: 'Freelance software engineering services – Willi Wolff',
+            h1: 'What I take on',
+            description: 'Four kinds of contract work by a freelance software engineer and architect in Berlin: AI agents, distributed systems, enterprise software, web and mobile.',
+            lead: 'Four kinds of contract work, each with a project behind it. Every page says what I take on, how I build it and where I have done it before.',
+        },
+        de: {
+            title: 'Leistungen als freiberuflicher Software Engineer – Willi Wolff',
+            h1: 'Was ich übernehme',
+            description: 'Vier Arten von Projektarbeit eines freiberuflichen Software Engineers in Berlin: KI-Agenten, verteilte Systeme, Enterprise-Software, Web und Mobile.',
+            lead: 'Vier Arten von Projektarbeit, jeweils mit einem Projekt dahinter. Jede Seite sagt, was ich übernehme, wie ich es baue und wo ich es schon gemacht habe.',
+        },
+    },
+    work: {
+        en: {
+            title: 'Case studies: client and product work – Willi Wolff',
+            h1: 'Case studies',
+            description: 'Five case studies by Willi Wolff: an LLM pipeline in production, a wallet re-architecture, a protocol specification, a mainframe migration and a mobile app.',
+            lead: 'Five projects written up around the problem, what I built and what came of it.',
+        },
+        de: {
+            title: 'Fallstudien: Kunden- und Produktarbeit – Willi Wolff',
+            h1: 'Fallstudien',
+            description: 'Fünf Fallstudien von Willi Wolff: eine LLM-Pipeline in Produktion, eine Wallet-Neuarchitektur, eine Protokollspezifikation, eine Migration und eine App.',
+            lead: 'Fünf Projekte, aufgeschrieben entlang des Problems, dessen, was ich gebaut habe, und dessen, was daraus wurde.',
+        },
+    },
+} as const;
+const text = TEXT[kind][lang];
+const page = abs(paths[lang]);
+const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Person', '@id': PERSON_ID, name: 'Willi Wolff', url: `${ORIGIN}/` },
+        {
+            '@type': 'CollectionPage',
+            '@id': `${page}#page`,
+            url: page,
+            name: text.h1,
+            description: text.description,
+            inLanguage: lang,
+            author: { '@id': PERSON_ID },
+            mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: abs(item.path) })),
+            },
+        },
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Willi Wolff', item: abs(home(lang)) },
+                { '@type': 'ListItem', position: 2, name: text.h1, item: page },
+            ],
+        },
+    ],
+};
+---
+<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld}>
+    <main class="page" id="top">
+        <div class="content">
+            <article class="article">
+                <nav class="article-crumb" aria-label={lang === 'de' ? 'Pfad' : 'Breadcrumb'}>
+                    <a href={`${home(lang)}#work`}>{t.back}</a>
+                </nav>
+                <header class="article-head">
+                    <h1>{text.h1}</h1>
+                    <p class="article-lead">{text.lead}</p>
+                </header>
+                <ul class="overview-list">
+                    {items.map(item => (
+                        <li>
+                            <h2><a href={item.path}>{item.title}</a></h2>
+                            <p>{item.description}</p>
+                            {(isWork ? item.facts.result : item.facts.stack) && <p class="overview-fact">{isWork ? item.facts.result : item.facts.stack}</p>}
+                        </li>
+                    ))}
+                </ul>
+                <section class="article-cta" aria-labelledby="cta-title">
+                    <h2 id="cta-title">{t.similar}</h2>
+                    <p>{t.similarText}</p>
+                    <div class="article-actions">
+                        <a class="btn btn-primary btn-lg" href={`${home(lang)}#brief`}>{t.sendBrief}</a>
+                        <a class="btn btn-lg" href={`/willi-wolff-cv-${lang}.pdf`} download>CV (PDF)</a>
+                    </div>
+                </section>
+                <div class="side-list" style="margin-top: var(--s-7)">
+                    <h2 class="list-head">{isWork ? t.allServices : t.allWork}</h2>
+                    <ul>{list(isWork ? 'services' : 'work', lang).map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
+                </div>
+            </article>
+            <Footer lang={lang} />
+        </div>
+    </main>
+</Base>

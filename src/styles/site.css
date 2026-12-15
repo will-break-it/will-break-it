@@ -31,10 +31,10 @@
     --brand: #0d9488;
     --brand-strong: #0f766e;
     --brand-ink: #ffffff;
-    /* Filled buttons: the brand colour. White on it is 3.7:1 in the light palette;
-       Will saw the deeper shade that passes 4.5:1 and chose this one (Nov 2026). */
-    --action: #0d9488;
-    --action-hover: #0f766e;
+    /* Filled buttons: the deeper brand shade, on which white text is 5.5:1 (WCAG AA
+       asks for 4.5:1). Until Dec 2026 this was the brand colour itself, at 3.7:1. */
+    --action: #0f766e;
+    --action-hover: #115e59;
     --brand-soft: rgba(13, 148, 136, 0.09);
     --brand-line: rgba(13, 148, 136, 0.35);
     /* Second colour, used sparingly: failures and warnings only. */
@@ -1328,6 +1328,9 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     color: var(--muted);
 }
 
+.brief-privacy { flex-basis: 100%; font-size: 0.85rem; }
+.brief-privacy a { text-decoration: underline; text-underline-offset: 3px; }
+
 .brief-status {
     padding: var(--s-4);
     border-radius: var(--radius-sm);
@@ -1538,6 +1541,17 @@ a.icon-btn:hover { text-decoration: none; }
 .article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
 .article-actions .text-link { font-size: 0.92rem; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
 
+/* Legal pages and the two overviews: one column of text, no side column. */
+.plain-body { margin-top: var(--s-7); max-width: 46rem; }
+.plain-body address { font-style: normal; }
+.overview-list { margin-top: var(--s-7); padding: 0; list-style: none; max-width: 54rem; }
+.overview-list li { padding: var(--s-5) 0; border-top: 1px solid var(--border); }
+.overview-list li:first-child { border-top: 2px solid var(--ink); }
+.overview-list h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.overview-list h2 a { color: inherit; }
+.overview-list h2 a:hover { color: var(--brand-strong); text-decoration: none; }
+.overview-list p { margin-top: var(--s-2); color: var(--text); text-wrap: pretty; }
+.overview-list .overview-fact { font-size: 0.9rem; color: var(--muted); }
 .article-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-6) var(--s-8); margin-top: var(--s-7); }
 .article-body { flex: 1 1 34rem; min-width: 0; max-width: 44rem; }
 .article-side { flex: 1 1 17rem; min-width: 0; max-width: 24rem; display: grid; gap: var(--s-6); }

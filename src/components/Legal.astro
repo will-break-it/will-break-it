@@ -1,0 +1,134 @@
+---
+// The imprint and the privacy notice, in both languages. German law asks for
+// both on a commercial site: the imprint under § 5 DDG, the privacy notice
+// under Art. 13 GDPR. The texts describe what this repository actually does;
+// when the form, the mail route or the analytics change, change them here too.
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { type Lang, T, EMAIL, PAGES, home } from '../lib/site';
+
+interface Props { lang: Lang; kind: 'imprint' | 'privacy' }
+const { lang, kind } = Astro.props;
+const t = T[lang];
+const de = lang === 'de';
+const paths = PAGES[kind];
+
+const OWNER = { name: 'Willi Wolff', street: 'Weserstr. 47', city: '10247 Berlin', vat: 'DE323361726' };
+const UPDATED = '2026-12-15';
+const updated = new Date(UPDATED + 'T00:00:00Z').toLocaleDateString(de ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const META = {
+    imprint: {
+        en: { title: 'Imprint and legal notice – Willi Wolff', h1: 'Imprint', description: 'Imprint for williwolff.com: who runs this site, the business address in Berlin, how to get in touch and the VAT identification number.' },
+        de: { title: 'Impressum und rechtliche Angaben – Willi Wolff', h1: 'Impressum', description: 'Impressum für williwolff.com: wer diese Website betreibt, die Geschäftsanschrift in Berlin, der Kontakt und die Umsatzsteuer-Identifikationsnummer.' },
+    },
+    privacy: {
+        en: { title: 'Privacy notice for williwolff.com – Willi Wolff', h1: 'Privacy notice', description: 'What williwolff.com does with personal data: hosting at Cloudflare, cookie-free statistics, the project brief form, and the rights you have.' },
+        de: { title: 'Datenschutzerklärung für williwolff.com – Willi Wolff', h1: 'Datenschutzerklärung', description: 'Was williwolff.com mit personenbezogenen Daten macht: Hosting bei Cloudflare, Statistik ohne Cookies, das Anfrageformular und Ihre Rechte.' },
+    },
+} as const;
+const meta = META[kind][lang];
+---
+<Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths}>
+    <main class="page" id="top">
+        <div class="content">
+            <article class="article">
+                <nav class="article-crumb" aria-label={de ? 'Pfad' : 'Breadcrumb'}>
+                    <a href={home(lang)}>{t.back}</a>
+                </nav>
+                <header class="article-head">
+                    <h1>{meta.h1}</h1>
+                </header>
+
+                {kind === 'imprint' && !de && (
+                    <div class="plain-body prose">
+                        <h2>Information under § 5 DDG</h2>
+                        <address>{OWNER.name}<br>Freelance software engineer and architect<br>{OWNER.street}<br>{OWNER.city}<br>Germany</address>
+                        <h2>Contact</h2>
+                        <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br>Project enquiries: <a href="/#brief">the brief form</a></p>
+                        <h2>VAT identification number</h2>
+                        <p>VAT identification number under § 27a of the German VAT Act (UStG): {OWNER.vat}</p>
+                        <h2>Responsible for the content under § 18 (2) MStV</h2>
+                        <p>{OWNER.name}, address as above.</p>
+                        <h2>Consumer dispute resolution</h2>
+                        <p>I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+                        <h2>Liability for content and links</h2>
+                        <p>I write the content of this site with care and am responsible for it under the general laws. I cannot guarantee that every statement is complete and up to date.</p>
+                        <p>This site links to websites run by others. Their operators alone are responsible for what those sites contain. I checked the linked pages when I set the links and found nothing unlawful. If I learn of an infringement, I remove the link.</p>
+                        <h2>Copyright</h2>
+                        <p>The texts, images and code on this site that I created are protected by German copyright law. Using them beyond what the law allows needs my written consent. Logos and screenshots of client and partner projects belong to their owners.</p>
+                    </div>
+                )}
+
+                {kind === 'imprint' && de && (
+                    <div class="plain-body prose">
+                        <h2>Angaben gemäß § 5 DDG</h2>
+                        <address>{OWNER.name}<br>Freiberuflicher Software Engineer und Architekt<br>{OWNER.street}<br>{OWNER.city}<br>Deutschland</address>
+                        <h2>Kontakt</h2>
+                        <p>E-Mail: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br>Projektanfragen: <a href="/de/#brief">über das Anfrageformular</a></p>
+                        <h2>Umsatzsteuer-Identifikationsnummer</h2>
+                        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {OWNER.vat}</p>
+                        <h2>Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV</h2>
+                        <p>{OWNER.name}, Anschrift wie oben.</p>
+                        <h2>Verbraucherstreitbeilegung</h2>
+                        <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+                        <h2>Haftung für Inhalte und Links</h2>
+                        <p>Die Inhalte dieser Website erstelle ich mit Sorgfalt und bin dafür nach den allgemeinen Gesetzen verantwortlich. Eine Gewähr dafür, dass jede Angabe vollständig und aktuell ist, kann ich nicht übernehmen.</p>
+                        <p>Diese Website verlinkt auf Websites Dritter. Für deren Inhalte sind allein die jeweiligen Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung habe ich die verlinkten Seiten geprüft und keine Rechtsverstöße erkannt. Erfahre ich von einer Rechtsverletzung, entferne ich den Link.</p>
+                        <h2>Urheberrecht</h2>
+                        <p>Die von mir erstellten Texte, Bilder und der Code dieser Website unterliegen dem deutschen Urheberrecht. Eine Verwendung über die gesetzlichen Grenzen hinaus braucht meine schriftliche Zustimmung. Logos und Screenshots von Kunden- und Partnerprojekten gehören ihren jeweiligen Inhabern.</p>
+                    </div>
+                )}
+
+                {kind === 'privacy' && !de && (
+                    <div class="plain-body prose">
+                        <p>This notice says which personal data this site processes, why, and what rights you have. The short version: the site sets no cookies of its own, shows no advertising and passes nothing to advertisers.</p>
+                        <h2>Who is responsible</h2>
+                        <address>{OWNER.name}<br>{OWNER.street}<br>{OWNER.city}<br>Germany<br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></address>
+                        <h2>Visiting the site</h2>
+                        <p>The site is hosted by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. To deliver a page, Cloudflare's servers process your IP address, the time of the request, the address requested, and the browser and operating system your browser reports. I need this to show you the site and to keep it secure, which is my legitimate interest under Art. 6 (1) (f) GDPR. Cloudflare acts as my processor. It is certified under the EU-U.S. Data Privacy Framework, and transfers outside the EU are also covered by standard contractual clauses.</p>
+                        <h2>Statistics without cookies</h2>
+                        <p>I use Cloudflare Web Analytics to see how many people visit which page. It sets no cookies, stores nothing in your browser and does not follow you across websites. It counts page views and measures loading times. The legal basis is my legitimate interest in knowing whether the site works (Art. 6 (1) (f) GDPR).</p>
+                        <h2>Project briefs and email</h2>
+                        <p>When you send a brief through the form, the JSON endpoint or the MCP server, I receive what you enter: your email address, your description of the project, and, if you give them, your name, company, the kind of project, the timeline and the budget range. I use this only to answer your request and to prepare a quote, which is a step prior to entering into a contract (Art. 6 (1) (b) GDPR).</p>
+                        <p>The brief reaches me as an email. It is sent through Cloudflare's email service or, as a second route, through the email service Brevo, each acting as my processor. To limit misuse, the server counts briefs per IP address for up to one hour, in memory only; the address is not written to any log or database by this site.</p>
+                        <p>If you write to me by email instead, I process your address and your message for the same purpose. I keep enquiries for as long as answering them and any follow-up takes. If a contract follows, the statutory retention periods for business correspondence apply.</p>
+                        <h2>What is stored in your browser</h2>
+                        <p>If you switch between the light and the dark theme, your browser remembers the choice in its local storage under the name <code>theme</code>. It stays on your device and is not sent to me. Nothing else is stored.</p>
+                        <h2>Content from other websites</h2>
+                        <p>Two project logos on the home page are loaded from the websites of those projects (dripdropz.io and operando.de). When your browser fetches them, those servers see your IP address. Links to GitHub, LinkedIn, X and project websites are plain links: no data goes there until you click.</p>
+                        <h2>Your rights</h2>
+                        <p>You can ask me which data about you I hold (Art. 15 GDPR), have it corrected (Art. 16) or deleted (Art. 17), have its processing restricted (Art. 18), receive it in a portable format (Art. 20), and object to processing that rests on a legitimate interest (Art. 21). An email to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> is enough.</p>
+                        <p>You can also complain to a data protection authority. The one responsible for me is the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.</p>
+                        <p class="article-meta">{t.updated}: <time datetime={UPDATED}>{updated}</time></p>
+                    </div>
+                )}
+
+                {kind === 'privacy' && de && (
+                    <div class="plain-body prose">
+                        <p>Diese Erklärung sagt, welche personenbezogenen Daten diese Website verarbeitet, wozu, und welche Rechte Sie haben. Kurz gefasst: Die Website setzt keine eigenen Cookies, zeigt keine Werbung und gibt nichts an Werbetreibende weiter.</p>
+                        <h2>Verantwortlicher</h2>
+                        <address>{OWNER.name}<br>{OWNER.street}<br>{OWNER.city}<br>Deutschland<br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></address>
+                        <h2>Besuch der Website</h2>
+                        <p>Die Website wird bei Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA, gehostet. Um eine Seite auszuliefern, verarbeiten die Server von Cloudflare Ihre IP-Adresse, den Zeitpunkt des Abrufs, die abgerufene Adresse sowie Browser und Betriebssystem, die Ihr Browser mitteilt. Das ist nötig, um Ihnen die Website zu zeigen und sie sicher zu betreiben; darin liegt mein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Cloudflare ist mein Auftragsverarbeiter, nach dem EU-U.S. Data Privacy Framework zertifiziert, und Übermittlungen in Länder außerhalb der EU sind zusätzlich durch Standardvertragsklauseln abgesichert.</p>
+                        <h2>Statistik ohne Cookies</h2>
+                        <p>Mit Cloudflare Web Analytics sehe ich, wie viele Menschen welche Seite besuchen. Der Dienst setzt keine Cookies, speichert nichts in Ihrem Browser und verfolgt Sie nicht über mehrere Websites. Er zählt Seitenaufrufe und misst Ladezeiten. Rechtsgrundlage ist mein berechtigtes Interesse zu wissen, ob die Website funktioniert (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                        <h2>Projektanfragen und E-Mail</h2>
+                        <p>Wenn Sie eine Anfrage über das Formular, den JSON-Endpunkt oder den MCP-Server schicken, erhalte ich Ihre Angaben: Ihre E-Mail-Adresse, Ihre Beschreibung des Projekts und, sofern Sie sie nennen, Name, Unternehmen, Art des Projekts, Zeitplan und Budgetrahmen. Ich verwende sie nur, um Ihre Anfrage zu beantworten und ein Angebot vorzubereiten, also für vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).</p>
+                        <p>Die Anfrage erreicht mich als E-Mail. Versendet wird sie über den E-Mail-Dienst von Cloudflare oder, als zweiter Weg, über den E-Mail-Dienst Brevo, jeweils als mein Auftragsverarbeiter. Um Missbrauch zu begrenzen, zählt der Server Anfragen je IP-Adresse für höchstens eine Stunde, nur im Arbeitsspeicher; diese Website schreibt die Adresse in kein Protokoll und keine Datenbank.</p>
+                        <p>Schreiben Sie mir stattdessen eine E-Mail, verarbeite ich Ihre Adresse und Ihre Nachricht zum selben Zweck. Anfragen bewahre ich so lange auf, wie die Beantwortung und Rückfragen dauern. Kommt ein Vertrag zustande, gelten die gesetzlichen Aufbewahrungsfristen für Geschäftskorrespondenz.</p>
+                        <h2>Was in Ihrem Browser gespeichert wird</h2>
+                        <p>Wenn Sie zwischen hellem und dunklem Design wechseln, merkt sich Ihr Browser die Wahl in seinem lokalen Speicher unter dem Namen <code>theme</code>. Sie bleibt auf Ihrem Gerät und wird nicht an mich übertragen. Sonst wird nichts gespeichert.</p>
+                        <h2>Inhalte von anderen Websites</h2>
+                        <p>Zwei Projektlogos auf der Startseite werden von den Websites dieser Projekte geladen (dripdropz.io und operando.de). Wenn Ihr Browser sie abruft, sehen diese Server Ihre IP-Adresse. Links zu GitHub, LinkedIn, X und Projektwebsites sind einfache Links: Dorthin fließen erst Daten, wenn Sie klicken.</p>
+                        <h2>Ihre Rechte</h2>
+                        <p>Sie können Auskunft darüber verlangen, welche Daten ich über Sie habe (Art. 15 DSGVO), sie berichtigen (Art. 16) oder löschen lassen (Art. 17), ihre Verarbeitung einschränken lassen (Art. 18), sie in einem übertragbaren Format erhalten (Art. 20) und einer Verarbeitung widersprechen, die auf einem berechtigten Interesse beruht (Art. 21). Eine E-Mail an <a href={`mailto:${EMAIL}`}>{EMAIL}</a> genügt.</p>
+                        <p>Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren. Für mich zuständig ist die Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.</p>
+                        <p class="article-meta">{t.updated}: <time datetime={UPDATED}>{updated}</time></p>
+                    </div>
+                )}
+            </article>
+            <Footer lang={lang} />
+        </div>
+    </main>
+</Base>

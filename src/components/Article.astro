@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { type Entry, find, list } from '../lib/content';
-import { type Lang, T, ORIGIN, PERSON_ID, RATE, abs, home } from '../lib/site';
+import { type Lang, T, ORIGIN, PERSON_ID, RATE, PAGES, abs, home } from '../lib/site';
 import { entryCard } from '../lib/previews';
 
 interface Props { entry: Entry }
@@ -25,7 +25,8 @@ const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Willi Wolff', item: abs(home(lang)) },
-        { '@type': 'ListItem', position: 2, name: entry.title, item: page },
+        { '@type': 'ListItem', position: 2, name: isWork ? t.allWork : t.allServices, item: abs(PAGES[entry.kind][lang]) },
+        { '@type': 'ListItem', position: 3, name: entry.title, item: page },
     ],
 };
 const main = isWork
@@ -83,7 +84,7 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
             <article class="article">
                 <nav class="article-crumb" aria-label={lang === 'de' ? 'Pfad' : 'Breadcrumb'}>
                     <a href={`${home(lang)}#work`}>{t.back}</a>
-                    <span>{isWork ? t.workKicker : t.serviceKicker}</span>
+                    <span><a href={PAGES[entry.kind][lang]}>{isWork ? t.allWork : t.allServices}</a></span>
                 </nav>
                 <header class="article-head">
                     <h1>{entry.title}</h1>
