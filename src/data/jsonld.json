@@ -314,60 +314,6 @@
           "url": "https://williwolff.com/#publications"
         }
       ]
-    },
-    {
-      "@type": "Review",
-      "url": "https://williwolff.com/#reviews",
-      "author": {
-        "@type": "Person",
-        "name": "Jaroslav Pupak"
-      },
-      "datePublished": "2026-02-06",
-      "inLanguage": "en",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 5,
-        "bestRating": 5
-      },
-      "reviewBody": "Will is true visionary. We simply asked him to create our website and trusted him with the process—and what he delivered exceeded all expectations. His creativity is outstanding, and the way he customized our business identity into the website was remarkable.\n\nBeyond visual design, Will also helped bring clarity and structure to what we do and what we offer, broadening our perspective in the process. He has an exceptional ability to “connect the dots,” ensuring not only a beautiful website but also one with real visibility and purpose.\n\nOn top of that, Will is incredibly easy to work with. He is full of ideas, and his approach is thoughtful, collaborative, and inspiring. He also managed to automate processes we didn’t even know were possible, which has made a real difference to how we operate.\n\nWe highly recommend Will to anyone looking for both creative excellence and strategic insight.",
-      "itemReviewed": {
-        "@type": "Service",
-        "name": "Website design and development",
-        "provider": {
-          "@id": "https://williwolff.com/#willi"
-        }
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Google"
-      }
-    },
-    {
-      "@type": "Review",
-      "url": "https://williwolff.com/#reviews",
-      "author": {
-        "@type": "Person",
-        "name": "Ira"
-      },
-      "datePublished": "2026-03-20",
-      "inLanguage": "de",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 5,
-        "bestRating": 5
-      },
-      "reviewBody": "Ich habe innerhalb kürzester Zeit eine wunderschöne Website bekommen die meine Erwartungen wirklich übertroffen hat. Die Kommunikation lief reibungslos. Im gemeinsamen Gespräch haben wir zusammen die Idee erarbeitet und ich wurde top beraten. Vielen Dank!",
-      "itemReviewed": {
-        "@type": "Service",
-        "name": "Website design and development",
-        "provider": {
-          "@id": "https://williwolff.com/#willi"
-        }
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Google"
-      }
     }
   ]
 }

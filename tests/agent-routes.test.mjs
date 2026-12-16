@@ -976,16 +976,15 @@ test('IndexNow: the key file is served and only changed URLs are announced', () 
 });
 
 // Client reviews (December 2026): quoted word for word from Google, in the language they
-// were written in, on both home pages, and the same text in the structured data.
-test('the client reviews are the same on both pages and in the structured data', () => {
+// were written in, on both home pages and in llms.txt. They stay out of the structured data:
+// Google treats Review markup a business puts on its own site about itself as self-serving.
+test('the client reviews are the same on both pages and in llms.txt, and not marked up as reviews', () => {
     const source = readFileSync(join(root, 'src', 'partials', 'home', 'reviews.html'), 'utf8');
     const quotes = [...source.matchAll(/<blockquote lang="(en-GB|de-DE)"[^>]*>([\s\S]*?)<\/blockquote>/g)]
-        .map(([, , inner]) => [...inner.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => text.trim()).join('\n\n'));
+        .map(([, , inner]) => [...inner.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => text.trim()));
     assert.equal(quotes.length, 2);
     const graph = JSON.parse(readFileSync(join(root, 'src', 'data', 'jsonld.json'), 'utf8'))['@graph'];
-    const reviews = graph.filter(node => node['@type'] === 'Review');
-    assert.deepEqual(reviews.map(review => review.reviewBody), quotes);
-    for (const review of reviews) assert.equal(review.reviewRating.ratingValue, 5);
+    assert.equal(JSON.stringify(graph).includes('"Review"'), false);
     const llms = file('/llms.txt');
     for (const path of ['/', '/de/']) {
         const html = file(path);
@@ -993,7 +992,7 @@ test('the client reviews are the same on both pages and in the structured data',
         // Both quotes in their own language on each page, never dropped as "the other language".
         assert.match(html, /<blockquote lang="en-GB"[^>]*>\s*<p>Will is true visionary\./, path);
         assert.match(html, /<blockquote lang="de-DE"[^>]*>\s*<p>Ich habe innerhalb kürzester Zeit/, path);
-        for (const quote of quotes) for (const paragraph of quote.split('\n\n')) assert.ok(html.includes(paragraph), path + ': ' + paragraph.slice(0, 40));
+        for (const paragraph of quotes.flat()) assert.ok(html.includes(paragraph), path + ': ' + paragraph.slice(0, 40));
     }
-    for (const quote of quotes) for (const paragraph of quote.split('\n\n')) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
+    for (const paragraph of quotes.flat()) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
 });
