@@ -974,3 +974,26 @@ test('IndexNow: the key file is served and only changed URLs are announced', () 
     assert.deepEqual(changedUrls(hashes, edited), ['https://williwolff.com/de/']);
     assert.deepEqual(changedUrls(gone, hashes), ['https://williwolff.com/old/']);
 });
+
+// Client reviews (December 2026): quoted word for word from Google, in the language they
+// were written in, on both home pages, and the same text in the structured data.
+test('the client reviews are the same on both pages and in the structured data', () => {
+    const source = readFileSync(join(root, 'src', 'partials', 'home', 'reviews.html'), 'utf8');
+    const quotes = [...source.matchAll(/<blockquote lang="(en-GB|de-DE)"[^>]*>([\s\S]*?)<\/blockquote>/g)]
+        .map(([, , inner]) => [...inner.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => text.trim()).join('\n\n'));
+    assert.equal(quotes.length, 2);
+    const graph = JSON.parse(readFileSync(join(root, 'src', 'data', 'jsonld.json'), 'utf8'))['@graph'];
+    const reviews = graph.filter(node => node['@type'] === 'Review');
+    assert.deepEqual(reviews.map(review => review.reviewBody), quotes);
+    for (const review of reviews) assert.equal(review.reviewRating.ratingValue, 5);
+    const llms = file('/llms.txt');
+    for (const path of ['/', '/de/']) {
+        const html = file(path);
+        assert.match(html, /<section id="reviews"/, path);
+        // Both quotes in their own language on each page, never dropped as "the other language".
+        assert.match(html, /<blockquote lang="en-GB"[^>]*>\s*<p>Will is true visionary\./, path);
+        assert.match(html, /<blockquote lang="de-DE"[^>]*>\s*<p>Ich habe innerhalb kürzester Zeit/, path);
+        for (const quote of quotes) for (const paragraph of quote.split('\n\n')) assert.ok(html.includes(paragraph), path + ': ' + paragraph.slice(0, 40));
+    }
+    for (const quote of quotes) for (const paragraph of quote.split('\n\n')) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
+});
