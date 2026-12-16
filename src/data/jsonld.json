@@ -267,7 +267,7 @@
       "mainEntity": {
         "@id": "https://williwolff.com/#willi"
       },
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-20T00:00:00Z",
       "inLanguage": [
         "en",
         "de"

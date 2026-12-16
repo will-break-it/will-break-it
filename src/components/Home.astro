@@ -45,7 +45,8 @@ for (const node of jsonld['@graph']) {
         node['@id'] = `${ORIGIN}${paths[lang]}#page`;
         node.name = meta.title;
         node.inLanguage = lang;
-        node.dateModified = lastChange;
+        // Google reads ProfilePage.dateModified as a DateTime and flags a bare date as invalid.
+        node.dateModified = `${lastChange}T00:00:00Z`;
         // The sections are anchors on this page, under this page's headings.
         for (const part of (node.hasPart ?? []) as { name: string; url: string }[]) {
             const id = part.url.split('#')[1];
