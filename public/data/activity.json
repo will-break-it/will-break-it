@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T08:38:11Z",
+  "generated": "2026-12-16T21:07:52Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 18256,
+    "total": 18383,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,17 +54,17 @@
       },
       {
         "month": "2026-12",
-        "total": 2223
+        "total": 2350
       }
     ]
   },
   "streakDays": 27,
   "totals": {
-    "contributions": 23409,
+    "contributions": 23536,
     "private": 85,
-    "commits": 18312,
-    "pullRequests": 4128,
-    "reviews": 135,
+    "commits": 18383,
+    "pullRequests": 4179,
+    "reviews": 140,
     "repositories": 49,
     "publicRepositories": 11
   },
@@ -167,11 +167,11 @@
     },
     {
       "year": 2026,
-      "total": 18048,
+      "total": 18175,
       "private": 0,
-      "commits": 13347,
-      "prs": 3923,
-      "reviews": 103
+      "commits": 13418,
+      "prs": 3974,
+      "reviews": 108
     }
   ],
   "monthly": [
@@ -522,8 +522,8 @@
     },
     {
       "month": "2026-12",
-      "total": 2223,
-      "commits": 1600
+      "total": 2350,
+      "commits": 1671
     }
   ],
   "days": [
@@ -2144,19 +2144,19 @@
     },
     {
       "date": "2026-12-15",
-      "total": 131,
-      "commits": 81
+      "total": 144,
+      "commits": 96
     },
     {
       "date": "2026-12-16",
-      "total": 4,
-      "commits": 1
+      "total": 118,
+      "commits": 57
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "share": 68.7
+      "share": 68.8
     },
     {
       "name": "PLpgSQL",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-16T08:14:40Z",
+    "at": "2026-12-16T19:13:20Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,38 +2189,38 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-15T21:24:14Z",
+      "pushedAt": "2026-12-16T18:03:25Z",
       "language": "JavaScript"
-    },
-    {
-      "name": "will-break-it.github.io",
-      "url": "https://github.com/will-break-it/will-break-it.github.io",
-      "pushedAt": "2026-11-21T12:06:27Z",
-      "language": "Typst"
-    },
-    {
-      "name": "uplc",
-      "url": "https://github.com/will-break-it/uplc",
-      "pushedAt": "2026-02-19T14:37:20Z",
-      "language": "TypeScript"
-    },
-    {
-      "name": "pagebase-kit",
-      "url": "https://github.com/will-break-it/pagebase-kit",
-      "pushedAt": "2026-02-16T11:46:22Z",
-      "language": "Astro"
     },
     {
       "name": "agda-web-docs-lib",
       "url": "https://github.com/will-break-it/agda-web-docs-lib",
-      "pushedAt": "2026-01-07T15:21:37Z",
+      "pushedAt": "2026-12-16T11:57:30Z",
       "language": "JavaScript"
+    },
+    {
+      "name": "dex-order-serialization-lib",
+      "url": "https://github.com/will-break-it/dex-order-serialization-lib",
+      "pushedAt": "2026-12-16T11:57:27Z",
+      "language": "TypeScript"
     },
     {
       "name": "wallet-architecture",
       "url": "https://github.com/will-break-it/wallet-architecture",
-      "pushedAt": "2024-09-07T13:47:31Z",
+      "pushedAt": "2026-12-16T11:57:24Z",
       "language": null
+    },
+    {
+      "name": "will-break-it.github.io",
+      "url": "https://github.com/will-break-it/will-break-it.github.io",
+      "pushedAt": "2026-12-16T11:57:21Z",
+      "language": "HTML"
+    },
+    {
+      "name": "uplc",
+      "url": "https://github.com/will-break-it/uplc",
+      "pushedAt": "2026-12-16T11:57:21Z",
+      "language": "TypeScript"
     }
   ]
 }
