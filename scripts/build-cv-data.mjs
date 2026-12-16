@@ -120,6 +120,9 @@ function toMd(markup) {
         .replace(/#linebreak\(\)/g, ' ')
         .replace(/#v\([^)]*\)/g, ' ')
         .replace(/\\@/g, '@')
+        .replace(/\\~/g, '\u0001')
+        .replace(/~/g, '\u00a0')
+        .replace(/\u0001/g, '~')
         .replace(/\*([^*\n]+)\*/g, '**$1**')
         .replace(/\s+/g, ' ')
         .trim();
@@ -154,30 +157,50 @@ function parseEntries(body) {
     return entries;
 }
 
+// Own products are bullets that each start with a bold name; one bullet may
+// hold two ("*AlwaysSandy:* ... *txflow.fun:* ..."), so split at each bold name.
+function parseProjects(body) {
+    const projects = [];
+    let b = 0;
+    for (;;) {
+        const j = body.indexOf('#b[', b);
+        if (j === -1) break;
+        const item = balanced(body, j + 2);
+        for (const part of item.inner.split(/(?<=\.)\s+(?=\*[^*]+\*)/)) {
+            const m = part.trim().match(/^\*([^*]+?):?\*:?\s*([\s\S]*)$/);
+            if (!m) throw new Error('Project bullet without a bold name: ' + part.slice(0, 40));
+            projects.push({ name: m[1].replace(/:$/, '').trim(), description: toMd(m[2]) });
+        }
+        b = item.end;
+    }
+    return projects;
+}
+
+// Sections in order: profile, technical skills, experience, own products, education.
 function parseCv(src) {
     const marks = [...src.matchAll(/^#section\("([^"]+)"\)/gm)];
-    if (marks.length !== 6) {
-        throw new Error('Expected six sections (profile, experience, publications, projects, technologies, education), found ' + marks.length);
+    if (marks.length !== 5) {
+        throw new Error('Expected five sections (profile, skills, experience, projects, education), found ' + marks.length);
     }
     const sections = marks.map((m, n) => ({
         title: m[1],
         body: src.slice(m.index + m[0].length, n + 1 < marks.length ? marks[n + 1].index : src.length),
     }));
-    const [profile, experience, publications, projects, technologies, education] = sections;
+    const [profile, technologies, experience, projects, education] = sections;
 
     const tagline = toMd((src.match(/#text\(size: 10pt, fill: muted\)\[([^\]]*)\]/) || [])[1] || '');
-    const skills = [...technologies.body.matchAll(/skill\("([^"]*)",\s*"([^"]*)"\)/g)].map(m => ({ name: m[1], keywords: m[2].split(/,\s*/) }));
-    const degrees = [...education.body.matchAll(/\[\*([^*]+)\*\s*·\s*#text\(fill: muted\)\[([^\]]*)\]\],\s*text\(fill: muted\)\[([^\]]*)\]/g)]
-        .map(m => ({ degree: m[1].trim(), school: m[2].trim(), years: m[3].trim() }));
-    if (!skills.length || !degrees.length) throw new Error('Could not read the technologies or education section');
+    const skills = [...technologies.body.matchAll(/^\s*\[\*([^*]+)\*\],\s*\[(.*)\],?\s*$/gm)]
+        .map(m => ({ name: m[1], keywords: m[2].split(/,\s*(?![^()]*\))/).map(k => k.trim()) }));
+    const degrees = [...education.body.matchAll(/\*([^*]+)\*,\s*([^(·]+?)\s*\((\d{4})–(\d{2})\)/g)]
+        .map(m => ({ degree: m[1].trim(), school: m[2].trim(), years: `${m[3]} – ${m[3].slice(0, 2)}${m[4]}` }));
+    if (!skills.length || !degrees.length) throw new Error('Could not read the skills or education section');
 
     return {
         tagline,
         titles: sections.map(s => s.title),
         profile: toMd(profile.body),
         experience: parseEntries(experience.body),
-        publications: parseEntries(publications.body),
-        projects: parseEntries(projects.body),
+        projects: parseProjects(projects.body),
         skills,
         degrees,
     };
@@ -189,7 +212,7 @@ function parseCv(src) {
 function parseRange(range, lang) {
     const point = raw => {
         const s = raw.trim();
-        if (!s || s === lang.present) return undefined;
+        if (!s || s.toLowerCase() === lang.present.toLowerCase()) return undefined;
         const m = s.match(/^(?:(\S+)\s+)?(\d{4})$/);
         if (!m) throw new Error('Unreadable date: ' + raw);
         if (!m[1]) return m[2];
@@ -256,25 +279,7 @@ function toJsonResume(cv, code, lang, modified) {
             const [start, end] = d.years.split(/\s+[–-]\s+/);
             return { institution: d.school, studyType, area: area.join(' '), startDate: start, endDate: end };
         }),
-        publications: cv.publications.map(p => drop({
-            name: toText(p.title),
-            publisher: toText(p.org),
-            releaseDate: p.date,
-            url: firstLink(p.summary)[1],
-            summary: toText(p.summary),
-        })),
-        projects: cv.projects.map(p => {
-            const { start, end } = parseRange(p.date, lang);
-            return drop({
-                name: toText(p.title),
-                description: toText(p.summary),
-                highlights: p.highlights.map(toText),
-                startDate: start,
-                endDate: end,
-                url: firstLink(p.summary)[1] || firstLink(p.highlights.join(' '))[1],
-                roles: [toText(p.org)],
-            });
-        }),
+        projects: cv.projects.map(p => ({ name: p.name, description: toText(p.description) })),
         skills: cv.skills,
         languages: lang.spoken,
         meta: {
@@ -305,15 +310,15 @@ function toMarkdown(cv, code, lang, modified) {
     const block = (title, entries) => {
         lines.push(`## ${title}`, '');
         for (const e of entries) {
-            lines.push(`### ${e.title}`, '', `${e.org} · ${e.date}`, '', e.summary, '');
+            lines.push(`### ${e.title}`, '', `${e.org} · ${e.date}`, '');
+            if (e.summary) lines.push(e.summary, '');
             if (e.highlights.length) lines.push(...e.highlights.map(h => '- ' + h), '');
         }
     };
-    block(cv.titles[1], cv.experience);
-    block(cv.titles[2], cv.publications);
-    block(cv.titles[3], cv.projects);
-    lines.push(`## ${cv.titles[4]}`, '', ...cv.skills.map(s => `- **${s.name}:** ${s.keywords.join(', ')}`), '');
-    lines.push(`## ${cv.titles[5]}`, '', ...cv.degrees.map(d => `- **${d.degree}** · ${d.school} · ${d.years}`), '');
+    lines.push(`## ${cv.titles[1]}`, '', ...cv.skills.map(s => `- **${s.name}:** ${s.keywords.join(', ')}`), '');
+    block(cv.titles[2], cv.experience);
+    lines.push(`## ${cv.titles[3]}`, '', ...cv.projects.map(p => `- **${p.name}:** ${p.description}`), '');
+    lines.push(`## ${cv.titles[4]}`, '', ...cv.degrees.map(d => `- **${d.degree}** · ${d.school} · ${d.years}`), '');
     lines.push('---', '', `${lang.updated}: ${modified}`, '');
     return lines.join('\n');
 }

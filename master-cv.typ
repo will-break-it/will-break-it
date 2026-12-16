@@ -1,226 +1,117 @@
-// Master CV - Complete version with all details
-// Use this as source of truth for role-specific CVs in private/
+// Willi Wolff – CV (English). German version: master-cv-de.typ; keep both in step.
+// Aimed at software engineering and solution/technical architect roles, permanent or contract.
+// Rules: no invented metrics; smaller freelance clients by industry, not by name;
+// Target, Walmart, Amazon stay named. In Typst write \~ for a literal tilde.
 
-#set document(title: "Willi Wolff – CV", author: "Willi Wolff", keywords: ("Software Engineer", "Software Architect", "Freelance", "Berlin", "AI", "Blockchain", "Cardano", "Distributed Systems"))
-#set page(margin: (x: 1.4cm, y: 1.2cm))
-#set text(font: "Helvetica Neue", size: 9.5pt, fill: rgb("#1f2937"))
-#set par(justify: true, leading: 0.55em)
+#set document(title: "Willi Wolff – CV – Software Engineer & Solution Architect", author: "Willi Wolff", keywords: ("Software Engineer", "Senior Software Engineer", "Staff Engineer", "Solution Architect", "Solutions Architect", "Technical Architect", "Software Architect", "Founder", "CTO", "Full Stack", "Backend", "Distributed Systems", "Event-driven Architecture", "TypeScript", "Java", "Rust", "React", "Node.js", "PostgreSQL", "AWS", "AI", "LLM", "Claude", "MCP", "Berlin", "Remote"))
+#set page(margin: (x: 1.3cm, top: 0.8cm, bottom: 0.7cm))
+#set text(font: ("Helvetica Neue", "Inter"), size: 8.9pt, fill: rgb("#1f2937"))
+#set par(justify: true, leading: 0.5em)
 
 #let accent = rgb("#0d9488")
 #let muted = rgb("#6b7280")
 
-// Header
 #align(center)[
   #text(size: 22pt, weight: "bold", tracking: 0.5pt)[WILLI WOLFF]
   #v(2pt)
-  #text(size: 10pt, fill: muted)[Software Engineer · Technical Architect · Builder]
+  #text(size: 10pt, fill: muted)[Senior Software Engineer · Solution Architect · Technical Architect · Founder]
   #v(4pt)
-  #text(size: 9pt, fill: muted)[Berlin, Germany · German & English]
+  #text(size: 9pt, fill: muted)[Berlin, Germany · remote or on-site (Berlin, Munich, Europe) · permanent or contract · German (native), English (fluent)]
   #v(2pt)
-  #link("mailto:contact@williwolff.com")[#text(size: 9pt, fill: accent)[contact\@williwolff.com]] #h(6pt) #link("https://linkedin.com/in/wwolff")[#text(size: 9pt, fill: accent)[LinkedIn]] #h(6pt) #link("https://github.com/will-break-it")[#text(size: 9pt, fill: accent)[GitHub]]
+  #link("mailto:contact@williwolff.com")[#text(size: 9pt, fill: accent)[contact\@williwolff.com]] #h(6pt) #link("https://williwolff.com")[#text(size: 9pt, fill: accent)[williwolff.com]] #h(6pt) #link("https://linkedin.com/in/wwolff")[#text(size: 9pt, fill: accent)[linkedin.com/in/wwolff]] #h(6pt) #link("https://github.com/will-break-it")[#text(size: 9pt, fill: accent)[github.com/will-break-it]]
 ]
 
-// Section heading
 #let section(title) = {
-  v(10pt)
-  line(length: 100%, stroke: 0.3pt + rgb("#e5e7eb"))
-  v(6pt)
-  text(size: 9pt, weight: "bold", fill: accent, tracking: 1pt)[#upper(title)]
   v(5pt)
+  line(length: 100%, stroke: 0.3pt + rgb("#e5e7eb"))
+  v(4pt)
+  text(size: 9pt, weight: "bold", fill: accent, tracking: 1pt)[#upper(title)]
+  v(3pt)
 }
 
-// Experience entry
 #let exp(title, date, company, body) = {
-  v(6pt)
-  grid(
-    columns: (1fr, auto),
-    text(weight: "bold", size: 10pt)[#title],
-    text(fill: muted, size: 9pt)[#date]
-  )
-  text(size: 9pt, fill: muted, style: "italic")[#company]
   v(3pt)
+  grid(columns: (1fr, auto), text(weight: "bold", size: 10pt)[#title], text(fill: muted, size: 9pt)[#date])
+  text(size: 9pt, fill: muted, style: "italic")[#company]
+  v(2pt)
   body
 }
 
-// Bullet
 #let b(content) = {
-  grid(
-    columns: (10pt, 1fr),
-    gutter: 4pt,
-    text(fill: accent)[•],
-    content
-  )
-  v(1pt)
+  list(marker: text(fill: accent)[•], indent: 0pt, body-indent: 6pt, spacing: 0.5em, content)
 }
+
 
 // === CONTENT ===
 
 #section("Profile")
 
-Software engineer with 10+ years across enterprise (Deloitte), blockchain infrastructure (Bitcoin/Cardano), mobile, and IoT. Currently software engineer and architect on Ouroboros Leios at IOG. Founder DNA and high agency, at home in distributed systems and secure software. I like to own problems end-to-end: build a rough working version early, find the risks, then iterate. My best work happens in small teams on hard problems, and I gladly take on more than pure engineering when a project needs it.
+Software engineer and solution architect with 10+ years of building production systems, and twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust: from mainframe migrations for Target, Walmart and a German insurer (16M lines of Cobol, €6M per year saved) to the Lace wallet backend (45% lower latency, 60%+ lower infrastructure cost) and CIP-0164, the public architecture standard for Cardano's throughput upgrade. Today I am engineer and architect on that protocol at Input Output (IOG) and, through my own studio, build LLM systems in production with Claude, MCP servers and Claude Skills. I ship a first version early, surface the risks and stay until it runs.
+
+#section("Technical skills")
+
+#grid(columns: (92pt, 1fr), column-gutter: 4pt, row-gutter: 4pt,
+  [*Languages*], [TypeScript (expert), JavaScript, Java, Kotlin, Rust, Swift, Python, SQL, Haskell (Plutus), Cobol (migration)],
+  [*Backend & APIs*], [Node.js, NestJS, Spring Boot, Vert.x, Django, Ruby on Rails, REST, gRPC, server-sent events, microservices, background workers],
+  [*Frontend & mobile*], [React, Next.js, Angular, Astro, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, web workers, offline-first apps],
+  [*Data & storage*], [PostgreSQL (row-level security), Supabase, Redis, pgvector, Elasticsearch / ELK stack, Cloudflare KV, chain indexing (bloom filters)],
+  [*Cloud & DevOps*], [AWS, Cloudflare Workers and Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux, node operations],
+  [*AI & LLM*], [LLM applications in production, Claude API, Claude Code, MCP servers, Claude Skills, AI agents, structured output with schema validation, embeddings and vector search, Whisper, prompt-injection-safe design; Microsoft Graph and HubSpot integration],
+  [*Architecture*], [Solution and technical architecture, system design, distributed systems, event-driven architecture, CQRS, event sourcing, API design, multi-tenant SaaS, legacy and mainframe modernisation, compilers (parser, AST, code generation), architecture decision records],
+  [*Quality & security*], [TDD, Jest, E2E test architecture, simulation-based validation, formal verification, spec-driven development; end-to-end encryption (Diffie-Hellman, AES-256-GCM), Secure Enclave, key management],
+  [*Blockchain & P2P*], [Cardano (eUTxO), Plutus smart contracts, wallets (CIP-30), consensus and peer-to-peer protocols, Byzantine fault tolerance, stake pool operations],
+  [*Leadership*], [Tech lead for teams of 4 to 20, offshore coordination, workshops and enablement, stakeholder management, RFCs and specifications, Agile],
+)
 
 #section("Experience")
 
-#exp("Software Engineer & Architect – Ouroboros Leios", "Oct 2026 – Present", [#link("https://www.iog.io/")[Input Output Global (IOG)] · Contract])[
-  Back on #link("http://leios.cardano-scaling.org/")[#text(fill: accent)[Ouroboros Leios]], building Cardano's high-throughput protocol towards mainnet.
+#exp("Software Engineer & Architect – Ouroboros Leios", "Oct 2026 – Present", [Input Output Global (IOG) · Contract · Cardano blockchain protocol])[
+  #b[Back on the throughput protocol I specified as architect (below), taking it from specification towards mainnet implementation.]
 ]
 
-#exp("Technical Architect – Byzantine-Resistant PubSub Network", "Feb 2026 – Oct 2026", [#link("https://www.iog.io/")[Input Output Global (IOG)] · Contract])[
-  Led research and development of #link("https://pubsub.cardano-scaling.org/")[#text(fill: accent)[Cardano PubSub]], a Byzantine-resistant publish/subscribe network, taking a team through formal verification of a research proposal and building the prototype.
-  #v(2pt)
-  #b[*Technical Leadership:* Led a team of 4 engineers and researchers designing a Byzantine-resistant pub/sub overlay network]
-  #b[*Formal Verification:* Took a team through formal verification of the #link("https://www.iog.io/papers/securecyclon-dependable-peer-sampling")[#text(fill: accent)[SecureCyclon]] peer-sampling protocol stack and built the working prototype via spec-driven development (#link("https://github.com/github/spec-kit")[#text(fill: accent)[spec-kit]])]
-  #b[*Protocol Security:* Reevaluated peer-sampling protocols for specific security properties]
+#exp("Freelance Software Engineer & Architect", "2024 – Present", [Self-employed, Berlin · as Pagebase 2024 – 2026 · AI automation, web and mobile apps · TypeScript, Claude, Supabase])[
+  #b[*AI intake automation, private equity firm:* About 24 deal leads a month were typed into HubSpot by hand. I built a pipeline that reads the mailbox (Microsoft Graph), has Claude extract structured data checked against a schema, and writes HubSpot lead drafts for human review and cards on a Microsoft Planner board; email content is treated as data, never as instructions. Since Sep 2026: 45 leads from 77 emails and 25 teasers; 3,819 emails in 2,012 conversations triaged into 726+ Planner cards.]
+  #b[*Field service platform, renewable energy group (solar, battery storage):* One of 6 developers on a multi-tenant field service portal and offline technician app (Next.js, Supabase, PostgreSQL row-level security). I own tenant isolation, role checks and the E2E test architecture (193 merged PRs since Sep 2026). Co-authored the team's Claude Code skills; after the team adopted them, merged PRs per month rose 3.5x (98 in Sep, 346 in Oct). Also built MCP servers and Claude Skills for the group's battery-management software (TypeScript, Rust).]
 ]
 
-#exp("Technical Architect – Ouroboros Leios", "Nov 2024 – Feb 2026", [#link("https://www.iog.io/")[Input Output Global (IOG)] · Contract])[
-  Led research and development of Ouroboros Leios, a high-throughput overlay protocol for Cardano blockchain, coordinating cross-functional team and driving toward mainnet implementation.
-  #v(2pt)
-  #b[*Technical Leadership & Team Coordination:* Direct team of 8 researchers and engineers across formal methods, protocol design, and prototype development]
-  #b[*Defining Direction:* Translated open research into executable roadmap—authored #link("https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md")[#text(fill: accent)[CIP-0164]] #linebreak() (Cardano Improvement Proposal, industry RFC comparable to Bitcoin's BIPs or IETF standards)]
-  #b[*Architecture & Strategy:* Designed simulation-driven approach validating protocol behavior before mainnet; created decision log tracking architectural choices and rationale]
-  #b[*Cross-Org Coordination:* Bridge formal methods researchers, protocol engineers, and product teams—navigating complex technical trade-offs]
-  #b[*Point of Contact:* Technical point of contact for the project: presented progress and findings in large internal reviews and publicly via monthly demo and review sessions for community and technical audiences (5k+ views per session, sustained over 1.5 years), the project #link("http://leios.cardano-scaling.org/")[#text(fill: accent)[website]], and regular reports]
-  #b[*MEV Analysis:* Investigated #link("https://ethereum.org/en/developers/docs/mev/")[#text(fill: accent)[MEV]] (Miner Extractable Value) impact on Leios via #link("https://leios.cardano-scaling.org/mempool-viz/")[#text(fill: accent)[mempool analysis and simulation]]]
-  #b[*Workshop Facilitation:* Organized week-long on-site workshop that reduced open research questions and aligned team on implementation strategy]
+#exp("Technical Architect – Byzantine-resistant PubSub", "Feb 2026 – Oct 2026", [Input Output Global (IOG) · Contract · Peer-to-peer networking])[
+  #b[A published peer-sampling protocol had to be proven safe before anything was built on it. I led 4 engineers and researchers through formal verification of the SecureCyclon stack and built the prototype from the specification (spec-driven development).]
 ]
 
-#exp("Technical Architect – Lace Wallet", "Nov 2022 – Nov 2024", [#link("https://www.iog.io/")[Input Output Global (IOG)] · Contract])[
-  Led technical architecture and backend infrastructure for Lace, a next-generation Cardano wallet, delivering significant performance improvements and new revenue-generating features.
-  #v(2pt)
-  #b[*Backend Re-Architecture:* Re-engineered from poll-based to event-driven architecture—45% latency reduction, 60%+ infrastructure cost savings]
-  #b[*Go-Live:* Took the re-architected backend to production for the public Lace 1.0 launch]
-  #b[*Custom Chain Indexer:* Built indexer with bloom filters and credential-based indexing; 2,000+ tx/s ingest capacity, sub-second wallet sync]
-  #b[*Industry Standards:* Authored #link("https://github.com/will-break-it/wallet-architecture/tree/main/docs/CIP/CIP-XXXX")[#text(fill: accent)[CIP proposal]] for wallet indexing standards adopted in ecosystem]
-  #b[*Product Leadership:* Led 7-person cross-functional team (3 FE, 2 BE, 1 QA, 1 PM) delivering MetaDex swap feature]
-  #b[*Shared Tooling:* Built transaction construction libraries and event-driven patterns adopted across multiple product teams]
-  #b[*Technical Innovation:* Developed background web worker sync approach later adopted by team as standard pattern]
+#exp("Technical Architect – Ouroboros Leios", "Nov 2024 – Feb 2026", [Input Output Global (IOG) · Contract · Protocol design, simulation, technical writing])[
+  #b[*Research to roadmap:* Open research had no implementable plan. I led 8 researchers and engineers and authored CIP-0164, the public architecture specification with concrete parameters that implementation teams now build against.]
+  #b[*Risk before mainnet:* Validated protocol behaviour by simulation before mainnet, kept a decision log of architectural choices and ran a week-long on-site workshop that closed open research questions. Technical point of contact in monthly public demos (5k+ views per session over 1.5 years).]
 ]
 
-#exp("Solutions Architect", "Nov 2021 – Nov 2022", [#link("https://www.iog.io/")[Input Output Global (IOG)] · Contract])[
-  Designed blockchain solutions and educated enterprise partners on Cardano's technical architecture.
-  #v(2pt)
-  #b[*Smart Contract Architecture:* Designed complete Plutus stack for collateralized debt position (CDP) platform]
-  #b[*Technical Education:* Conducted workshops for 100+ Amazon engineers on eUTxO model, smart contracts, and dApp patterns]
-  #b[*Node Deployment:* Helped Amazon design its provisioning and deployment scheme for running Cardano and Midnight nodes]
-  #b[*Knowledge Transfer:* Created training materials and hands-on exercises for blockchain education]
+#exp("Technical Architect – Lace Wallet", "Nov 2022 – Nov 2024", [Input Output Global (IOG) · Contract · Fintech / crypto wallet · TypeScript, CQRS, event sourcing])[
+  #b[*Re-architecture:* The polling backend got slower and costlier with every user. I moved it to an event-driven design (CQRS, event sourcing) and took it live for the public Lace 1.0 launch (\~10k users at launch, peak \~50k): 45% lower latency, 60%+ lower infrastructure cost.]
+  #b[*Indexer:* Built a chain indexer (bloom filters, credential-based indexing): 2,000+ transactions per second ingest, wallet sync in under 1 second.]
+  #b[*Delivery:* Led a 7-person cross-functional team (3 frontend, 2 backend, 1 QA, 1 PM) that shipped the MetaDex swap feature, Lace's first revenue stream; my sync and transaction libraries became the standard across teams.]
 ]
 
-#exp("Senior Software Engineer", "Feb 2020 – Nov 2021", "Mobility Data Lab GmbH, Berlin")[
-  Built IoT and data processing systems for connected vehicle platform.
-  #v(2pt)
-  #b[*Fleet Management:* Delivered complete OTA fleet-update pipeline for connected vehicle hardware]
-  #b[*IoT Platform:* Built OTA update mechanism (Rust embedded, Vert.x backend) with rollback capabilities]
-  #b[*Analytics:* Designed real-time data pipeline using ELK stack for Miles and Share Now car-sharing services]
-  #b[*Go-Live:* Launched the pilot in production with 20+ vehicles]
+#exp("Solutions Architect", "Nov 2021 – Nov 2022", [Input Output Global (IOG) · Contract · Enterprise partners incl. Amazon · Plutus, Haskell])[
+  #b[Helped Amazon design its provisioning and deployment scheme for Cardano and Midnight nodes, groundwork for its planned one-click node deployments; trained 100+ Amazon engineers on the eUTxO model, smart contracts and dApp patterns; designed a complete Plutus smart-contract stack for a collateralised debt position platform.]
 ]
 
-#exp("Software Engineer → Lead Engineer & Senior Software Engineer", "Sep 2016 – Nov 2019", link("https://www.deloitte.com/global/en/services/consulting/services/systems-delivery-modernization.html")[Deloitte, Austin TX → Ulm, Germany])[
-  Joined as Software Engineer in Austin, Texas, then relocated to Ulm, Germany as Senior Software Engineer, where I was promoted to lead a large-scale legacy system migration for a major German insurance company.
-  #v(2pt)
-  #b[*Migration Toolchain:* Redesigned Cobol-to-Java architecture for functional language (ISA); 3-stage pipeline: parser → AST → Java codegen, plus runtime emulation layer preserving original ISA/IDM behavior]
-  #b[*Business Impact:* Saved client €6M annually in licensing costs]
-  #b[*Go-Lives:* Delivered two production go-lives on separate migration projects: a major German insurer and a US state pension fund and social security agency]
-  #b[*Retail Clients:* Onsite with S&P 500 retailers Target and Walmart on programmatic mainframe-to-Java migrations (Cobol parsing, custom runtime, end-to-end tests) cutting mainframe licensing and support costs]
-  #b[*Team Growth:* Promoted to Lead within 24 months; scaled team from 3 to 20 engineers]
-  #b[*Global Coordination:* Coordinated with offshore teams in India; established testing standards adopted organization-wide]
+#exp("Senior Software Engineer", "Feb 2020 – Nov 2021", [Mobility Data Lab, Berlin · Connected vehicles / IoT · Rust (embedded), Java, Vert.x, ELK])[
+  #b[Built the over-the-air update pipeline (Rust embedded, Vert.x backend, rollback) and a real-time ELK data pipeline for the car-sharing services Miles and Share Now; launched the pilot in production with 20+ vehicles.]
 ]
 
-#exp("Co-Founder & CTO", "Feb 2015 – Sep 2016", link("https://cityxcape.com/")[CityXcape Inc., San Francisco])[
-  Technical co-founder of social discovery platform for exploring cities through community-driven recommendations.
-  #v(2pt)
-  #b[*Product Development:* Built native iOS app (Swift) and Django/Rails backend from concept to App Store launch]
-  #b[*Fundraising:* Raised ~€150k in seed funding from angel investors]
-  #b[*Team Leadership:* Led technical team of 2-3 contract developers; defined product vision and roadmap]
+#exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm, Germany · Insurance, pensions, retail · Java, Cobol, compilers])[
+  #b[*Mainframe modernisation:* Decades-old Cobol and legacy-DSL systems cost high licence fees. On-site with Target, Walmart, a German insurer and a US state pension fund, I built programmatic migrations to Java (parser → AST → code generation, custom runtime, end-to-end tests): 16M lines migrated, €6M per year in licence costs saved for the insurer.]
+  #b[*Leadership:* 2 production go-lives (German insurer, US pension agency); promoted to lead within 24 months; grew the team from 3 to 20 engineers, incl. offshore teams in India.]
 ]
 
-#section("Published Work")
-
-#exp("CIP-0164: Ouroboros Leios", "2025", "Cardano Improvement Proposal")[
-  Canonical architecture and design specification for Cardano's high-throughput overlay protocol—an open industry RFC comparable to Bitcoin's BIPs and IETF standards. Read it at #link("https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md")[#text(fill: accent)[CIP-0164]].
+#exp("Co-Founder & CTO – CityXcape", "Feb 2015 – Sep 2016", [CityXcape Inc., San Francisco · Social discovery app for exploring cities · Swift, Angular, Django, Rails])[
+  #b[Built the native iOS app, the first web app (Angular) and the backend from concept to App Store launch; raised \~€150k from angel investors; led 2 to 3 contract developers.]
 ]
 
-#section("Projects")
+#section("Founder projects & own products")
 
-#exp("Ouroboros Leios – Protocol Architecture & CIP", "2024 – Present", "Cardano Research")[
-  Co-authored protocol specification and architecture for Cardano's next-generation throughput layer.
-  #v(2pt)
-  #b[*CIP Authorship:* Principal author of #link("https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md")[#text(fill: accent)[CIP-0164]]—the canonical architecture design document guiding implementation teams]
-  #b[*Protocol Specification:* Translated academic research into implementable specification with concrete parameters and trade-offs]
-  #b[*Technical Documentation:* Created comprehensive #link("https://leios.cardano-scaling.org")[#text(fill: accent)[documentation site]] covering protocol mechanics, simulation results, and design rationale]
-]
-
-#exp("Dump it! – AI-Enhanced Note Taking", "2023 – 2025", "iOS, Android, Web")[
-  Cross-platform application with end-to-end encryption and sophisticated AI processing pipeline.
-  #v(2pt)
-  #b[*Full-Stack:* Native iOS (Swift/SwiftUI), Android (Kotlin/Compose), and React web app with feature parity]
-  #b[*E2E Encryption:* Diffie-Hellman key exchange + AES-256-GCM + iOS Secure Enclave—zero backend access to user data]
-  #b[*AI Pipeline:* Two-phase LLM processing (Claude for intent, pgvector for semantic search, Whisper for speech-to-text)]
-  #b[*Architecture:* Event-sourced with SSE streaming; offline-first with persistent queue sync]
-  #b[*Traction:* 5k+ notes, 200+ users, 70% weekly retention; shipped to App Store and Google Play]
-]
-
-#exp("Pagebase – Freelance Development Agency", "2024 – 2026", "Founder")[
-  Berlin-based agency that built Supabase/PostgreSQL backends, web and mobile apps, and AI automation. Retired in December 2026; the work continues under my own name.
-  #v(2pt)
-  #b[*Stack:* Supabase, PostgreSQL, React/React Native, edge functions, CI/CD]
-]
-
-#exp("Hausnummer – Property Deal Screening", "2026", "Solo Project")[
-  Screening tool for German residential investment listings, built and shipped solo.
-  #v(2pt)
-  #b[*Modelling:* Monthly cashflow before tax as the headline figure, after-tax estimates kept separate, break-even equity and cash-on-cash return; all assumptions visible and editable]
-  #b[*Stack:* Astro on Cloudflare Workers with KV; listing import extracts figures from a pasted link via browser rendering and structured output parsing]
-]
-
-#exp("Drip Dropz – NFT Marketplace", "2022 – 2024", "Cardano")[
-  Production NFT trading platform built from scratch.
-  #v(2pt)
-  #b[*Frontend:* React/TypeScript SPA with CIP-30 wallet integration and background web worker sync]
-  #b[*Smart Contracts:* Plutus integration for bidding, selling, swapping, and order management]
-  #b[*Launch:* 10k+ NFT listings; first revenue within 48 hours]
-  #b[*DevOps:* TDD practices with Jest; CI/CD pipeline for reliable deployments]
-]
-
-#exp("Berlin Pool – Stakepool Operations", "2021 – 2024", "Cardano Infrastructure")[
-  Operated Cardano consensus nodes contributing to network decentralization.
-  #v(2pt)
-  #b[*Node Operations:* Produced 2,000+ mainnet blocks; maintained 99.9% uptime; 15M+ ADA delegation]
-  #b[*Security:* Air-gapped cold key storage; secure key rotation procedures]
-  #b[*Infrastructure:* Automated deployment with Docker, Ansible, Terraform; Prometheus/Grafana monitoring]
-]
-
-#section("Technologies")
-
-#let skill(category, items) = {
-  text(weight: "bold", size: 9pt)[#category]
-  linebreak()
-  text(fill: muted, size: 9pt)[#items]
-}
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: (12pt, 6pt),
-  skill("Languages", "TypeScript (expert), Rust, Swift, Java/Kotlin, Python, Haskell/Plutus"),
-  skill("Infrastructure", "Distributed systems, Event-driven, PostgreSQL, Redis, gRPC, Microservices"),
-  skill("Security", "E2E encryption, Diffie-Hellman, AES-256, Secure Enclave/TEE, Key management"),
-  skill("AI/ML", "LLM integration (Claude, GPT-4), Vector search, Embeddings, Whisper"),
-  skill("Web & Mobile", "React, React Native, NestJS, Spring Boot, Vert.x, Swift/iOS, Kotlin/Android"),
-  skill("DevOps", "Docker, Terraform, Ansible, GitHub Actions, CI/CD, AWS, Prometheus/Grafana"),
-  skill("Blockchain & DLT", "Cardano (eUTxO), Plutus, CIP standards, Consensus protocols, Wallet standards"),
-  skill("Leadership", "Team building, Technical strategy, Architecture docs, Workshop facilitation"),
-)
+#b[*Dump it!* (iOS, Android, web): AI note-taking with end-to-end encryption; Claude for intent, pgvector for semantic search, Whisper for speech; event-sourced, offline-first. 200+ users, 70% weekly retention.]
+#b[*AlwaysSandy:* Beach volleyball network, one React Native codebase for web, iOS and Android; 170,000+ player profiles. *txflow.fun:* an LLM turns plain-language Cardano transaction flows into a DSL spec that Rust/WebAssembly validates, run deterministically on relays in 3 regions.]
+#b[*Drip Dropz:* NFT marketplace on Cardano (React, TypeScript, Plutus): 10k+ listings, first revenue within 48 hours. *Berlin Pool:* Cardano stake pool (Terraform, Ansible, Docker): 2,000+ mainnet blocks, 99.9% uptime.]
 
 #section("Education")
 
-#grid(
-  columns: (1fr, auto),
-  [*M.A. International Business* · #text(fill: muted)[Hult International Business School, San Francisco]],
-  text(fill: muted)[2014 – 2015]
-)
-#v(2pt)
-#grid(
-  columns: (1fr, auto),
-  [*B.Sc. Computer Science* · #text(fill: muted)[DHBW Stuttgart, Germany]],
-  text(fill: muted)[2011 – 2014]
-)
+*B.Sc. Computer Science*, DHBW Stuttgart (2011–14) · *M.A. International Business*, Hult Intl. Business School, San Francisco (2014–15)
