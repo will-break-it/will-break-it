@@ -40,6 +40,14 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 4. `npm test`. The sitemap, `/llms.txt`, the language links and the Markdown twin
    (`<url without trailing slash>.md`) are generated and checked.
 
+## Search engines
+
+`robots.txt` names `/sitemap.xml`, which the build generates. After each production deploy the
+workflow runs `scripts/indexnow.mjs`, which sends the sitemap URLs whose built file changed to
+IndexNow (Bing and others). The key is the name and content of the `<32 hex>.txt` file in
+`public/`; keep exactly one. The hashes of the last announced build live in the Actions cache,
+so when it has expired every URL is sent once. A failed submission only warns.
+
 ## Light and dark
 
 The site has two palettes. Both are lists of the same tokens at the top of

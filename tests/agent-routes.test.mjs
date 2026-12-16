@@ -13,6 +13,7 @@ import { onRequest as enquiry } from '../functions/api/enquiry.js';
 import { onRequest as mcp } from '../functions/mcp.js';
 import { forgetBriefCounts, overLimit, SITE_ADDRESS } from '../lib/enquiry.js';
 import { cardHash } from '../scripts/preview-card.mjs';
+import { changedUrls, findKey, hashSitemap } from '../scripts/indexnow.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -959,4 +960,17 @@ test('the retired studio is not offered as a live one, and running dates are wor
     // Role dates are in the page language.
     assert.doesNotMatch(file('/de/'), /class="job-date">[^<]*(Present|Oct )/);
     assert.match(file('/de/'), /class="job-date">Okt\. 2026 – heute</);
+});
+
+test('IndexNow: the key file is served and only changed URLs are announced', () => {
+    const key = findKey();
+    assert.equal(file(`/${key}.txt`), key);
+    const hashes = hashSitemap(dist);
+    assert.ok(Object.keys(hashes).includes('https://williwolff.com/de/'));
+    assert.deepEqual(changedUrls(null, hashes), Object.keys(hashes));
+    assert.deepEqual(changedUrls(hashes, hashes), []);
+    const edited = { ...hashes, 'https://williwolff.com/de/': 'x' };
+    const gone = { ...hashes, 'https://williwolff.com/old/': 'y' };
+    assert.deepEqual(changedUrls(hashes, edited), ['https://williwolff.com/de/']);
+    assert.deepEqual(changedUrls(gone, hashes), ['https://williwolff.com/old/']);
 });
