@@ -1,6 +1,6 @@
 # Willi Wolff
 
-Software Engineer · Technical Architect · Builder
+Senior Software Engineer · Solution Architect · Technical Architect · Gründer
 
 Berlin, Deutschland · Deutsch und Englisch · contact@williwolff.com · [williwolff.com](https://williwolff.com/) · [LinkedIn](https://linkedin.com/in/wwolff) · [GitHub](https://github.com/will-break-it)
 
@@ -8,185 +8,95 @@ Weitere Formate: [PDF](https://williwolff.com/willi-wolff-cv-de.pdf) · [JSON](h
 
 ## Profil
 
-Software Engineer mit über 10 Jahren Erfahrung, von Enterprise (Deloitte) über Blockchain-Infrastruktur (Bitcoin/Cardano) bis zu Mobile und IoT. Aktuell Software Engineer und Architekt für Ouroboros Leios bei IOG. Gründer-DNA und High Agency, zuhause in verteilten Systemen und sicherer Software. Ich übernehme Probleme End-to-End: früh eine grobe, lauffähige Version bauen, Risiken aufdecken, dann iterieren. Am besten arbeite ich in kleinen Teams an anspruchsvollen Problemen und übernehme gerne auch Aufgaben über die reine Entwicklung hinaus, wenn ein Projekt es braucht.
+Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust: von Mainframe-Migrationen für Target, Walmart und einen deutschen Versicherer (16 Mio. Zeilen Cobol, 6 Mio. € pro Jahr eingespart) über das Lace-Wallet-Backend (45 % weniger Latenz, über 60 % geringere Infrastrukturkosten) bis zu CIP-0164, dem öffentlichen Architekturstandard für Cardanos Durchsatz-Upgrade. Heute arbeite ich an diesem Protokoll bei Input Output (IOG) und baue mit meinem Studio LLM-Systeme in Produktion (Claude, MCP-Server, Claude Skills). Ich liefere früh, benenne Risiken und bleibe, bis es läuft.
+
+## Technische Kenntnisse
+
+- **Sprachen:** TypeScript (Experte), JavaScript, Java, Kotlin, Rust, Swift, Python, SQL, Haskell (Plutus), Cobol
+- **Backend & APIs:** Node.js, NestJS, Spring Boot, Vert.x, Django, Ruby on Rails, REST, gRPC, Server-Sent Events, Microservices, Background Worker
+- **Frontend & Mobile:** React, Next.js, Angular, Astro, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, Web Worker, Offline-first-Apps
+- **Daten & Speicher:** PostgreSQL (Row-Level Security), Supabase, Redis, pgvector, Elasticsearch / ELK-Stack, Cloudflare KV, Chain-Indexing (Bloom-Filter)
+- **Cloud & DevOps:** AWS, Cloudflare Workers und Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux, Node-Betrieb
+- **KI & LLM:** LLM-Anwendungen in Produktion, Claude API, Claude Code, MCP-Server, Claude Skills, KI-Agenten, Structured Output mit Schema-Validierung, Embeddings und Vektorsuche, Whisper, Schutz vor Prompt Injection; Integration von Microsoft Graph und HubSpot
+- **Architektur:** Lösungs- und technische Architektur, Systemdesign, verteilte Systeme, eventgetriebene Architektur, CQRS, Event Sourcing, API-Design, mandantenfähige SaaS, Legacy- und Mainframe-Modernisierung, Compilerbau (Parser, AST, Codegenerierung), Architecture Decision Records
+- **Qualität & Sicherheit:** TDD, Jest, E2E-Testarchitektur, simulationsbasierte Validierung, formale Verifikation, spec-driven Development; Ende-zu-Ende-Verschlüsselung (Diffie-Hellman, AES-256-GCM), Secure Enclave, Key Management
+- **Blockchain & P2P:** Cardano (eUTxO), Plutus Smart Contracts, Wallets (CIP-30), Konsens- und Peer-to-Peer-Protokolle, byzantinische Fehlertoleranz, Stake-Pool-Betrieb
+- **Führung:** Tech Lead für Teams von 4 bis 20, Offshore-Koordination, Workshops und Enablement, Stakeholder-Management, RFCs und Spezifikationen, Agile
 
 ## Berufserfahrung
 
 ### Software Engineer & Architekt – Ouroboros Leios
 
-[Input Output Global (IOG)](https://www.iog.io/) · Auf Vertragsbasis · Okt 2026 – Heute
+Input Output Global (IOG) · Auf Vertragsbasis · Cardano-Blockchain-Protokoll · Okt 2026 – heute
 
-Zurück bei [Ouroboros Leios](http://leios.cardano-scaling.org/), Arbeit am Hochdurchsatz-Protokoll für Cardano auf dem Weg ins Mainnet.
+- Zurück bei dem Durchsatz-Protokoll, das ich als Architekt spezifiziert habe (unten), jetzt auf dem Weg zur Mainnet-Implementierung.
 
-### Technischer Architekt – Byzantine-Resistant PubSub Network
+### Freiberuflicher Software Engineer & Architekt
 
-[Input Output Global (IOG)](https://www.iog.io/) · Auf Vertragsbasis · Feb 2026 – Okt 2026
+Selbstständig, Berlin · als Pagebase 2024 – 2026 · KI-Automatisierung, Web- und Mobile-Apps · TypeScript, Claude, Supabase, React Native · 2024 – heute
 
-Leitete Forschung und Entwicklung von [Cardano PubSub](https://pubsub.cardano-scaling.org/), einem Byzantine-resistenten Publish/Subscribe-Netzwerk: führte ein Team durch die formale Verifikation eines Forschungsvorschlags und entwickelte den Prototyp.
+- **KI-Eingangsautomatisierung, Private-Equity-Firma:** Rund 24 Deal-Leads pro Monat wurden von Hand in HubSpot erfasst. Meine Pipeline liest das Postfach (Microsoft Graph), extrahiert mit Claude schemageprüfte Daten und legt HubSpot-Lead-Entwürfe zur Prüfung sowie Microsoft-Planner-Karten an; E-Mail-Inhalte gelten als Daten, nie als Anweisungen. Seit Sep 2026: 45 Leads aus 77 Mails und 25 Teasern; 3.819 Mails in 2.012 Gesprächen zu 726+ Planner-Karten verarbeitet.
+- **Field-Service-Plattform, Unternehmensgruppe für erneuerbare Energien (Solar, Batteriespeicher):** Einer von 6 Entwicklern an einem mandantenfähigen Field-Service-Portal mit Offline-Techniker-App (Next.js, Supabase, PostgreSQL Row-Level Security). Zuständig für Mandantentrennung, Rollen und E2E-Testarchitektur (193 gemergte PRs seit Sep 2026). Claude-Code-Skills des Teams mitentwickelt; nach deren Einführung stieg die Zahl gemergter PRs pro Monat um das 3,5-Fache (98 im Sep, 346 im Okt). Dazu MCP-Server und Claude Skills für deren Batteriemanagement-Software.
 
-- **Technische Leitung:** Leitete ein Team von 4 Ingenieuren und Forschern beim Entwurf eines Byzantine-resistenten Pub/Sub-Overlay-Netzwerks
-- **Formale Verifikation:** Führte ein Team durch die formale Verifikation des [SecureCyclon](https://www.iog.io/papers/securecyclon-dependable-peer-sampling) Peer-Sampling-Protokoll-Stacks und entwickelte den funktionsfähigen Prototyp mittels Spec-Driven Development ([spec-kit](https://github.com/github/spec-kit))
-- **Protokollsicherheit:** Neubewertung von Peer-Sampling-Protokollen mit spezifischen Sicherheitseigenschaften
+### Technical Architect – Byzantine-resistentes PubSub
 
-### Technischer Architekt – Ouroboros Leios
+Input Output Global (IOG) · Auf Vertragsbasis · Peer-to-Peer-Netzwerke · Feb 2026 – Okt 2026
 
-[Input Output Global (IOG)](https://www.iog.io/) · Auf Vertragsbasis · Nov 2024 – Feb 2026
+- Ein Peer-Sampling-Protokoll musste vor dem Weiterbau als sicher nachgewiesen sein. Ich habe 4 Engineers und Forscher durch die formale Verifikation des SecureCyclon-Stacks geführt und den Prototyp aus der Spezifikation gebaut (Spec-driven Development).
 
-Leitete Forschung und Entwicklung von Ouroboros Leios, einem Hochdurchsatz-Overlay-Protokoll für die Cardano Blockchain, koordinierte ein cross-funktionales Team und trieb die Umsetzung Richtung Mainnet voran.
+### Technical Architect – Ouroboros Leios
 
-- **Technische Leitung & Teamkoordination:** Leite ein Team von 8 Forschern und Engineers über formale Methoden, Protokolldesign und Prototypentwicklung hinweg
-- **Richtungsvorgabe:** Übersetzte offene Forschung in eine umsetzbare Roadmap — verfasste [CIP-0164](https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md) (Cardano Improvement Proposal, Industrie-RFC vergleichbar mit Bitcoins BIPs oder IETF-Standards)
-- **Architektur & Strategie:** Entwarf einen simulationsgetriebenen Ansatz zur Validierung des Protokollverhaltens vor dem Mainnet; erstellte ein Decision-Log zur Nachverfolgung architektonischer Entscheidungen und deren Begründung
-- **Cross-Org-Koordination:** Verbinde Forscher formaler Methoden, Protokoll-Engineers und Produktteams — navigiere komplexe technische Trade-offs
-- **Ansprechpartner:** Technischer Ansprechpartner des Projekts: präsentierte Fortschritte und Ergebnisse in großen internen Reviews sowie öffentlich über monatliche Demo- und Review-Sessions für Community und technisches Publikum (5k+ Aufrufe pro Session, über 1,5 Jahre), die Projekt-[Website](http://leios.cardano-scaling.org/) und regelmäßige Reports
-- **MEV-Analyse:** Untersuchte [MEV](https://ethereum.org/en/developers/docs/mev/)-Auswirkungen (Miner Extractable Value) auf Leios mittels [Mempool-Analyse und -Simulation](https://leios.cardano-scaling.org/mempool-viz/)
-- **Workshop-Leitung:** Organisierte einen einwöchigen On-Site-Workshop, der offene Forschungsfragen reduzierte und das Team auf die Umsetzungsstrategie ausrichtete
+Input Output Global (IOG) · Auf Vertragsbasis · Protokolldesign, Simulation, technisches Schreiben · Nov 2024 – Feb 2026
 
-### Technischer Architekt – Lace Wallet
+- **Von Forschung zur Roadmap:** Offene Forschung ohne umsetzbaren Plan: Ich habe 8 Forscher und Engineers geleitet und CIP-0164 verfasst, die öffentliche Architekturspezifikation mit konkreten Parametern für die Implementierungsteams.
+- **Risiko vor dem Mainnet:** Protokollverhalten vor dem Mainnet per Simulation validiert, ein Entscheidungslog der Architekturentscheidungen geführt und einen einwöchigen Vor-Ort-Workshop organisiert, der offene Forschungsfragen geklärt hat. Technischer Ansprechpartner in monatlichen öffentlichen Demos (5k+ Aufrufe pro Session über 1,5 Jahre).
 
-[Input Output Global (IOG)](https://www.iog.io/) · Auf Vertragsbasis · Nov 2022 – Nov 2024
+### Technical Architect – Lace Wallet
 
-Leitete die technische Architektur und Backend-Infrastruktur für Lace, ein Cardano-Wallet der nächsten Generation, mit erheblichen Performance-Verbesserungen und neuen umsatzgenerierenden Features.
+Input Output Global (IOG) · Auf Vertragsbasis · Fintech / Krypto-Wallet · TypeScript, CQRS, Event Sourcing · Nov 2022 – Nov 2024
 
-- **Backend-Neuarchitektur:** Von poll-basierter auf event-getriebene Architektur umgestellt — 45% weniger Latenz, 60%+ Einsparungen bei Infrastrukturkosten
-- **Go-Live:** Brachte das neu architektierte Backend für den öffentlichen Lace-1.0-Launch in Produktion
-- **Eigener Chain-Indexer:** Indexer mit Bloom-Filtern und credential-basiertem Indexing entwickelt; 2.000+ Tx/s Ingest-Kapazität, Wallet-Sync unter einer Sekunde
-- **Industriestandards:** Verfasste einen [CIP-Vorschlag](https://github.com/will-break-it/wallet-architecture/tree/main/docs/CIP/CIP-XXXX) für Wallet-Indexing-Standards, der im Ökosystem übernommen wurde
-- **Produktleitung:** Leitete ein 7-köpfiges cross-funktionales Team (3 FE, 2 BE, 1 QA, 1 PM) bei der Auslieferung des MetaDex-Swap-Features
-- **Gemeinsame Tools:** Entwickelte Bibliotheken zur Transaktionskonstruktion und event-getriebene Patterns, die von mehreren Produktteams übernommen wurden
-- **Technische Innovation:** Entwickelte einen Hintergrund-Web-Worker-Sync-Ansatz, der später vom Team als Standard-Pattern übernommen wurde
+- **Neuarchitektur:** Das Polling-Backend wurde mit jedem Nutzer langsamer und teurer; ich habe es eventgetrieben neu aufgebaut (CQRS, Event Sourcing) und zum öffentlichen Launch von Lace 1.0 live gebracht (~10k Nutzer zum Launch, Spitze ~50k): 45 % weniger Latenz, über 60 % geringere Infrastrukturkosten.
+- **Indexer:** Chain-Indexer gebaut (Bloom-Filter, Credential-basiertes Indexing): 2.000+ Transaktionen pro Sekunde Ingest, Wallet-Sync < 1 s.
+- **Lieferung:** 7-köpfiges cross-funktionales Team (3 Frontend, 2 Backend, 1 QA, 1 PM) geführt, das das MetaDex-Swap-Feature ausgeliefert hat, Laces erste Einnahmequelle.
 
 ### Solutions Architect
 
-[Input Output Global (IOG)](https://www.iog.io/) · Auf Vertragsbasis · Nov 2021 – Nov 2022
+Input Output Global (IOG) · Auf Vertragsbasis · Enterprise-Partner inkl. Amazon · Plutus, Haskell · Nov 2021 – Nov 2022
 
-Entwarf Blockchain-Lösungen und schulte Enterprise-Partner in Cardanos technischer Architektur.
-
-- **Smart-Contract-Architektur:** Entwarf den kompletten Plutus-Stack für eine Collateralized-Debt-Position-(CDP)-Plattform
-- **Technische Schulung:** Führte Workshops für 100+ Amazon-Engineers zum eUTxO-Modell, Smart Contracts und dApp-Patterns durch
-- **Node-Deployment:** Unterstützte Amazon beim Entwurf des Provisioning- und Deployment-Konzepts für Cardano- und Midnight-Nodes
-- **Wissenstransfer:** Erstellte Schulungsmaterialien und praktische Übungen für Blockchain-Ausbildung
+- Amazon beim Provisioning- und Deployment-Konzept für Cardano- und Midnight-Nodes unterstützt, Grundlage für geplante One-Click-Node-Deployments; 100+ Amazon Engineers zu eUTxO-Modell, Smart Contracts und dApp-Patterns geschult; kompletten Plutus-Smart-Contract-Stack für eine Collateralized-Debt-Position-Plattform entworfen.
 
 ### Senior Software Engineer
 
-Mobility Data Lab GmbH, Berlin · Feb 2020 – Nov 2021
+Mobility Data Lab, Berlin · Vernetzte Fahrzeuge / IoT · Rust (embedded), Java, Vert.x, ELK · Feb 2020 – Nov 2021
 
-Entwickelte IoT- und Datenverarbeitungssysteme für eine Connected-Vehicle-Plattform.
+- Over-the-Air-Update-Pipeline gebaut (Rust embedded, Vert.x-Backend, Rollback) sowie eine Echtzeit-ELK-Datenpipeline für die Carsharing-Dienste Miles und Share Now; Pilot mit 20+ Fahrzeugen in Produktion gebracht.
 
-- **Fleet Management:** Lieferte eine komplette OTA-Flotten-Update-Pipeline für Connected-Vehicle-Hardware
-- **IoT-Plattform:** Entwickelte einen OTA-Update-Mechanismus (Rust embedded, Vert.x-Backend) mit Rollback-Fähigkeit
-- **Analytics:** Entwarf eine Echtzeit-Datenpipeline mit ELK-Stack für die Carsharing-Dienste Miles und Share Now
-- **Go-Live:** Pilot mit 20+ Fahrzeugen produktiv gestartet
+### Software Engineer → Lead Engineer
 
-### Software Engineer → Lead Engineer & Senior Software Engineer
+Deloitte Consulting · Austin, TX → Ulm · Versicherung, Pensionskassen, Handel · Java, Cobol, Compilerbau · Sep 2016 – Nov 2019
 
-[Deloitte, Austin TX → Ulm, Deutschland](https://www.deloitte.com/global/en/services/consulting/services/systems-delivery-modernization.html) · Sep 2016 – Nov 2019
+- **Mainframe-Modernisierung:** Jahrzehntealte Cobol- und Legacy-DSL-Systeme verursachten hohe Lizenzkosten. Vor Ort bei Target, Walmart, einem deutschen Versicherer und einem US-Pensionsfonds habe ich programmatische Migrationen nach Java gebaut (Parser → AST → Codegenerierung, eigene Runtime, End-to-End-Tests): 16 Mio. Zeilen migriert, 6 Mio. € Lizenzkosten pro Jahr für den Versicherer eingespart.
+- **Führung:** 2 produktive Go-lives (deutscher Versicherer, US-Pensionsträger); innerhalb von 24 Monaten zum Lead befördert; Team von 3 auf 20 Engineers aufgebaut, inkl. Offshore-Teams in Indien.
 
-Startete als Software Engineer in Austin, Texas, wechselte dann nach Ulm, Deutschland als Senior Software Engineer, wo ich zum Lead befördert wurde, um eine groß angelegte Legacy-System-Migration für einen großen deutschen Versicherer zu leiten.
+### Mitgründer & CTO – CityXcape
 
-- **Migrations-Toolchain:** Redesign der Cobol-zu-Java-Architektur für eine funktionale Sprache (ISA); 3-stufige Pipeline: Parser → AST → Java-Codegen, plus Runtime-Emulationsschicht zur Wahrung des ursprünglichen ISA/IDM-Verhaltens
-- **Business Impact:** Sparte dem Kunden jährlich 6 Mio. € an Lizenzkosten
-- **Go-Lives:** Zwei Produktiv-Go-Lives in separaten Migrationsprojekten: ein großer deutscher Versicherer sowie Pensionsfonds und Sozialversicherung eines US-Bundesstaats
-- **Handelskunden:** Vor Ort bei den S&P-500-Händlern Target und Walmart: programmatische Mainframe-zu-Java-Migrationen (Cobol-Parsing, eigene Runtime, End-to-End-Tests) zur Senkung von Mainframe-Lizenz- und Supportkosten
-- **Team-Wachstum:** Innerhalb von 24 Monaten zum Lead befördert; Team von 3 auf 20 Engineers skaliert
-- **Globale Koordination:** Koordination mit Offshore-Teams in Indien; etablierte organisationsweit übernommene Teststandards
+CityXcape Inc., San Francisco · Social-Discovery-App zum Entdecken von Städten · Swift, Angular, Django, Rails · Feb 2015 – Sep 2016
 
-### Co-Founder & CTO
+- Native iOS-App, erste Web-App (Angular) und Backend vom Konzept bis zum App-Store-Launch gebaut; ~150k € von Business Angels eingeworben; 2 bis 3 externe Entwickler geführt.
 
-[CityXcape Inc., San Francisco](https://cityxcape.com/) · Feb 2015 – Sep 2016
+## Gründungsprojekte & eigene Produkte
 
-Technischer Mitgründer einer Social-Discovery-Plattform zum Erkunden von Städten über Community-getriebene Empfehlungen.
-
-- **Produktentwicklung:** Entwickelte eine native iOS-App (Swift) und ein Django/Rails-Backend vom Konzept bis zum App-Store-Launch
-- **Fundraising:** Sammelte ~150k € Seed-Finanzierung von Angel-Investoren ein
-- **Teamleitung:** Leitete ein technisches Team von 2-3 Vertragsentwicklern; definierte Produktvision und Roadmap
-
-## Veröffentlichungen
-
-### CIP-0164: Ouroboros Leios
-
-Cardano Improvement Proposal · 2025
-
-Kanonische Architektur- und Design-Spezifikation für Cardanos Hochdurchsatz-Overlay-Protokoll — ein offener Industrie-RFC vergleichbar mit Bitcoins BIPs und IETF-Standards. Nachzulesen unter [CIP-0164](https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md).
-
-## Projekte
-
-### Ouroboros Leios – Protokollarchitektur & CIP
-
-Cardano Research · 2024 – Heute
-
-Co-Autor der Protokollspezifikation und Architektur für Cardanos Durchsatzschicht der nächsten Generation.
-
-- **CIP-Autorenschaft:** Hauptautor von [CIP-0164](https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md) — dem kanonischen Architektur-Design-Dokument, das Implementierungsteams leitet
-- **Protokollspezifikation:** Übersetzte akademische Forschung in eine implementierbare Spezifikation mit konkreten Parametern und Trade-offs
-- **Technische Dokumentation:** Erstellte eine umfassende [Dokumentations-Website](https://leios.cardano-scaling.org) zu Protokollmechanik, Simulationsergebnissen und Design-Begründungen
-
-### Dump it! – KI-gestützte Notizen
-
-iOS, Android, Web · 2023 – 2025
-
-Plattformübergreifende Anwendung mit Ende-zu-Ende-Verschlüsselung und ausgefeilter KI-Verarbeitungspipeline.
-
-- **Full-Stack:** Native iOS-(Swift/SwiftUI), Android-(Kotlin/Compose) und React-Web-App mit Feature-Parität
-- **E2E-Verschlüsselung:** Diffie-Hellman-Schlüsselaustausch + AES-256-GCM + iOS Secure Enclave — kein Backend-Zugriff auf Nutzerdaten
-- **KI-Pipeline:** Zweiphasige LLM-Verarbeitung (Claude für Intent, pgvector für semantische Suche, Whisper für Speech-to-Text)
-- **Architektur:** Event-sourced mit SSE-Streaming; offline-first mit persistenter Queue-Synchronisation
-- **Traction:** 5k+ Notizen, 200+ Nutzer, 70% wöchentliche Retention; ausgeliefert im App Store und bei Google Play
-
-### Pagebase – Freelance-Entwicklungsagentur
-
-Gründer · 2024 – 2026
-
-Berliner Agentur, die Supabase/PostgreSQL-Backends, Web- und Mobile-Apps sowie KI-Automatisierung baute. Im Dezember 2026 eingestellt; die Arbeit läuft unter meinem eigenen Namen weiter.
-
-- **Stack:** Supabase, PostgreSQL, React/React Native, Edge Functions, CI/CD
-
-### Hausnummer – Immobilien-Objektprüfung
-
-Eigenprojekt · 2026
-
-Prüfwerkzeug für deutsche Wohnimmobilien-Anzeigen, allein gebaut und veröffentlicht.
-
-- **Berechnung:** Monatlicher Cashflow vor Steuern als Kennzahl, Nachsteuer-Schätzungen getrennt ausgewiesen, Break-even-Eigenkapital und Cash-on-Cash-Rendite; alle Annahmen sichtbar und editierbar
-- **Stack:** Astro auf Cloudflare Workers mit KV; Anzeigen-Import liest Kennzahlen aus einem eingefügten Link über Browser-Rendering und strukturierte Ausgabe
-
-### Drip Dropz – NFT-Marktplatz
-
-Cardano · 2022 – 2024
-
-Produktive NFT-Handelsplattform von Grund auf entwickelt.
-
-- **Frontend:** React/TypeScript-SPA mit CIP-30-Wallet-Integration und Hintergrund-Web-Worker-Sync
-- **Smart Contracts:** Plutus-Integration für Bieten, Verkaufen, Swappen und Order-Management
-- **Launch:** 10k+ NFT-Listings; erster Umsatz innerhalb von 48 Stunden
-- **DevOps:** TDD-Praktiken mit Jest; CI/CD-Pipeline für zuverlässige Deployments
-
-### Berlin Pool – Stakepool-Betrieb
-
-Cardano-Infrastruktur · 2021 – 2024
-
-Betrieb von Cardano-Consensus-Nodes zur Netzwerk-Dezentralisierung.
-
-- **Node-Betrieb:** 2.000+ Mainnet-Blöcke produziert; 99,9% Uptime; 15M+ ADA Delegation
-- **Sicherheit:** Air-gapped Cold-Key-Storage; sichere Key-Rotation-Verfahren
-- **Infrastruktur:** Automatisiertes Deployment mit Docker, Ansible, Terraform; Prometheus/Grafana-Monitoring
-
-## Technologien
-
-- **Sprachen:** TypeScript (Experte), Rust, Swift, Java/Kotlin, Python, Haskell/Plutus
-- **Infrastruktur:** Verteilte Systeme, Event-getrieben, PostgreSQL, Redis, gRPC, Microservices
-- **Sicherheit:** E2E-Verschlüsselung, Diffie-Hellman, AES-256, Secure Enclave/TEE, Key Management
-- **KI/ML:** LLM-Integration (Claude, GPT-4), Vektorsuche, Embeddings, Whisper
-- **Web & Mobile:** React, React Native, NestJS, Spring Boot, Vert.x, Swift/iOS, Kotlin/Android
-- **DevOps:** Docker, Terraform, Ansible, GitHub Actions, CI/CD, AWS, Prometheus/Grafana
-- **Blockchain & DLT:** Cardano (eUTxO), Plutus, CIP-Standards, Consensus-Protokolle, Wallet-Standards
-- **Führung:** Teamaufbau, Technische Strategie, Architektur-Dokumentation, Workshop-Leitung
+- **Dump it!:** (iOS, Android, Web): KI-Notizen mit Ende-zu-Ende-Verschlüsselung; Claude für Intent-Erkennung, pgvector für semantische Suche, Whisper für Sprache; Event-sourced, offline-first. 200+ Nutzer, 70 % wöchentliche Retention.
+- **AlwaysSandy:** Beachvolleyball-Netzwerk aus einer React-Native-Codebasis für Web, iOS und Android; 170.000+ Spielerprofile.
+- **txflow.fun:** Ein LLM übersetzt Cardano-Transaktionsabläufe aus Alltagssprache in eine DSL-Spezifikation, die Rust/WebAssembly validiert, deterministisch ausgeführt auf Relays in 3 Regionen.
+- **Drip Dropz:** NFT-Marktplatz auf Cardano (React, TypeScript, Plutus): 10k+ Angebote, erster Umsatz nach 48 Stunden.
+- **Berlin Pool:** Cardano-Stake-Pool (Terraform, Ansible, Docker): 2.000+ Mainnet-Blöcke, 99,9 % Uptime.
 
 ## Ausbildung
 
-- **M.A. International Business** · Hult International Business School, San Francisco · 2014 – 2015
-- **B.Sc. Informatik** · DHBW Stuttgart, Deutschland · 2011 – 2014
+- **B.Sc. Informatik** · DHBW Stuttgart · 2011 – 2014
+- **M.A. International Business** · Hult Intl. Business School, San Francisco · 2014 – 2015
 
 ---
 
-Stand: 2026-12-15
+Stand: 2026-12-16
