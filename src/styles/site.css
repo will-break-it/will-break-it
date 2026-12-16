@@ -1208,6 +1208,29 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 }
 .worked-with strong { color: var(--ink); margin-right: var(--s-2); }
 
+/* Reviews: client quotes, word for word, in the language they were written in. */
+.reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--s-5);
+    align-items: start;
+}
+.review {
+    margin: 0;
+    padding-left: var(--s-4);
+    border-left: 3px solid var(--brand);
+}
+.review blockquote { margin: 0; color: var(--ink); }
+.review blockquote p + p { margin-top: var(--s-3); }
+.review figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--s-3);
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+.review figcaption strong { color: var(--ink); }
+
 /* Brief: the form and its machine-readable twin, side by side. */
 .brief {
     display: flex;

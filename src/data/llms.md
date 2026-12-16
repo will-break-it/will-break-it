@@ -61,6 +61,7 @@ The home page is one page, read top to bottom:
 
 - `/#home` — who he is, with his terms at a glance: availability, rate, engagement, location, languages
 - `/#work` — what he takes on, in four lanes, each with a result behind it and a link to its service page and case studies
+- `/#reviews` — two client reviews from Google, quoted in full
 - `/#brief` — the brief form, next to the same request as JSON
 - `/#cv` — the CV as PDF, Markdown and JSON, in English and German
 - `/#now` — projects at a glance (counts that filter the project list) and a GitHub
@@ -153,6 +154,24 @@ Cloudflare Workers, AWS.
 
 - **M.A. International Business** — Hult International Business School, San Francisco (2014–2015)
 - **B.Sc. Computer Science** — DHBW Stuttgart, Germany (2011–2014)
+
+## What clients say
+
+Two 5-star Google reviews from website clients, word for word as posted (also on https://williwolff.com/#reviews):
+
+**Jaroslav Pupak, Underwater Journeys, February 2026, in English:**
+
+> Will is true visionary. We simply asked him to create our website and trusted him with the process—and what he delivered exceeded all expectations. His creativity is outstanding, and the way he customized our business identity into the website was remarkable.
+>
+> Beyond visual design, Will also helped bring clarity and structure to what we do and what we offer, broadening our perspective in the process. He has an exceptional ability to “connect the dots,” ensuring not only a beautiful website but also one with real visibility and purpose.
+>
+> On top of that, Will is incredibly easy to work with. He is full of ideas, and his approach is thoughtful, collaborative, and inspiring. He also managed to automate processes we didn’t even know were possible, which has made a real difference to how we operate.
+>
+> We highly recommend Will to anyone looking for both creative excellence and strategic insight.
+
+**Ira, March 2026, in German:**
+
+> Ich habe innerhalb kürzester Zeit eine wunderschöne Website bekommen die meine Erwartungen wirklich übertroffen hat. Die Kommunikation lief reibungslos. Im gemeinsamen Gespräch haben wir zusammen die Idee erarbeitet und ich wurde top beraten. Vielen Dank!
 
 ## Websites and small products
 

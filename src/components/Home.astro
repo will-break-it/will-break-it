@@ -11,6 +11,7 @@ import { entries } from '../lib/content';
 
 import lead from '../partials/home/lead.html?raw';
 import work from '../partials/home/work.html?raw';
+import reviews from '../partials/home/reviews.html?raw';
 import brief from '../partials/home/brief.html?raw';
 import cv from '../partials/home/cv.html?raw';
 import now from '../partials/home/now.html?raw';
@@ -29,6 +30,7 @@ const SECTION_NAMES: Record<Lang, Record<string, string>> = {
     de: {
         ...T.de.nav,
         brief: T.de.sendBrief,
+        reviews: 'Was Kunden sagen',
         technologies: 'Womit ich gearbeitet habe',
         publications: 'Veröffentlichte Spezifikationen',
     },
@@ -66,7 +68,7 @@ function since(html: string) {
         return [y && `${y} ${y === 1 ? 'yr' : 'yrs'}`, m && `${m} mo`].filter(Boolean).join(' ');
     });
 }
-const sections = [work, brief, cv, now, projects, since(experience), technologies, publications];
+const sections = [work, reviews, brief, cv, now, projects, since(experience), technologies, publications];
 ---
 <Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths} jsonld={jsonld} markdownPath="/llms.txt" onHome>
     <Fragment slot="head">
