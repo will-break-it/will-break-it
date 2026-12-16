@@ -74,6 +74,7 @@ async function main([manifestPath, flag]) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json; charset=utf-8' },
                 body: JSON.stringify({ host, key, keyLocation: `https://${host}/${key}.txt`, urlList: urls }),
+                signal: AbortSignal.timeout(30_000),
             });
             // 200: received. 202: received, key check still pending.
             sent = response.status === 200 || response.status === 202;
