@@ -29,10 +29,10 @@
   ],
   "skills": {
     "languages": ["TypeScript", "JavaScript", "Rust", "Swift", "Kotlin", "Java", "Python", "Haskell", "Agda"],
-    "web": ["React", "Next.js", "Astro", "Tailwind", "Node.js", "NestJS", "Spring Boot", "Vert.x"],
+    "web": ["React", "Next.js", "Astro", "Tailwind CSS", "Node.js", "NestJS", "Spring Boot", "Vert.x"],
     "mobile": ["React Native", "Flutter", "iOS (Swift, SwiftUI)", "Android (Kotlin, Jetpack Compose)"],
     "ai": ["Claude API", "OpenRouter", "Model Context Protocol (MCP)", "structured outputs", "pgvector", "Whisper"],
-    "data_and_infrastructure": ["PostgreSQL", "Supabase", "Redis", "Docker", "Terraform", "Ansible", "GitHub Actions", "Cloudflare Workers", "AWS"],
+    "data_and_infrastructure": ["PostgreSQL", "Supabase", "Redis", "Docker", "Terraform", "Ansible", "GitHub Actions", "Cloudflare Workers", "AWS", "AWS EC2"],
     "distributed_systems": ["Cardano (eUTxO)", "Plutus", "consensus protocols", "CQRS", "event sourcing", "formal verification"]
   },
   "contact": {

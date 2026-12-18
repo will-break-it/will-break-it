@@ -12,7 +12,7 @@ facts:
   role: "Technical Architect. Seit Oktober 2026 wieder als Engineer und Architekt bei Leios"
   period: "November 2024 bis Februar 2026"
   team: "8 Forscher und Engineers"
-  stack: "Protokolldesign, Simulation, Agda, technisches Schreiben"
+  stack: "Protokolldesign, große Netzwerksimulationen auf AWS EC2, Agda, technisches Schreiben"
   result: "CIP-0164, eine öffentliche Spezifikation mit konkreten Parametern"
 proof:
   - label: "CIP-0164: Ouroboros Leios"
@@ -34,7 +34,7 @@ Zwischen dem Papier und einem Mainnet-Release lag eine lange Liste offener Frage
 Ich habe fünfzehn Monate lang Forschung und Entwicklung geleitet und war der technische Ansprechpartner für das Projekt.
 
 - **Forschung in eine Roadmap überführt.** Ich habe die offenen Fragen in einen umsetzbaren Plan übersetzt und CIP-0164 geschrieben, das Cardano Improvement Proposal, das die Architektur festlegt. Ein CIP ist ein offener Industrie-RFC, vergleichbar mit Bitcoins BIPs oder IETF-Standards.
-- **Zuerst per Simulation validiert.** Wir haben das Protokollverhalten in der Simulation geprüft, bevor wir uns auf eine Implementierung festgelegt haben, und ich habe ein Entscheidungslog mit jeder Architekturentscheidung und ihrer Begründung geführt.
+- **Zuerst per Simulation validiert.** Wir haben das Protokollverhalten in großen Netzwerksimulationen auf selbst provisionierten AWS-EC2-Instanzen geprüft, bevor wir uns auf eine Implementierung festgelegt haben, und ich habe ein Entscheidungslog mit jeder Architekturentscheidung und ihrer Begründung geführt.
 - **Die Disziplinen verbunden.** Ich habe zwischen Forschern für formale Methoden, Protokoll-Engineers und Produktteams vermittelt, um Abwägungen zu klären, die keine Gruppe allein entscheiden konnte.
 - **Angriffsfläche analysiert.** Ich habe den Einfluss von MEV auf Leios über Mempool-Analyse und eine interaktive Simulation untersucht.
 - **Den Workshop geleitet, der das Team entblockt hat.** Ein einwöchiger Workshop vor Ort hat die offenen Forschungsfragen reduziert und das Team auf eine Implementierungsstrategie ausgerichtet.
