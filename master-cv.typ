@@ -3,7 +3,7 @@
 // Rules: no invented metrics; smaller freelance clients by industry, not by name;
 // Target, Walmart, Amazon stay named. In Typst write \~ for a literal tilde.
 
-#set document(title: "Willi Wolff – CV – Software Engineer & Solution Architect", author: "Willi Wolff", keywords: ("Software Engineer", "Senior Software Engineer", "Staff Engineer", "Solution Architect", "Solutions Architect", "Technical Architect", "Software Architect", "Founder", "CTO", "Full Stack", "Backend", "Distributed Systems", "Event-driven Architecture", "TypeScript", "Java", "Rust", "React", "Node.js", "PostgreSQL", "AWS", "AI", "LLM", "Claude", "MCP", "Berlin", "Remote"))
+#set document(title: "Willi Wolff – CV – Software Engineer & Solution Architect", author: "Willi Wolff", keywords: ("Software Engineer", "Senior Software Engineer", "Staff Engineer", "Solution Architect", "Solutions Architect", "Technical Architect", "Software Architect", "Founder", "CTO", "Full Stack", "Backend", "Distributed Systems", "Event-driven Architecture", "TypeScript", "Java", "Rust", "React", "Node.js", "PostgreSQL", "AWS", "AWS EC2", "Tailwind CSS", "AI", "LLM", "Claude", "MCP", "Berlin", "Remote"))
 #set page(margin: (x: 1.3cm, top: 0.8cm, bottom: 0.7cm))
 #set text(font: ("Helvetica Neue", "Inter"), size: 8.9pt, fill: rgb("#1f2937"))
 #set par(justify: true, leading: 0.5em)
@@ -53,9 +53,9 @@ Software engineer and solution architect with 10+ years of building production s
 #grid(columns: (92pt, 1fr), column-gutter: 4pt, row-gutter: 4pt,
   [*Languages*], [TypeScript (expert), JavaScript, Java, Kotlin, Rust, Swift, Python, SQL, Haskell (Plutus), Cobol (migration)],
   [*Backend & APIs*], [Node.js, NestJS, Spring Boot, Vert.x, Django, Ruby on Rails, REST, gRPC, server-sent events, microservices, background workers],
-  [*Frontend & mobile*], [React, Next.js, Angular, Astro, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, web workers, offline-first apps],
+  [*Frontend & mobile*], [React, Next.js, Angular, Astro, Tailwind CSS, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, web workers, offline-first apps],
   [*Data & storage*], [PostgreSQL (row-level security), Supabase, Redis, pgvector, Elasticsearch / ELK stack, Cloudflare KV, chain indexing (bloom filters)],
-  [*Cloud & DevOps*], [AWS, Cloudflare Workers and Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux, node operations],
+  [*Cloud & DevOps*], [AWS (EC2 provisioning), Cloudflare Workers and Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux, node operations],
   [*AI & LLM*], [LLM applications in production, Claude API, Claude Code, MCP servers, Claude Skills, AI agents, structured output with schema validation, embeddings and vector search, Whisper, prompt-injection-safe design; Microsoft Graph and HubSpot integration],
   [*Architecture*], [Solution and technical architecture, system design, distributed systems, event-driven architecture, CQRS, event sourcing, API design, multi-tenant SaaS, legacy and mainframe modernisation, compilers (parser, AST, code generation), architecture decision records],
   [*Quality & security*], [TDD, Jest, E2E test architecture, simulation-based validation, formal verification, spec-driven development; end-to-end encryption (Diffie-Hellman, AES-256-GCM), Secure Enclave, key management],
@@ -80,12 +80,12 @@ Software engineer and solution architect with 10+ years of building production s
 
 #exp("Technical Architect – Ouroboros Leios", "Nov 2024 – Feb 2026", [Input Output Global (IOG) · Contract · Protocol design, simulation, technical writing])[
   #b[*Research to roadmap:* Open research had no implementable plan. I led 8 researchers and engineers and authored CIP-0164, the public architecture specification with concrete parameters that implementation teams now build against.]
-  #b[*Risk before mainnet:* Validated protocol behaviour by simulation before mainnet, kept a decision log of architectural choices and ran a week-long on-site workshop that closed open research questions. Technical point of contact in monthly public demos (5k+ views per session over 1.5 years).]
+  #b[*Risk before mainnet:* Validated protocol behaviour with large-scale network simulations on AWS EC2 instances I provisioned, kept a decision log of architectural choices and ran a week-long on-site workshop that closed open research questions. Technical point of contact in monthly public demos (5k+ views per session over 1.5 years).]
 ]
 
-#exp("Technical Architect – Lace Wallet", "Nov 2022 – Nov 2024", [Input Output Global (IOG) · Contract · Fintech / crypto wallet · TypeScript, CQRS, event sourcing])[
+#exp("Technical Architect – Lace Wallet", "Nov 2022 – Nov 2024", [Input Output Global (IOG) · Contract · Fintech / crypto wallet · TypeScript, CQRS, event sourcing, AWS])[
   #b[*Re-architecture:* The polling backend got slower and costlier with every user. I moved it to an event-driven design (CQRS, event sourcing) and took it live for the public Lace 1.0 launch (\~10k users at launch, peak \~50k): 45% lower latency, 60%+ lower infrastructure cost.]
-  #b[*Indexer:* Built a chain indexer (bloom filters, credential-based indexing): 2,000+ transactions per second ingest, wallet sync in under 1 second.]
+  #b[*Indexer:* Built a chain indexer on AWS (bloom filters, credential-based indexing): 2,000+ transactions per second ingest, wallet sync in under 1 second.]
   #b[*Delivery:* Led a 7-person cross-functional team (3 frontend, 2 backend, 1 QA, 1 PM) that shipped the MetaDex swap feature, Lace's first revenue stream; my sync and transaction libraries became the standard across teams.]
 ]
 
@@ -110,7 +110,7 @@ Software engineer and solution architect with 10+ years of building production s
 
 #b[*Dump it!* (iOS, Android, web): AI note-taking with end-to-end encryption; Claude for intent, pgvector for semantic search, Whisper for speech; event-sourced, offline-first. 200+ users, 70% weekly retention.]
 #b[*AlwaysSandy:* Beach volleyball network, one React Native codebase for web, iOS and Android; 170,000+ player profiles. *txflow.fun:* an LLM turns plain-language Cardano transaction flows into a DSL spec that Rust/WebAssembly validates, run deterministically on relays in 3 regions.]
-#b[*Drip Dropz:* NFT marketplace on Cardano (React, TypeScript, Plutus): 10k+ listings, first revenue within 48 hours. *Berlin Pool:* Cardano stake pool (Terraform, Ansible, Docker): 2,000+ mainnet blocks, 99.9% uptime.]
+#b[*Drip Dropz:* NFT marketplace on Cardano (React, TypeScript, Tailwind CSS, Plutus): 10k+ listings, first revenue within 48 hours. *Berlin Pool:* Cardano stake pool (Terraform, Ansible, Docker): 2,000+ mainnet blocks, 99.9% uptime.]
 
 #section("Education")
 

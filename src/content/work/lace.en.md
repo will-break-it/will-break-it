@@ -12,7 +12,7 @@ facts:
   role: "Technical Architect"
   period: "November 2022 to November 2024"
   team: "Led a cross-functional team of 7 on the swap feature"
-  stack: "TypeScript, CQRS, event sourcing, bloom filters"
+  stack: "TypeScript, CQRS, event sourcing, bloom filters, AWS"
   result: "45% lower latency, 60%+ lower infrastructure cost, 2,000+ tx/s ingest"
 proof:
   - label: "Wallet indexing architecture: CIP draft and problem statement"

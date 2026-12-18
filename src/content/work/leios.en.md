@@ -12,7 +12,7 @@ facts:
   role: "Technical Architect. Back on Leios as engineer and architect since October 2026"
   period: "November 2024 to February 2026"
   team: "8 researchers and engineers"
-  stack: "Protocol design, simulation, Agda, technical writing"
+  stack: "Protocol design, large-scale network simulation on AWS EC2, Agda, technical writing"
   result: "CIP-0164, a public specification with concrete parameters"
 proof:
   - label: "CIP-0164: Ouroboros Leios"
@@ -34,7 +34,7 @@ Between the paper and a mainnet release sat a long list of open questions, sprea
 I led research and development for fifteen months and was the technical point of contact for the project.
 
 - **Turned research into a roadmap.** I translated the open questions into an executable plan and wrote CIP-0164, the Cardano Improvement Proposal that defines the architecture. A CIP is an open industry RFC, comparable to Bitcoin's BIPs or IETF standards.
-- **Validated by simulation first.** We tested protocol behaviour in simulation before committing to an implementation, and I kept a decision log of each architectural choice and its reason.
+- **Validated by simulation first.** We tested protocol behaviour in large-scale network simulations, on AWS EC2 instances I provisioned, before committing to an implementation, and I kept a decision log of each architectural choice and its reason.
 - **Connected the disciplines.** I worked between formal methods researchers, protocol engineers and product teams to settle trade-offs that no single group could decide alone.
 - **Analysed attack surface.** I investigated the impact of MEV on Leios through mempool analysis and an interactive simulation.
 - **Ran the workshop that unblocked the team.** A week-long on-site workshop reduced the open research questions and aligned the team on an implementation strategy.

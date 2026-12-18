@@ -12,7 +12,7 @@ facts:
   role: "Technical Architect"
   period: "November 2022 bis November 2024"
   team: "Leitung eines 7-köpfigen Teams für das Swap-Feature"
-  stack: "TypeScript, CQRS, Event Sourcing, Bloom-Filter"
+  stack: "TypeScript, CQRS, Event Sourcing, Bloom-Filter, AWS"
   result: "45 % weniger Latenz, über 60 % geringere Infrastrukturkosten, 2.000+ Tx/s"
 proof:
   - label: "Wallet-Indexing-Architektur: CIP-Entwurf und Problem Statement"

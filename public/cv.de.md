@@ -14,9 +14,9 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 
 - **Sprachen:** TypeScript (Experte), JavaScript, Java, Kotlin, Rust, Swift, Python, SQL, Haskell (Plutus), Cobol
 - **Backend & APIs:** Node.js, NestJS, Spring Boot, Vert.x, Django, Ruby on Rails, REST, gRPC, Server-Sent Events, Microservices, Background Worker
-- **Frontend & Mobile:** React, Next.js, Angular, Astro, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, Web Worker, Offline-first-Apps
+- **Frontend & Mobile:** React, Next.js, Angular, Astro, Tailwind CSS, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, Web Worker, Offline-first-Apps
 - **Daten & Speicher:** PostgreSQL (Row-Level Security), Supabase, Redis, pgvector, Elasticsearch / ELK-Stack, Cloudflare KV, Chain-Indexing (Bloom-Filter)
-- **Cloud & DevOps:** AWS, Cloudflare Workers und Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux, Node-Betrieb
+- **Cloud & DevOps:** AWS (EC2-Provisionierung), Cloudflare Workers und Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux, Node-Betrieb
 - **KI & LLM:** LLM-Anwendungen in Produktion, Claude API, Claude Code, MCP-Server, Claude Skills, KI-Agenten, Structured Output mit Schema-Validierung, Embeddings und Vektorsuche, Whisper, Schutz vor Prompt Injection; Integration von Microsoft Graph und HubSpot
 - **Architektur:** Lösungs- und technische Architektur, Systemdesign, verteilte Systeme, eventgetriebene Architektur, CQRS, Event Sourcing, API-Design, mandantenfähige SaaS, Legacy- und Mainframe-Modernisierung, Compilerbau (Parser, AST, Codegenerierung), Architecture Decision Records
 - **Qualität & Sicherheit:** TDD, Jest, E2E-Testarchitektur, simulationsbasierte Validierung, formale Verifikation, spec-driven Development; Ende-zu-Ende-Verschlüsselung (Diffie-Hellman, AES-256-GCM), Secure Enclave, Key Management
@@ -49,14 +49,14 @@ Input Output Global (IOG) · Auf Vertragsbasis · Peer-to-Peer-Netzwerke · Feb 
 Input Output Global (IOG) · Auf Vertragsbasis · Protokolldesign, Simulation, technisches Schreiben · Nov 2024 – Feb 2026
 
 - **Von Forschung zur Roadmap:** Offene Forschung ohne umsetzbaren Plan: Ich habe 8 Forscher und Engineers geleitet und CIP-0164 verfasst, die öffentliche Architekturspezifikation mit konkreten Parametern für die Implementierungsteams.
-- **Risiko vor dem Mainnet:** Protokollverhalten vor dem Mainnet per Simulation validiert, ein Entscheidungslog der Architekturentscheidungen geführt und einen einwöchigen Vor-Ort-Workshop organisiert, der offene Forschungsfragen geklärt hat. Technischer Ansprechpartner in monatlichen öffentlichen Demos (5k+ Aufrufe pro Session über 1,5 Jahre).
+- **Risiko vor dem Mainnet:** Protokollverhalten mit großen Netzwerksimulationen auf AWS EC2 validiert, Architekturentscheidungen protokolliert und einen einwöchigen Vor-Ort-Workshop organisiert, der offene Forschungsfragen klärte. Technischer Ansprechpartner in monatlichen öffentlichen Demos (5k+ Aufrufe pro Session über 1,5 Jahre).
 
 ### Technical Architect – Lace Wallet
 
-Input Output Global (IOG) · Auf Vertragsbasis · Fintech / Krypto-Wallet · TypeScript, CQRS, Event Sourcing · Nov 2022 – Nov 2024
+Input Output Global (IOG) · Auf Vertragsbasis · Fintech / Krypto-Wallet · TypeScript, CQRS, Event Sourcing, AWS · Nov 2022 – Nov 2024
 
 - **Neuarchitektur:** Das Polling-Backend wurde mit jedem Nutzer langsamer und teurer; ich habe es eventgetrieben neu aufgebaut (CQRS, Event Sourcing) und zum öffentlichen Launch von Lace 1.0 live gebracht (~10k Nutzer zum Launch, Spitze ~50k): 45 % weniger Latenz, über 60 % geringere Infrastrukturkosten.
-- **Indexer:** Chain-Indexer gebaut (Bloom-Filter, Credential-basiertes Indexing): 2.000+ Transaktionen pro Sekunde Ingest, Wallet-Sync < 1 s.
+- **Indexer:** Chain-Indexer auf AWS gebaut (Bloom-Filter, Credential-basiertes Indexing): 2.000+ Transaktionen pro Sekunde Ingest, Wallet-Sync < 1 s.
 - **Lieferung:** 7-köpfiges cross-funktionales Team (3 Frontend, 2 Backend, 1 QA, 1 PM) geführt, das das MetaDex-Swap-Feature ausgeliefert hat, Laces erste Einnahmequelle.
 
 ### Solutions Architect
@@ -88,8 +88,8 @@ CityXcape Inc., San Francisco · Social-Discovery-App zum Entdecken von Städten
 
 - **Dump it!:** (iOS, Android, Web): KI-Notizen mit Ende-zu-Ende-Verschlüsselung; Claude für Intent-Erkennung, pgvector für semantische Suche, Whisper für Sprache; Event-sourced, offline-first. 200+ Nutzer, 70 % wöchentliche Retention.
 - **AlwaysSandy:** Beachvolleyball-Netzwerk aus einer React-Native-Codebasis für Web, iOS und Android; 170.000+ Spielerprofile.
-- **txflow.fun:** Ein LLM übersetzt Cardano-Transaktionsabläufe aus Alltagssprache in eine DSL-Spezifikation, die Rust/WebAssembly validiert, deterministisch ausgeführt auf Relays in 3 Regionen.
-- **Drip Dropz:** NFT-Marktplatz auf Cardano (React, TypeScript, Plutus): 10k+ Angebote, erster Umsatz nach 48 Stunden.
+- **txflow.fun:** Ein LLM übersetzt Cardano-Transaktionsabläufe aus Alltagssprache in eine DSL-Spezifikation, die Rust/WebAssembly validiert, deterministisch auf Relays in 3 Regionen.
+- **Drip Dropz:** NFT-Marktplatz auf Cardano (React, TypeScript, Tailwind CSS, Plutus): 10k+ Angebote, erster Umsatz nach 48 Stunden.
 - **Berlin Pool:** Cardano-Stake-Pool (Terraform, Ansible, Docker): 2.000+ Mainnet-Blöcke, 99,9 % Uptime.
 
 ## Ausbildung
@@ -99,4 +99,4 @@ CityXcape Inc., San Francisco · Social-Discovery-App zum Entdecken von Städten
 
 ---
 
-Stand: 2026-12-16
+Stand: 2026-12-18
