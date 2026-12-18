@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-17T22:09:38Z",
+  "generated": "2026-12-18T05:29:08Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 18403,
+    "total": 18371,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -527,11 +527,6 @@
     }
   ],
   "days": [
-    {
-      "date": "2025-11-17",
-      "total": 57,
-      "commits": 56
-    },
     {
       "date": "2025-11-18",
       "total": 40,
@@ -2180,16 +2175,16 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-17T21:34:48Z",
-    "repo": null,
-    "url": null,
-    "private": true
+    "at": "2026-12-17T22:11:27Z",
+    "repo": "will-break-it",
+    "url": "https://github.com/will-break-it/will-break-it",
+    "private": false
   },
   "recentPublic": [
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-17T13:16:07Z",
+      "pushedAt": "2026-12-17T22:11:27Z",
       "language": "JavaScript"
     },
     {
