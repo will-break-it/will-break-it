@@ -20,10 +20,11 @@
     { "card": "p-alwayssandy", "status": "live", "building": true, "metric": {"en": "170,000+ player profiles and growing", "de": "Über 170.000 Spielerprofile, Tendenz steigend"} },
     { "card": "p-hausnummer", "status": "live", "metric": {"en": "1,000+ listings analysed", "de": "Über 1.000 analysierte Inserate"} },
     { "card": "p-pagebase", "status": "archived", "year": 2026 },
-    { "card": "p-operando", "status": "live", "metric": {"en": "in production since Sep 2026", "de": "produktiv seit Sep. 2026"} },
+    { "card": "p-deal-sourcing", "status": "live", "metric": {"en": "in production since Sep 2026", "de": "produktiv seit Sep. 2026"} },
     { "card": "p-underwater-journeys", "status": "live", "metric": {"en": "Dozens of new bookings, 150k+ impressions in six months", "de": "Dutzende neue Buchungen, 150.000+ Impressionen in sechs Monaten"} },
     { "card": "p-iramodel", "status": "live" },
     { "card": "p-heyira", "status": "live" },
+    { "card": "p-astrid-model", "status": "live" },
     { "card": "p-ugc-creator", "status": "live" },
 
     {

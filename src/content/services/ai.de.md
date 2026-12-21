@@ -6,12 +6,10 @@ lead: "Ich baue Pipelines auf Basis großer Sprachmodelle, die Dokumente und E-M
 order: 1
 updated: 2026-11-20
 brief: ai_automation
-related: [operando]
+related: [deal-sourcing]
 facts:
   stack: "TypeScript, Claude API, OpenRouter, MCP, Structured Outputs, Zod, pgvector, Whisper, Microsoft Graph, HubSpot API"
 proof:
-  - label: "Operando Deal Sourcing, produktiv seit September 2026"
-    href: "https://operando.de"
   - label: "txflow: ein Sprachmodell schreibt Spezifikationen, Rust-Code prüft sie"
     href: "https://txflow.fun"
   - label: "Der MCP-Server dieser Website"
@@ -38,7 +36,7 @@ Ich beginne mit einer ersten Version auf Ihren echten Dokumenten. So zeigen sich
 
 ## Wo ich das gemacht habe
 
-Für Operando Partners habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv.
+Für ein M&A-Haus habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv.
 
 In Dump it!, meiner eigenen Notiz-App, klassifizierte eine zweistufige Pipeline die Absicht mit Claude, durchsuchte Notizen mit pgvector und transkribierte Sprache mit Whisper. Für Hausnummer habe ich einen Import gebaut, der Kennzahlen einer Immobilienanzeige aus einem eingefügten Link in ein strukturiertes Modell überführt.
 

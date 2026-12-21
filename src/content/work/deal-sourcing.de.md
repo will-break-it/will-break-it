@@ -1,21 +1,18 @@
 ---
-slug: operando-deal-sourcing
-title: "Deal-Teaser aus dem Postfach ins CRM, mit Claude"
-description: "Fallstudie: eine LLM-Pipeline für Operando Partners, die Deal-Teaser aus E-Mails liest, Kennzahlen aus PDFs extrahiert und HubSpot-Leads zur Prüfung anlegt."
-lead: "Operando Partners erhält Deal-Teaser von M&A-Beratern per E-Mail. Eine Pipeline liest sie jetzt, extrahiert die Kennzahlen und bereitet den Lead in HubSpot vor. Das Team prüft, bevor etwas gespeichert wird."
+slug: ki-deal-sourcing
+title: "Deal-Teaser aus dem Postfach ins CRM"
+description: "Fallstudie: eine LLM-Pipeline für ein M&A-Haus, die Deal-Teaser aus E-Mails liest, Kennzahlen aus PDFs extrahiert und HubSpot-Leads zur Prüfung anlegt."
+lead: "Ein M&A-Haus erhält Deal-Teaser von M&A-Beratern per E-Mail. Eine Pipeline liest sie jetzt, extrahiert die Kennzahlen und bereitet den Lead in HubSpot vor. Das Team prüft, bevor etwas gespeichert wird."
 order: 1
 updated: 2026-11-20
 brief: ai_automation
 related: [ai]
 facts:
-  client: "Operando Partners"
+  client: "M&A-Haus"
   role: "Konzeption und Umsetzung"
   period: "Produktiv seit September 2026"
   stack: "TypeScript, Claude, Microsoft Graph, HubSpot API, Zod"
   result: "Aus Teasern werden geprüfte CRM-Leads, ohne Abtippen"
-proof:
-  - label: "Operando Partners"
-    href: "https://operando.de"
 ---
 
 ## Das Problem

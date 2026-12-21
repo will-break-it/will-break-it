@@ -1,21 +1,18 @@
 ---
-slug: operando-deal-sourcing
-title: "Deal teasers from the inbox into the CRM, with Claude"
-description: "Case study: an LLM pipeline for Operando Partners that reads emailed deal teasers, extracts the key figures from PDFs and drafts HubSpot leads for human review."
-lead: "Operando Partners receives deal teasers from M&A advisors by email. A pipeline now reads them, extracts the key figures and drafts the lead in HubSpot. The team reviews before anything is saved."
+slug: ai-deal-sourcing
+title: "Deal teasers from the inbox into the CRM"
+description: "Case study: an LLM pipeline for an M&A firm that reads emailed deal teasers, extracts the key figures from PDFs and drafts HubSpot leads for human review."
+lead: "An M&A firm receives deal teasers from advisors by email. A pipeline now reads them, extracts the key figures and drafts the lead in HubSpot. The team reviews before anything is saved."
 order: 1
 updated: 2026-11-20
 brief: ai_automation
 related: [ai]
 facts:
-  client: "Operando Partners"
+  client: "M&A firm"
   role: "Design and implementation"
   period: "In production since September 2026"
   stack: "TypeScript, Claude, Microsoft Graph, HubSpot API, Zod"
   result: "Teasers become reviewed CRM leads without retyping"
-proof:
-  - label: "Operando Partners"
-    href: "https://operando.de"
 ---
 
 ## The problem

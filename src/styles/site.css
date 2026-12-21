@@ -682,6 +682,8 @@ h3.project-title-link::after { content: none; }
 }
 
 .project-logo-img { max-width: 60%; max-height: 64px; object-fit: contain; }
+/* A client that is not named gets a drawn mark instead of a logo. */
+.project-logo-icon { width: 64px; height: 64px; color: var(--brand); }
 .project-logo-img.cover { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
 .project-logo-img.shot { object-position: top center; }
 .project-logo-img.with-bg { padding: var(--s-3); border-radius: var(--radius-sm); background: var(--plate); }

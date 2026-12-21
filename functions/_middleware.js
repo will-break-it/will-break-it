@@ -51,6 +51,15 @@ function markdownSource(pathname) {
     return null;
 }
 
+const MOVED = {
+    '/work/operando-deal-sourcing/': '/work/ai-deal-sourcing/',
+    '/work/operando-deal-sourcing': '/work/ai-deal-sourcing/',
+    '/work/operando-deal-sourcing.md': '/work/ai-deal-sourcing.md',
+    '/de/projekte/operando-deal-sourcing/': '/de/projekte/ki-deal-sourcing/',
+    '/de/projekte/operando-deal-sourcing': '/de/projekte/ki-deal-sourcing/',
+    '/de/projekte/operando-deal-sourcing.md': '/de/projekte/ki-deal-sourcing.md',
+};
+
 export async function onRequest({ request, next, env }) {
     const url = new URL(request.url);
 
@@ -63,6 +72,13 @@ export async function onRequest({ request, next, env }) {
     }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') return next();
+
+    // Case studies that moved to a new address (2026-12-21: the client is named by its industry now).
+    const moved = MOVED[url.pathname];
+    if (moved) {
+        url.pathname = moved;
+        return Response.redirect(url.toString(), 301);
+    }
 
     const isHome = url.pathname === '/' || url.pathname === '/index.html';
     if (isHome && url.searchParams.has('lang')) {

@@ -123,12 +123,12 @@ Protocol and infrastructure:
 Products and client work:
 
 - **Hausnummer** — screening tool for German residential investment listings: monthly cashflow before tax, after-tax estimates, break-even equity, cash-on-cash return, and listing import that extracts the figures from a pasted link. Astro on Cloudflare Workers. https://hausnummer.pages.dev/
-- **Operando** — AI deal sourcing for Operando Partners: reads deal teasers that M&A advisors send by email, extracts the key figures from the PDFs with Claude, and drafts HubSpot leads the team reviews. In production since September 2026. Email content is treated as untrusted data. https://operando.de
+- **AI deal sourcing for an M&A firm** — reads deal teasers that M&A advisors send by email, extracts the key figures from the PDFs with Claude, and drafts HubSpot leads the team reviews. In production since September 2026. Email content is treated as untrusted data. Case study: https://williwolff.com/work/ai-deal-sourcing/
 - **AlwaysSandy** — beach volleyball coach booking across Berlin's sand courts. Web, iOS and Android from one React Native codebase. Over 170,000 player profiles. https://alwayssandy.com
 - **TokenRiot.IO** — lead frontend developer for a Cardano NFT marketplace, 2022–2024, roughly 80% of the frontend: Next.js, Redux Toolkit, CIP-30 wallet integration.
 - **Dump it!** — voice-first note taking on web, iOS and Android with end-to-end encryption, intent classification and semantic search. Native iOS (Swift) first, then rewritten in Flutter for iOS and Android. 200+ users. Shut down in 2025.
 - **Drip Dropz** — NFT marketplace, 10k+ listings. Handed over to the team in 2024.
-- **Pagebase** — his Berlin freelance studio from 2024 to 2026, now retired, with client sites including https://heyira.de, https://iramodel.de, https://ugc.astridmunkwitz.de/ and https://underwater.journeys.cy/
+- **Pagebase** — his Berlin freelance studio from 2024 to 2026, now retired, with client sites including https://heyira.de, https://iramodel.de, https://astridmunkwitz.de/, https://ugc.astridmunkwitz.de/ and https://underwater.journeys.cy/
 
 ## Technologies
 
@@ -203,7 +203,7 @@ From 2024 to 2026 he ran this work as **Pagebase**, a Berlin studio. The studio 
 retired in December 2026. He still builds websites, booking systems and small products,
 now under his own name: send a brief through any of the routes above.
 
-Delivered client sites: https://ugc.astridmunkwitz.de/ (UGC creator), https://underwater.journeys.cy/
+Delivered client sites: https://astridmunkwitz.de/ (model portfolio, nine languages), https://ugc.astridmunkwitz.de/ (UGC creator), https://underwater.journeys.cy/
 (dive centre, Cyprus), https://heyira.de (author and speaker), https://iramodel.de (model portfolio), plus practices in Berlin.
 
 Typical stack: Astro, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Cloudflare Workers, React Native.

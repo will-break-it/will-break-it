@@ -6,12 +6,10 @@ lead: "I build pipelines on large language models that read documents and email,
 order: 1
 updated: 2026-11-20
 brief: ai_automation
-related: [operando]
+related: [deal-sourcing]
 facts:
   stack: "TypeScript, Claude API, OpenRouter, MCP, structured outputs, Zod, pgvector, Whisper, Microsoft Graph, HubSpot API"
 proof:
-  - label: "Operando deal sourcing, in production since September 2026"
-    href: "https://operando.de"
   - label: "txflow, a language model writing specs that Rust code verifies"
     href: "https://txflow.fun"
   - label: "This site's own MCP server"
@@ -38,7 +36,7 @@ I start with a rough version on your real documents. That shows where the risks 
 
 ## Where I have done this
 
-For Operando Partners I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026.
+For an M&A firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026.
 
 In Dump it!, my own note-taking app, a two-phase pipeline classified intent with Claude, searched notes with pgvector and transcribed speech with Whisper. For Hausnummer I built a listing import that extracts property figures from a pasted link into a structured model.
 
