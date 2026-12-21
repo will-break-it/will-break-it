@@ -20,6 +20,8 @@
   "engagement": ["freelance_contract"],
   "remote": true,
   "location": { "city": "Berlin", "country": "DE" },
+  "area_served": ["DE", "AT", "CH", "EU"],
+  "time_zone": "Europe/Berlin",
   "languages": ["de", "en"],
   "takes_on": [
     "AI agents and automation",

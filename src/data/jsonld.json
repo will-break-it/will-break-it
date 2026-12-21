@@ -141,14 +141,16 @@
             "@type": "Service",
             "name": "Freelance software engineering and architecture",
             "serviceType": "Software engineering",
-            "description": "Contract work on AI agents and automation, blockchain and distributed systems, enterprise and mission-critical software, and websites, booking systems and mobile apps. Remote from Berlin, in German or English.",
+            "description": "Contract work on AI agents and automation, blockchain and distributed systems, enterprise and mission-critical software, and websites, booking systems and mobile apps. Remote from Berlin for clients across Europe, in German or English.",
             "provider": {
               "@id": "https://williwolff.com/#willi"
             },
-            "areaServed": {
-              "@type": "Place",
-              "name": "Worldwide"
-            },
+            "areaServed": [
+              { "@type": "Country", "name": "Germany" },
+              { "@type": "Country", "name": "Austria" },
+              { "@type": "Country", "name": "Switzerland" },
+              { "@type": "Place", "name": "Europe" }
+            ],
             "availableChannel": {
               "@type": "ServiceChannel",
               "serviceUrl": "https://williwolff.com/brief/",
