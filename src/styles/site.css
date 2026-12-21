@@ -1681,6 +1681,9 @@ a.icon-btn:hover { text-decoration: none; }
 .side-list li { padding: var(--s-3) 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
 .side-list a { font-weight: 600; }
 
+/* A teammate's words under a case study it is about (reviews.json, shownOn). */
+.article-reviews { margin-top: var(--s-8); max-width: 44rem; }
+.article-reviews .review { margin-top: var(--s-4); }
 .article-cta { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--border); }
 .article-cta h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
 .article-cta p { margin-top: var(--s-3); max-width: 44rem; color: var(--muted); }

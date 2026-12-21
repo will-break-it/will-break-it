@@ -22,7 +22,7 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 | `src/components/Home.astro`, `About.astro`, `Brief.astro`, `Book.astro` | The pages built from those sections. `Book.astro` holds the interim booking page. |
 | `src/content/services/`, `src/content/work/` | Service pages and case studies as Markdown, one file per language: `<key>.en.md` and `<key>.de.md`. The build fails if a translation is missing. |
 | `src/lib/site.ts` | Shared strings, URLs and the rate (read from `public/hire.json`). |
-| `src/data/reviews.json`, `src/lib/reviews.ts` | "What others say" on the home page. `original` is word for word and never edited; `translation` is the same quote in the other language, shown with a label and the original behind it. The order in the file is the order on the page. |
+| `src/data/reviews.json`, `src/lib/reviews.ts` | "What others say" on the home page. `original` is word for word and never edited; `translation` is the same quote in the other language, shown with a label and the original behind it. The order in the file is the order on the page. `shownOn` (e.g. `"work/lace"`) also puts a quote under that case study or service page. |
 | `src/data/llms.md` | The prose of `/llms.txt`. The list of pages is added at build time. |
 | `public/` | Files served as they are: images, CV files, `hire.json`, `openapi.json`, `_headers`. |
 | `src/components/Legal.astro` | Imprint and privacy notice, both languages. Update the privacy notice when the form, the mail route or the analytics change. |
@@ -110,7 +110,9 @@ characters and each description to 110 to 160, and fails if two pages share one.
 
 The image a shared link shows is drawn per page: `public/social-preview.png` and
 `.de.png` for the home pages, `public/og/*.png` for the rest. What a card says is decided in
-`src/lib/previews.ts` (a case study shows its `facts.result`, a service its `facts.stack`),
+`src/lib/previews.ts` (a case study shows its `facts.result`, a service its `facts.stack`;
+About, Book and Brief have their own text in `PAGE_TEXT`; the overviews and legal pages
+show the home card),
 how it looks in `scripts/preview-card.mjs`. After changing a title, one of those facts or the
 template, run `npm run previews` and commit the images with `scripts/previews.lock.json`;
 `npm test` fails while a page and its image disagree. Drawing needs Playwright, which is

@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { type Lang, T, ORIGIN, PERSON_ID, PAGES, abs, home } from '../lib/site';
 import { localize } from '../lib/localize';
+import { pageCard } from '../lib/previews';
 import brief from '../partials/brief/brief.html?raw';
 
 interface Props { lang: Lang }
@@ -46,7 +47,7 @@ const jsonld = {
     ],
 };
 ---
-<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld}>
+<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld} card={pageCard('brief', lang)}>
     <main class="page" id="top">
         <div class="content brief-page">
             <nav class="article-crumb" aria-label={de ? 'Pfad' : 'Breadcrumb'}>
