@@ -2,9 +2,9 @@
 
 > Portfolio and CV for Willi Wolff (goes by Will), a Berlin-based software engineer and
 > technical architect. Eleven years shipping professionally, writing code since 2008.
-> Since October 2026 back on Ouroboros Leios as software engineer and architect at
-> Input Output Global (IOG), after leading a Byzantine-resistant publish/subscribe
-> network through formal verification and a working prototype.
+> Open to selected projects, remote from Berlin or partly on site. Recent work includes
+> Ouroboros Leios at Input Output Global (IOG) and a Byzantine-resistant publish/subscribe
+> network taken through formal verification to a working prototype.
 
 ## How to work with him
 
