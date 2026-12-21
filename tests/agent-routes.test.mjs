@@ -227,6 +227,7 @@ test('the home page script writes one language, and the German page describes it
         assert.ok(file('/de/').includes(`id="${id}"`), 'no section #' + id + ' on the German page');
     }
     assert.ok(page.hasPart.some(part => part.name === 'Gelöste Probleme'));
+    assert.ok(page.hasPart.some(part => part.name === 'Was andere sagen'));
     // Group counts in the markup match the cards under them before any script runs.
     // The project list is on the Work page.
     for (const path of ['/work/', '/de/projekte/']) {
@@ -1035,7 +1036,8 @@ test('the client reviews are the same on both pages and in llms.txt, and not mar
     const source = readFileSync(join(root, 'src', 'partials', 'home', 'reviews.html'), 'utf8');
     const quotes = [...source.matchAll(/<blockquote lang="(en-GB|de-DE)"[^>]*>([\s\S]*?)<\/blockquote>/g)]
         .map(([, , inner]) => [...inner.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => text.trim()));
-    assert.equal(quotes.length, 2);
+    // Two recommendations from LinkedIn and two reviews from Google (Will chose them).
+    assert.equal(quotes.length, 4);
     const graph = JSON.parse(readFileSync(join(root, 'src', 'data', 'jsonld.json'), 'utf8'))['@graph'];
     assert.equal(JSON.stringify(graph).includes('"Review"'), false);
     const llms = file('/llms.txt');
@@ -1047,9 +1049,17 @@ test('the client reviews are the same on both pages and in llms.txt, and not mar
         assert.match(html, /<blockquote lang="de-DE"[^>]*>\s*<p>Ich habe innerhalb kürzester Zeit/, path);
         for (const paragraph of quotes.flat()) assert.ok(html.includes(paragraph), path + ': ' + paragraph.slice(0, 40));
         // The long review shows its first paragraph; the rest is folded, in the page, and closed.
-        const [, shown, folded] = html.match(/<blockquote lang="en-GB"[^>]*>([\s\S]*?)<details class="review-more">([\s\S]*?)<\/details>\s*<\/blockquote>/);
-        assert.equal((shown.match(/<p>/g) || []).length, 1, path + ' shows one paragraph');
-        assert.equal((folded.match(/<p>/g) || []).length, quotes[0].length - 1, path + ' folds the rest');
+        // A quote of several paragraphs shows the first; the rest is folded, in the page, and closed.
+        const built = [...html.matchAll(/<blockquote lang="(?:en-GB|de-DE)"[^>]*>([\s\S]*?)<\/blockquote>/g)].map(m => m[1]);
+        assert.equal(built.length, quotes.length, path);
+        built.forEach((quote, index) => {
+            const [shown, folded = ''] = quote.split('<details class="review-more">');
+            assert.equal((shown.match(/<p>/g) || []).length, 1, path + ' quote ' + index + ' shows one paragraph');
+            assert.equal((folded.match(/<p>/g) || []).length, quotes[index].length - 1, path + ' quote ' + index + ' folds the rest');
+        });
+        assert.match(html, /<blockquote lang="en-GB"[^>]*>\s*<p>When it comes to solution architecture/, path);
+        // Each quote names where it was posted, as a mark with a name.
+        assert.equal((html.match(/<svg class="review-mark"[^>]*aria-label="(LinkedIn|Google)"/g) || []).length, 4, path);
     }
     for (const paragraph of quotes.flat()) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
 });

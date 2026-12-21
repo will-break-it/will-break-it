@@ -62,7 +62,7 @@ English at `/`, German at `/de/`. Each service page and case study has its own U
 languages; the lists above give the English ones, and every page links its German twin.
 The pages, each in both languages:
 
-- `/` (German `/de/`) — home: who he is, five problems he has solved with the project behind each, two client reviews, and three ways to start
+- `/` (German `/de/`) — home: who he is, five problems he has solved with the project behind each, what colleagues and clients say, and three ways to start
 - `/work/` (`/de/projekte/`) — the case studies, projects at a glance (counts that filter the
   project list, a GitHub contribution grid for the last 12 months) and every project grouped as
   Research & Development, Products, Commercial and Open-Source Tooling, each with its status
@@ -70,7 +70,7 @@ The pages, each in both languages:
 - `/about/` (`/de/ueber-mich/`) — the CV as PDF, Markdown and JSON (`#cv`), the career timeline (`#experience`), tools he has worked with (`#technologies`) and published specifications (`#publications`)
 - `/book/` (`/de/termin/`) — the intro call and the consultation
 - `/brief/` (`/de/anfrage/`) — the brief form, next to the same request as JSON
-- `/#reviews` — two client reviews from Google, quoted in full
+- `/#reviews` — what others say: two recommendations from colleagues on LinkedIn and two client reviews from Google, as one list; the full text is below
 
 Until December 2026 all of this was one long home page. Old links into it, such as `/#brief`
 or `/#cv`, are forwarded to the page that holds the section now.
@@ -159,7 +159,25 @@ Ouroboros Leios; nodes and indexers for Lace and Leios).
 - **M.A. International Business** — Hult International Business School, San Francisco (2014–2015)
 - **B.Sc. Computer Science** — DHBW Stuttgart, Germany (2011–2014)
 
-## What clients say
+## What others say
+
+Two recommendations from colleagues, word for word as posted on his LinkedIn profile (https://linkedin.com/in/wwolff, where he is listed as William Wolff; also on https://williwolff.com/#reviews):
+
+**Piotr Czeglik, Engineering Lead, worked with him on the same team, October 2026:**
+
+> When it comes to solution architecture, William is truly top-notch — one of the best architects I've had the pleasure of working with throughout my career.
+>
+> Will brings exceptional technical knowledge and deep expertise, combined with creativity and a genuinely hands-on approach. What really sets him apart is that he doesn't just design solutions on paper — he prototypes, writes code, and validates his architectural decisions in practice. When a team faces difficult technical challenges, Will is often the first to step in, offer support, and tackle even the most complex parts himself.
+>
+> Beyond his technical abilities, Will is simply a great person to work with. I had the pleasure of collaborating with him on the MetaDex solution for Lace Wallet and later on several smaller initiatives, and I truly valued every opportunity to work together.
+>
+> I highly recommend Will. You really can't go wrong with having him on your team.
+
+**Brett Witt, Head of Engineering at FutureAdvisor, worked with him on the same team, June 2015:**
+
+> Simply put, William is one of the best and brightest UX/UI designers I've had the pleasure of working with. He's not at all afraid to dive into the code and implement things on his own; in fact, he showed zero hesitation committing to and meeting goals which required extensive work in both a programming language and framework he had zero prior experience in.
+>
+> That, coupled with the fact that he's relentless advocate for the user both in technological discussions and product design ones as well, makes him an invaluable asset to any organization. Especially in the the startup world, where every team member has to wear many hats.
 
 Two 5-star Google reviews from website clients, word for word as posted (also on https://williwolff.com/#reviews):
 
