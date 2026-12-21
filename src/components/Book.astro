@@ -21,13 +21,13 @@ const eur = (cents: number, de = false) => (cents / 100).toFixed(cents % 100 ? 2
 const TEXT = {
     en: {
         title: 'Book a call with Willi Wolff – intro or consultation',
-        description: 'Book a free 15 minute intro call, or a paid consultation of 20 or 60 minutes, with Willi Wolff, software engineer and architect in Berlin, in German or English.',
+        description: 'Book a free 15 minute intro call, or a paid 60 minute working session, with Willi Wolff, software engineer and architect in Berlin, in German or English.',
         h1: 'Book a call',
-        lead: 'A short intro call is free. A consultation is paid when you book. In German or English, by video.',
+        lead: 'A short intro call about a project is free. A working session on your question is paid when you book. In German or English, by video.',
         calls: {
-            intro: { title: 'Intro call', meta: `${CALLS.intro.minutes} minutes, free`, text: 'We find out whether I can help. You describe the problem, I say what I would do first.' },
-            short: { title: 'Consultation', meta: `${CALLS.short.minutes} minutes, ${eur(CALLS.short.price)} EUR + VAT (${eur(gross(CALLS.short.price))} EUR)`, text: 'One focused question: a design decision, a code or architecture choice, a second opinion.' },
-            hour: { title: 'Consultation', meta: `${CALLS.hour.minutes} minutes, ${eur(CALLS.hour.price)} EUR + VAT (${eur(gross(CALLS.hour.price))} EUR)`, text: 'A working session on your problem: an architecture review, a plan, or a look at your system together.' },
+            intro: { title: 'Intro call', meta: `${CALLS.intro.minutes} minutes, free`, text: 'For a possible project: you describe it, we see whether it fits and agree the next step. Advice on your question is the working session.' },
+            short: { title: 'Consultation', meta: `${CALLS.short.minutes} minutes`, text: '' },
+            hour: { title: 'Working session', meta: `${CALLS.hour.minutes} minutes, ${eur(CALLS.hour.price)} EUR + VAT (${eur(gross(CALLS.hour.price))} EUR)`, text: 'An hour on your question: an architecture or code review, an AI or agent setup, a second opinion, or a plan. I prepare from what you write.' },
         },
         video: 'Video call. The link comes with the invitation.',
         prev: 'Previous month', next: 'Next month',
@@ -70,13 +70,13 @@ const TEXT = {
     },
     de: {
         title: 'Gespräch mit Willi Wolff buchen – Kennenlernen, Beratung',
-        description: 'Buchen Sie ein kostenloses Kennenlernen von 15 Minuten oder eine Beratung von 20 oder 60 Minuten mit Willi Wolff, Software Engineer und Architekt in Berlin.',
+        description: 'Buchen Sie ein kostenloses Kennenlernen von 15 Minuten oder eine bezahlte Arbeitssitzung von 60 Minuten mit Willi Wolff, Software-Architekt in Berlin.',
         h1: 'Gespräch buchen',
-        lead: 'Ein kurzes Kennenlernen ist kostenlos. Eine Beratung bezahlen Sie bei der Buchung. Auf Deutsch oder Englisch, per Video.',
+        lead: 'Ein kurzes Kennenlernen zu einem Projekt ist kostenlos. Eine Arbeitssitzung zu Ihrer Frage bezahlen Sie bei der Buchung. Auf Deutsch oder Englisch, per Video.',
         calls: {
-            intro: { title: 'Kennenlernen', meta: `${CALLS.intro.minutes} Minuten, kostenlos`, text: 'Wir klären, ob ich helfen kann. Sie beschreiben das Problem, ich sage, was ich zuerst tun würde.' },
-            short: { title: 'Beratung', meta: `${CALLS.short.minutes} Minuten, ${eur(CALLS.short.price, true)} EUR zzgl. MwSt. (${eur(gross(CALLS.short.price), true)} EUR)`, text: 'Eine gezielte Frage: eine Designentscheidung, eine Code- oder Architekturfrage, eine zweite Meinung.' },
-            hour: { title: 'Beratung', meta: `${CALLS.hour.minutes} Minuten, ${eur(CALLS.hour.price, true)} EUR zzgl. MwSt. (${eur(gross(CALLS.hour.price), true)} EUR)`, text: 'Eine Arbeitssitzung zu Ihrem Problem: Architektur-Review, ein Plan oder ein gemeinsamer Blick auf Ihr System.' },
+            intro: { title: 'Kennenlernen', meta: `${CALLS.intro.minutes} Minuten, kostenlos`, text: 'Für ein mögliches Projekt: Sie beschreiben es, wir klären, ob es passt, und den nächsten Schritt. Beratung zu Ihrer Frage ist die Arbeitssitzung.' },
+            short: { title: 'Beratung', meta: `${CALLS.short.minutes} Minuten`, text: '' },
+            hour: { title: 'Arbeitssitzung', meta: `${CALLS.hour.minutes} Minuten, ${eur(CALLS.hour.price, true)} EUR zzgl. MwSt. (${eur(gross(CALLS.hour.price), true)} EUR)`, text: 'Eine Stunde zu Ihrer Frage: Architektur- oder Code-Review, KI- oder Agenten-Setup, eine zweite Meinung oder ein Plan. Ich bereite mich mit Ihren Angaben vor.' },
         },
         video: 'Videoanruf. Der Link kommt mit der Einladung.',
         prev: 'Voriger Monat', next: 'Nächster Monat',
@@ -119,11 +119,13 @@ const TEXT = {
     },
 } as const;
 const text = TEXT[lang];
-const keys = Object.keys(CALLS) as (keyof typeof CALLS)[];
+const all = Object.keys(CALLS) as (keyof typeof CALLS)[];
+// Retired calls are not offered, but the script still needs them for bookings made before.
+const keys = all.filter(k => !('retired' in CALLS[k]));
 // What the script needs: texts it writes itself, and the calls with their prices.
 const config = JSON.stringify({
     lang,
-    calls: Object.fromEntries(keys.map(k => [k, { minutes: CALLS[k].minutes, price: gross(CALLS[k].price) / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}`, title: text.calls[k].title }])),
+    calls: Object.fromEntries(all.map(k => [k, { minutes: CALLS[k].minutes, price: gross(CALLS[k].price) / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}`, title: text.calls[k].title }])),
     t: {
         noTimes: text.noTimes, loading: text.loading, bookFree: text.bookFree, bookPaid: text.bookPaid, unpaid: text.unpaid, zone: text.zone, move: text.move,
         manage: text.manage, seeYou: text.seeYou, confirming: text.confirming, cancelled: text.cancelled, minutes: text.minutes, free: text.free, paidSum: text.paidSum,

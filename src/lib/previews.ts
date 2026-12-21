@@ -50,8 +50,8 @@ const PAGE_TEXT: Record<PageKey, Record<Lang, { kicker: string; title: string; l
         de: { kicker: 'Über mich', title: 'Engineer, Teamleiter, Architekt, Forscher, *Gründer*.', line: 'Der Weg von Deloitte zu IOG, die Technologien dabei und der Lebenslauf' },
     },
     book: {
-        en: { kicker: 'Book a call', title: 'Intro call, 15 minutes, *free*.', line: 'Or a paid consultation of 60 minutes. In German or English.' },
-        de: { kicker: 'Gespräch buchen', title: 'Kennenlernen, 15 Minuten, *kostenlos*.', line: 'Oder eine Beratung von 60 Minuten. Auf Deutsch oder Englisch.' },
+        en: { kicker: 'Book a call', title: 'Intro call, 15 minutes, *free*.', line: 'Or a paid working session of 60 minutes. In German or English.' },
+        de: { kicker: 'Gespräch buchen', title: 'Kennenlernen, 15 Minuten, *kostenlos*.', line: 'Oder eine Arbeitssitzung von 60 Minuten. Auf Deutsch oder Englisch.' },
     },
     brief: {
         en: { kicker: 'Send a brief', title: 'Tell me the project. Get a *quote* back.', line: 'One email back with fit, a rough scope, an estimate and the earliest start' },
