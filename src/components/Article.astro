@@ -50,10 +50,10 @@ const main = isWork
         name: entry.title,
         description: entry.description,
         url: page,
-        inLanguage: lang,
         provider: { '@id': PERSON_ID },
         areaServed: { '@type': 'Place', name: 'Worldwide' },
-        availableLanguage: ['de', 'en'],
+        // schema.org has no language on a Service itself; it sits on the channel it is ordered through.
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(PAGES.brief[lang]), availableLanguage: ['de', 'en'] },
         offers: {
             '@type': 'Offer',
             priceSpecification: {

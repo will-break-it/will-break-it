@@ -1115,3 +1115,40 @@ test('the home page names who Will worked with, and hire.json says where to book
         assert.equal(await response.text(), file(source), path);
     }
 });
+
+// Checked against the schema.org vocabulary and Google's Rich Results Test on 2026-12-21.
+test('the structured data is well formed: references resolve, dates parse, properties sit on types that have them', () => {
+    const nodes = [];
+    const ids = new Set();
+    const refs = [];
+    const visitNode = (node, path) => {
+        if (Array.isArray(node)) return node.forEach(item => visitNode(item, path));
+        if (!node || typeof node !== 'object') return;
+        if (node['@id'] && Object.keys(node).length === 1) return refs.push([node['@id'], path]);
+        if (node['@id']) ids.add(node['@id']);
+        nodes.push([node, path]);
+        for (const [key, value] of Object.entries(node)) if (!key.startsWith('@')) visitNode(value, path);
+    };
+    for (const path of pages) {
+        for (const match of file(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+            const data = JSON.parse(match[1]);
+            assert.equal(data['@context'], 'https://schema.org', path);
+            visitNode(data['@graph'] ?? data, path);
+        }
+    }
+    for (const [ref, path] of refs) assert.ok(ids.has(ref), `${path}: ${ref} points at nothing`);
+    for (const [node, path] of nodes) {
+        assert.ok(node['@type'], `${path}: a node without @type`);
+        for (const key of ['datePublished', 'dateModified', 'dateCreated']) {
+            if (node[key]) assert.match(node[key], /^\d{4}-\d\d-\d\d(T\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d))?$/, `${path}: ${key}`);
+        }
+        // A Service has no language of its own in schema.org; it goes on the channel.
+        if (node['@type'] === 'Service') {
+            assert.equal(node.availableLanguage, undefined, path);
+            assert.equal(node.inLanguage, undefined, path);
+        }
+        if (node['@type'] === 'Article') assert.ok(node.headline.length <= 110 && node.image && node.datePublished && node.author, path);
+        if (node['@type'] === 'TechArticle') assert.ok(node.headline, `${path}: ${node.name} needs a headline`);
+        if (node['@type'] === 'BreadcrumbList') node.itemListElement.forEach((item, index) => assert.equal(item.position, index + 1, path));
+    }
+});

@@ -149,10 +149,14 @@
               "@type": "Place",
               "name": "Worldwide"
             },
-            "availableLanguage": [
-              "de",
-              "en"
-            ]
+            "availableChannel": {
+              "@type": "ServiceChannel",
+              "serviceUrl": "https://williwolff.com/brief/",
+              "availableLanguage": [
+                "de",
+                "en"
+              ]
+            }
           },
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
