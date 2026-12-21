@@ -41,6 +41,9 @@ function markdownSource(pathname) {
     // llms.txt exists in English only, so the German home page answers with
     // the English text and names the English page as its original.
     if (path === '/' || path === '/de/') return { source: '/llms.txt', canonical: '/', language: 'en' };
+    // The about pages hold the CV, which exists as Markdown in both languages.
+    if (path === '/about/') return { source: '/cv.md', canonical: '/about/' };
+    if (path === '/de/ueber-mich/') return { source: '/cv.de.md', canonical: '/de/ueber-mich/' };
     if (SUBPAGE.test(path)) {
         const bare = path.replace(/\/$/, '');
         return { source: bare + '.md', canonical: bare + '/' };

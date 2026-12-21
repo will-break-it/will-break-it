@@ -9,6 +9,8 @@
 //   one, and the original stays in the page, one click away.
 // - The order is the order on the page: closest to today's work first. Brett Witt's
 //   is from 2015 and about UX/UI work, so it comes last, with its year.
+// - `shownOn` puts a quote on case studies or service pages too, as "work/<key>" or
+//   "services/<key>" (Will, 2026-12-21: Piotr's on the Lace case study, which it is about).
 // - A long quote shows its first paragraph; the rest is in the page, folded, and
 //   opens without a script.
 import type { Lang } from './site';
@@ -24,6 +26,8 @@ interface Review {
     lang: Lang;
     original: string[];
     translation: string[];
+    /** Pages besides the home page that show this quote, as "work/<key>" or "services/<key>". */
+    shownOn?: string[];
 }
 const reviews = data as Review[];
 
@@ -36,6 +40,7 @@ const TEXT = {
         translated: { en: ', translated from English', de: ', translated from German' },
         original: { en: 'Original in English', de: 'Original in German' },
         all: { linkedin: 'All recommendations on LinkedIn', google: 'Read the reviews on Google' },
+        onPage: 'From the team',
     },
     de: {
         title: 'Was andere sagen',
@@ -45,6 +50,7 @@ const TEXT = {
         translated: { en: ', aus dem Englischen übersetzt', de: ', aus dem Deutschen übersetzt' },
         original: { en: 'Original auf Englisch', de: 'Original auf Deutsch' },
         all: { linkedin: 'Alle Empfehlungen auf LinkedIn', google: 'Die Bewertungen bei Google lesen' },
+        onPage: 'Aus dem Team',
     },
 } as const;
 
@@ -86,6 +92,16 @@ ${review.role ? `<span>${escape(review.role[lang])}</span>` : ''}
 <span class="review-source">${MARK[review.source]}<span>${source}</span></span>
 </figcaption>
 </figure>`;
+}
+
+/** The quotes about one case study or service, under it; empty when there are none. */
+export function pageReviews(kind: 'work' | 'services', key: string, lang: Lang): string {
+    const shown = reviews.filter(review => review.shownOn?.includes(`${kind}/${key}`));
+    if (!shown.length) return '';
+    return `<section class="article-reviews" aria-labelledby="article-reviews-title">
+<h2 id="article-reviews-title" class="list-head">${TEXT[lang].onPage}</h2>
+${shown.map(review => figure(review, lang)).join('\n')}
+</section>`;
 }
 
 export function reviewsSection(lang: Lang): string {

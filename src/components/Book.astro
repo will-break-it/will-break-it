@@ -5,6 +5,7 @@
 // address and the links that lead here stay as they are.
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
+import { pageCard } from '../lib/previews';
 import { type Lang, T, ORIGIN, PERSON_ID, EMAIL, PAGES, abs, home } from '../lib/site';
 
 interface Props { lang: Lang }
@@ -63,7 +64,7 @@ const jsonld = {
     ],
 };
 ---
-<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld}>
+<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld} card={pageCard('book', lang)}>
     <main class="page" id="top">
         <div class="content">
             <article class="article">

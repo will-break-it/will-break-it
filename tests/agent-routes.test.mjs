@@ -715,8 +715,10 @@ test('every page has its own title, description and link preview image', () => {
         const html = readFileSync(file, 'utf8');
         const name = file.slice(dist.length);
         const isHome = /^\/(de\/)?index\.html$/.test(name);
-        // The overviews, the about, booking and brief pages and the legal pages have no card of their own; they show the home card of their language.
-        const isPlain = /^\/(services|work|about|book|brief|imprint|privacy|de\/(leistungen|projekte|ueber-mich|termin|anfrage|impressum|datenschutz))\/index\.html$/.test(name);
+        // The overviews and the legal pages have no card of their own; they show the home card of their language.
+        const isPlain = /^\/(services|work|imprint|privacy|de\/(leistungen|projekte|impressum|datenschutz))\/index\.html$/.test(name);
+        // About, booking and brief have their own card, headed by the page's heading.
+        const isPage = /^\/(about|book|brief|de\/(ueber-mich|termin|anfrage))\/index\.html$/.test(name);
         const title = plain(html.match(/<title>([^<]*)<\/title>/)[1]);
         const description = plain(meta(html, 'description'));
 
@@ -736,8 +738,10 @@ test('every page has its own title, description and link preview image', () => {
         assert.ok(card, name + ' shows an image that is not a card: ' + image);
         assert.equal(card.lang, html.match(/<html lang="(\w+)"/)[1], name + ' image language');
         assert.equal(card.kind === 'home', isHome || isPlain, name + ' image kind');
+        assert.equal(card.kind === 'page', isPage, name + ' image kind');
+        if (isPage) assert.ok([card.kicker, card.title.replace(/\*/g, '')].includes(plain(html.match(/<h1[^>]*>([^<]*)</)[1]).trim()), name + ' card is headed by the page heading');
         assert.equal(plain(meta(html, 'og:image:alt')), card.alt, name);
-        if (!isHome && !isPlain) assert.ok(plain(html).includes(card.title), name + ' card title is the page title');
+        if (!isHome && !isPlain && !isPage) assert.ok(plain(html).includes(card.title), name + ' card title is the page title');
         assert.equal(meta(html, 'og:type'), card.kind === 'work' ? 'article' : 'website', name);
         if (card.kind === 'work') assert.match(meta(html, 'article:modified_time'), /^\d{4}-\d\d-\d\dT/, name);
 
@@ -750,7 +754,7 @@ test('every page has its own title, description and link preview image', () => {
 
     // Each image exists at 1200 x 630, stays light enough for messengers, and was
     // drawn from what the page says today. Run `npm run previews` when this fails.
-    assert.equal(cards.length, 20);
+    assert.equal(cards.length, 26);
     assert.deepEqual(Object.keys(lock).sort(), cards.map(card => card.image).sort());
     for (const card of cards) {
         const png = readFileSync(join(dist, card.image));
@@ -759,7 +763,7 @@ test('every page has its own title, description and link preview image', () => {
         assert.ok(png.length < 300 * 1024, card.image + ' is ' + Math.round(png.length / 1024) + ' KB');
         assert.equal(lock[card.image], cardHash(card), card.image + ' is out of date: run `npm run previews`');
     }
-    assert.deepEqual(readdirSync(join(dist, 'og')).filter(file => file.endsWith('.png')).length, 18);
+    assert.deepEqual(readdirSync(join(dist, 'og')).filter(file => file.endsWith('.png')).length, 24);
 });
 
 // Will went through the audit's before and after pictures on 2026-11-21 and chose per
@@ -1071,4 +1075,43 @@ test('what others say is word for word, translated openly, and not marked up as 
         assert.doesNotMatch(section, /<details[^>]* open/, path + ' opens nothing by default');
     }
     for (const review of reviews) for (const paragraph of review.original) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
+
+    // A quote also stands under the case study or service it names, and nowhere else.
+    for (const path of subpages) {
+        const html = file(path);
+        const lang = /<html lang="de"/.test(html) ? 'de' : 'en';
+        const block = (html.match(/<section class="article-reviews"[\s\S]*?<\/section>/) || [''])[0];
+        const kind = /^\/(work|de\/projekte)\//.test(path) ? 'work' : 'services';
+        const slug = path.split('/').at(-2);
+        const source = readdirSync(join(root, 'src/content', kind)).find(name => readFileSync(join(root, 'src/content', kind, name), 'utf8').includes(`\nslug: ${slug}\n`));
+        assert.ok(source, path + ' has a source');
+        const place = `${kind}/${source.split('.')[0]}`;
+        const names = reviews.filter(review => (review.shownOn || []).includes(place)).map(review => review.name);
+        assert.deepEqual([...block.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m => m[1]), names, path + ' quotes');
+        for (const review of reviews.filter(r => names.includes(r.name))) {
+            const original = block.match(new RegExp(`<blockquote lang="${TAG[review.lang]}" cite="[^"]+">([\\s\\S]*?)</blockquote>`))[1];
+            assert.deepEqual(paragraphs(original), review.original, path + ' original');
+            assert.equal(block.includes('<details class="review-original">'), review.lang !== lang, path + ' translation keeps the original');
+        }
+    }
+    assert.match(file('/work/lace-wallet-rearchitecture/'), /class="article-reviews"[\s\S]*Piotr Czeglik/);
+    assert.match(file('/de/projekte/lace-wallet-neuarchitektur/'), /class="article-reviews"[\s\S]*aus dem Englischen übersetzt/);
+});
+
+test('the home page names who Will worked with, and hire.json says where to book', async () => {
+    assert.match(file('/'), /<strong>Worked with<\/strong> IOG, Deloitte \(onsite at Target and Walmart\), Amazon/);
+    assert.match(file('/de/'), /<strong>Gearbeitet mit<\/strong> IOG, Deloitte \(vor Ort bei Target und Walmart\), Amazon/);
+    const hire = JSON.parse(file('/hire.json'));
+    assert.deepEqual([hire.contact.book.en, hire.contact.book.de], ['https://williwolff.com/book/', 'https://williwolff.com/de/termin/']);
+    assert.deepEqual([hire.contact.brief_form.en, hire.contact.brief_form.de], ['https://williwolff.com/brief/', 'https://williwolff.com/de/anfrage/']);
+    for (const url of [hire.contact.book.en, hire.contact.book.de, hire.contact.brief_form.en, hire.contact.brief_form.de, hire.about.en, hire.about.de]) {
+        assert.ok(file(new URL(url).pathname).includes('<h1'), url + ' is a page');
+    }
+    // An assistant asking for the about page as Markdown gets the CV in that language.
+    for (const [path, source] of [['/about/', '/cv.md'], ['/de/ueber-mich/', '/cv.de.md']]) {
+        const response = await visit('https://williwolff.com' + path, { accept: 'text/markdown' });
+        assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8', path);
+        assert.equal(response.headers.get('link'), `<https://williwolff.com${path}>; rel="canonical"`, path);
+        assert.equal(await response.text(), file(source), path);
+    }
 });

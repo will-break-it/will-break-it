@@ -37,6 +37,15 @@
   },
   "contact": {
     "email": "contact@williwolff.com",
+    "book": {
+      "en": "https://williwolff.com/book/",
+      "de": "https://williwolff.com/de/termin/",
+      "calls": ["Intro call, 15 minutes, free", "Consultation, 60 minutes, paid"]
+    },
+    "brief_form": {
+      "en": "https://williwolff.com/brief/",
+      "de": "https://williwolff.com/de/anfrage/"
+    },
     "enquiry": {
       "method": "POST",
       "url": "https://williwolff.com/api/enquiry",
@@ -57,6 +66,10 @@
       "json": "https://williwolff.com/cv.de.json"
     }
   },
+  "about": {
+    "en": "https://williwolff.com/about/",
+    "de": "https://williwolff.com/de/ueber-mich/"
+  },
   "profile": "https://williwolff.com/llms.txt",
-  "updated": "2026-12-15"
+  "updated": "2026-12-21"
 }

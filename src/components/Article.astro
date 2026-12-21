@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import { type Entry, find, list } from '../lib/content';
 import { type Lang, T, ORIGIN, PERSON_ID, RATE, PAGES, abs, home } from '../lib/site';
 import { entryCard } from '../lib/previews';
+import { pageReviews } from '../lib/reviews';
 
 interface Props { entry: Entry }
 const { entry } = Astro.props;
@@ -120,6 +121,8 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
                         )}
                     </aside>
                 </div>
+
+                <Fragment set:html={pageReviews(entry.kind, entry.key, lang)} />
 
                 <section class="article-cta" aria-labelledby="cta-title">
                     <h2 id="cta-title">{t.similar}</h2>
