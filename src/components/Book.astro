@@ -1,11 +1,14 @@
 ---
-// /book/: where a call is booked. For now this page names the two kinds of call
-// and takes a request by email; the calendar with online booking and payment
-// (planned separately, December 2026) replaces the "How to book" part. The
-// address and the links that lead here stay as they are.
+// /book/: where a call is booked. Layout B of the December 2026 drafts: the
+// kind of call on the left, a month calendar in the middle, the free times on
+// the right, then a short form. public/js/book.js runs it against
+// /api/booking; without scripts the page falls back to booking by email.
+// The same page answers the links in the invitation (?manage=…) and the way
+// back from Stripe (?paid=… or ?unpaid=1).
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { pageCard } from '../lib/previews';
+import { CALLS } from '../../lib/booking.js';
 import { type Lang, T, ORIGIN, PERSON_ID, EMAIL, PAGES, abs, home } from '../lib/site';
 
 interface Props { lang: Lang }
@@ -13,40 +16,90 @@ const { lang } = Astro.props;
 const t = T[lang];
 const de = lang === 'de';
 const paths = PAGES.book;
+const eur = (cents: number) => String(cents / 100);
 
 const TEXT = {
     en: {
         title: 'Book a call with Willi Wolff – intro or consultation',
-        description: 'Book a free 15 minute intro call or a paid 60 minute consultation with Willi Wolff, software engineer and architect in Berlin, in German or English.',
+        description: 'Book a free 15 minute intro call, or a paid consultation of 20 or 60 minutes, with Willi Wolff, software engineer and architect in Berlin, in German or English.',
         h1: 'Book a call',
-        lead: 'Two kinds of call, in German or English. Start with the short one if you are not sure.',
-        calls: [
-            { title: 'Intro call', meta: '15 minutes, free', text: 'We find out whether I can help. You describe the problem, I say what I would do first.' },
-            { title: 'Consultation', meta: '60 minutes, paid', text: 'A working session on your problem: an architecture review, a second opinion or a plan. I name the price when I confirm the time.' },
-        ],
-        how: 'How to book',
-        howText: 'Online booking with a calendar is being set up on this page. Until then, send me two or three times that suit you and say which call you want. I confirm one by email.',
+        lead: 'A short intro call is free. A consultation is paid when you book. In German or English, by video.',
+        calls: {
+            intro: { title: 'Intro call', meta: `${CALLS.intro.minutes} minutes, free`, text: 'We find out whether I can help. You describe the problem, I say what I would do first.' },
+            short: { title: 'Consultation', meta: `${CALLS.short.minutes} minutes, ${eur(CALLS.short.price)} EUR`, text: 'One focused question: a design decision, a code or architecture choice, a second opinion.' },
+            hour: { title: 'Consultation', meta: `${CALLS.hour.minutes} minutes, ${eur(CALLS.hour.price)} EUR`, text: 'A working session on your problem: an architecture review, a plan, or a look at your system together.' },
+        },
+        video: 'Video call. The link comes with the invitation.',
+        prev: 'Previous month', next: 'Next month',
+        zone: 'Times in your time zone',
+        pickDay: 'Choose a day',
+        noTimes: 'No free times this month.',
+        loading: 'Loading free times…',
+        cont: 'Continue',
+        back: 'Change the time',
+        email: 'Email for the invitation', name: 'Your name', optional: '(optional)',
+        topic: 'What should we talk about?', topicHint: 'A sentence or two is enough',
+        waiver: 'I want the call to take place before the 14 day withdrawal period ends. I know that my right of withdrawal ends once the call has fully taken place.',
+        bookFree: 'Book the intro call',
+        bookPaid: 'Book and pay',
+        payNote: 'Pay by card, Apple Pay or Google Pay on the next page. Free cancellation up to 24 hours before.',
+        trap: 'Leave this field empty',
+        how: 'Prefer email?',
+        howText: 'Send me two or three times that suit you and say which call you want. I confirm one by email.',
         mail: 'Suggest times by email',
         subject: 'Call request',
         brief: 'Prefer to write it down first?',
+        manage: 'Your booking',
+        cancel: 'Cancel the call',
+        move: 'Move to another time',
+        paid: 'Payment received. The invitation with the video link is on its way to your inbox.',
+        unpaid: 'The payment was not completed, so nothing is booked. Choose a time to try again.',
     },
     de: {
         title: 'Gespräch mit Willi Wolff buchen – Kennenlernen, Beratung',
-        description: 'Buchen Sie ein kostenloses Kennenlernen von 15 Minuten oder eine Beratung von 60 Minuten mit Willi Wolff, Software Engineer und Architekt in Berlin.',
+        description: 'Buchen Sie ein kostenloses Kennenlernen von 15 Minuten oder eine Beratung von 20 oder 60 Minuten mit Willi Wolff, Software Engineer und Architekt in Berlin.',
         h1: 'Gespräch buchen',
-        lead: 'Zwei Arten von Gespräch, auf Deutsch oder Englisch. Wenn Sie unsicher sind, beginnen Sie mit dem kurzen.',
-        calls: [
-            { title: 'Kennenlernen', meta: '15 Minuten, kostenlos', text: 'Wir klären, ob ich helfen kann. Sie beschreiben das Problem, ich sage, was ich zuerst tun würde.' },
-            { title: 'Beratung', meta: '60 Minuten, kostenpflichtig', text: 'Eine Arbeitssitzung zu Ihrem Problem: Architektur-Review, zweite Meinung oder ein Plan. Den Preis nenne ich, wenn ich den Termin bestätige.' },
-        ],
-        how: 'So buchen Sie',
-        howText: 'Die Online-Buchung mit Kalender wird auf dieser Seite gerade eingerichtet. Bis dahin schicken Sie mir zwei oder drei Zeiten, die Ihnen passen, und welches Gespräch Sie möchten. Ich bestätige eine per E-Mail.',
+        lead: 'Ein kurzes Kennenlernen ist kostenlos. Eine Beratung bezahlen Sie bei der Buchung. Auf Deutsch oder Englisch, per Video.',
+        calls: {
+            intro: { title: 'Kennenlernen', meta: `${CALLS.intro.minutes} Minuten, kostenlos`, text: 'Wir klären, ob ich helfen kann. Sie beschreiben das Problem, ich sage, was ich zuerst tun würde.' },
+            short: { title: 'Beratung', meta: `${CALLS.short.minutes} Minuten, ${eur(CALLS.short.price)} EUR`, text: 'Eine gezielte Frage: eine Designentscheidung, eine Code- oder Architekturfrage, eine zweite Meinung.' },
+            hour: { title: 'Beratung', meta: `${CALLS.hour.minutes} Minuten, ${eur(CALLS.hour.price)} EUR`, text: 'Eine Arbeitssitzung zu Ihrem Problem: Architektur-Review, ein Plan oder ein gemeinsamer Blick auf Ihr System.' },
+        },
+        video: 'Videoanruf. Der Link kommt mit der Einladung.',
+        prev: 'Voriger Monat', next: 'Nächster Monat',
+        zone: 'Zeiten in Ihrer Zeitzone',
+        pickDay: 'Tag wählen',
+        noTimes: 'Keine freien Zeiten in diesem Monat.',
+        loading: 'Freie Zeiten werden geladen…',
+        cont: 'Weiter',
+        back: 'Zeit ändern',
+        email: 'E-Mail für die Einladung', name: 'Ihr Name', optional: '(optional)',
+        topic: 'Worum soll es gehen?', topicHint: 'Ein, zwei Sätze genügen',
+        waiver: 'Ich möchte, dass das Gespräch vor Ende der 14-tägigen Widerrufsfrist stattfindet. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald das Gespräch vollständig stattgefunden hat.',
+        bookFree: 'Kennenlernen buchen',
+        bookPaid: 'Zahlungspflichtig buchen',
+        payNote: 'Bezahlung per Karte, Apple Pay oder Google Pay auf der nächsten Seite. Kostenlos stornieren bis 24 Stunden vorher.',
+        trap: 'Dieses Feld bitte leer lassen',
+        how: 'Lieber per E-Mail?',
+        howText: 'Schicken Sie mir zwei oder drei Zeiten, die Ihnen passen, und welches Gespräch Sie möchten. Ich bestätige eine per E-Mail.',
         mail: 'Zeiten per E-Mail vorschlagen',
         subject: 'Gesprächsanfrage',
         brief: 'Lieber erst schriftlich?',
+        manage: 'Ihre Buchung',
+        cancel: 'Gespräch absagen',
+        move: 'Auf eine andere Zeit verschieben',
+        paid: 'Zahlung erhalten. Die Einladung mit dem Videolink ist unterwegs in Ihr Postfach.',
+        unpaid: 'Die Zahlung wurde nicht abgeschlossen, daher ist nichts gebucht. Wählen Sie eine Zeit, um es erneut zu versuchen.',
     },
 } as const;
 const text = TEXT[lang];
+const keys = Object.keys(CALLS) as (keyof typeof CALLS)[];
+// What the script needs: texts it writes itself, and the calls with their prices.
+const config = JSON.stringify({
+    lang,
+    calls: Object.fromEntries(keys.map(k => [k, { minutes: CALLS[k].minutes, price: CALLS[k].price / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}` }])),
+    t: { noTimes: text.noTimes, loading: text.loading, bookFree: text.bookFree, bookPaid: text.bookPaid, paid: text.paid, unpaid: text.unpaid, zone: text.zone, cancel: text.cancel, move: text.move },
+});
 
 const page = abs(paths[lang]);
 const jsonld = {
@@ -75,25 +128,100 @@ const jsonld = {
                     <h1>{text.h1}</h1>
                     <p class="article-lead">{text.lead}</p>
                 </header>
-                <div class="ways ways-two">
-                    {text.calls.map(call => (
-                        <section class="way">
-                            <h2>{call.title}</h2>
-                            <p class="way-meta">{call.meta}</p>
-                            <p>{call.text}</p>
-                        </section>
-                    ))}
-                </div>
-                <section class="article-cta" aria-labelledby="how-title">
-                    <h2 id="how-title">{text.how}</h2>
-                    <p>{text.howText}</p>
-                    <div class="article-actions">
-                        <a class="btn btn-primary btn-lg" href={`mailto:${EMAIL}?subject=${encodeURIComponent(text.subject)}`}>{text.mail}</a>
-                        <a class="text-link" href={PAGES.brief[lang]}>{text.brief} {t.sendBrief}</a>
+
+                <div class="bk" id="book" data-config={config}>
+                    <p class="bk-status" id="bk-status" role="status" aria-live="polite" hidden></p>
+
+                    <div class="bk-manage" id="bk-manage" hidden>
+                        <h2>{text.manage}</h2>
+                        <p class="bk-manage-when" id="bk-manage-when"></p>
+                        <div class="article-actions">
+                            <button type="button" class="btn" id="bk-move">{text.move}</button>
+                            <button type="button" class="btn" id="bk-cancel">{text.cancel}</button>
+                        </div>
                     </div>
-                </section>
+
+                    <!-- Step 1: the call, the day, the time. Shown only when scripts run. -->
+                    <div class="bk-panes" id="bk-pick">
+                        <aside class="bk-summary">
+                            <fieldset class="bk-calls">
+                                <legend class="sr-only">{de ? 'Art des Gesprächs' : 'Kind of call'}</legend>
+                                {keys.map((k, i) => (
+                                    <label class="bk-call">
+                                        <input type="radio" name="bk-call" value={k} checked={i === 0}>
+                                        <span class="bk-call-title">{text.calls[k].title}</span>
+                                        <span class="bk-call-meta">{text.calls[k].meta}</span>
+                                    </label>
+                                ))}
+                            </fieldset>
+                            {keys.map((k, i) => (<p class="bk-call-text" data-call={k} hidden={i !== 0}>{text.calls[k].text}</p>))}
+                            <p class="bk-call-text">{text.video}</p>
+                        </aside>
+                        <div class="bk-cal">
+                            <div class="bk-cal-head">
+                                <h2 id="bk-month" aria-live="polite"></h2>
+                                <span>
+                                    <button type="button" class="icon-btn" id="bk-prev" aria-label={text.prev}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                                    <button type="button" class="icon-btn" id="bk-next" aria-label={text.next}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                                </span>
+                            </div>
+                            <div class="bk-grid" id="bk-grid" role="grid"></div>
+                            <p class="bk-note" id="bk-zone">{text.zone}</p>
+                        </div>
+                        <div class="bk-times">
+                            <h3 id="bk-day">{text.pickDay}</h3>
+                            <div class="bk-slots" id="bk-slots"></div>
+                            <button type="button" class="btn btn-primary btn-lg bk-go" id="bk-continue" disabled>{text.cont}</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: who is coming. -->
+                    <form class="bk-details" id="bk-form" novalidate hidden>
+                        <div class="bk-chosen"><b id="bk-chosen-when"></b> <span id="bk-chosen-call"></span> <button type="button" class="text-link" id="bk-back">{text.back}</button></div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="bk-email">{text.email}</label>
+                                <input id="bk-email" name="email" type="email" required autocomplete="email" aria-describedby="bk-email-error">
+                                <p class="field-error" id="bk-email-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="bk-name">{text.name} <span class="optional">{text.optional}</span></label>
+                                <input id="bk-name" name="name" type="text" autocomplete="name">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="bk-topic">{text.topic} <span class="optional">{text.optional}</span></label>
+                            <textarea id="bk-topic" name="topic" rows="3" maxlength="2000" placeholder={text.topicHint}></textarea>
+                        </div>
+                        <div class="field-trap" aria-hidden="true">
+                            <label for="bk-confirm">{text.trap}</label>
+                            <input id="bk-confirm" name="hp_confirm" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <label class="bk-waiver" id="bk-waiver-row" hidden>
+                            <input type="checkbox" id="bk-waiver" aria-describedby="bk-waiver-error">
+                            <span>{text.waiver}</span>
+                        </label>
+                        <p class="field-error" id="bk-waiver-error" hidden></p>
+                        <div class="brief-submit">
+                            <button type="submit" class="btn btn-primary btn-lg" id="bk-submit">{text.bookFree}</button>
+                            <p id="bk-paynote" hidden>{text.payNote}</p>
+                            <p class="brief-privacy">{de ? 'Ihre Angaben werden nur für diesen Termin verwendet.' : 'Your details are used only for this call.'} <a href={PAGES.privacy[lang]}>{de ? 'Datenschutzerklärung' : 'Privacy notice'}</a></p>
+                        </div>
+                    </form>
+
+                    <!-- Without scripts, and whenever booking is unavailable: by email. -->
+                    <section class="article-cta bk-fallback" id="bk-fallback" aria-labelledby="how-title">
+                        <h2 id="how-title">{text.how}</h2>
+                        <p>{text.howText}</p>
+                        <div class="article-actions">
+                            <a class="btn btn-lg" href={`mailto:${EMAIL}?subject=${encodeURIComponent(text.subject)}`}>{text.mail}</a>
+                            <a class="text-link" href={PAGES.brief[lang]}>{text.brief} {t.sendBrief}</a>
+                        </div>
+                    </section>
+                </div>
             </article>
             <Footer lang={lang} />
         </div>
     </main>
+    <script is:inline src="/js/book.js"></script>
 </Base>
