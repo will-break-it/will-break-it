@@ -1133,7 +1133,6 @@ h3.project-title-link::after { content: none; }
 }
 .lead-name { margin-top: var(--s-4); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 
-.lead-sig { font-weight: 500; color: var(--muted); }
 
 .lead-title {
     margin-top: var(--s-5);
@@ -1192,6 +1191,8 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     color: var(--muted);
 }
 .lead-now-text a { font-weight: 600; }
+/* The dot sits in the text, so it never wraps onto a line of its own. */
+.lead-now-text .now-pulse { display: inline-block; margin-right: var(--s-2); vertical-align: 0.05em; }
 
 /* --- home: problems solved ---------------------------------------- */
 /* One row per problem: the question a client arrives with on the left, the
