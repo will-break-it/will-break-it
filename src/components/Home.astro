@@ -7,13 +7,13 @@ import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { type Lang, HOME, ORIGIN, home } from '../lib/site';
 import { localize } from '../lib/localize';
+import { reviewsSection } from '../lib/reviews';
 import graph from '../data/jsonld.json';
 import hire from '../../public/hire.json';
 import { entries } from '../lib/content';
 
 import lead from '../partials/home/lead.html?raw';
 import problems from '../partials/home/problems.html?raw';
-import reviews from '../partials/home/reviews.html?raw';
 import start from '../partials/home/start.html?raw';
 
 interface Props { lang: Lang }
@@ -52,7 +52,6 @@ for (const node of jsonld['@graph']) {
         }
     }
 }
-const sections = [problems, reviews, start];
 ---
 <Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths} jsonld={jsonld} markdownPath="/llms.txt" onHome>
     <Fragment slot="head">
@@ -66,7 +65,9 @@ const sections = [problems, reviews, start];
     <main class="page" id="top">
         <Fragment set:html={localize(lead, lang)} />
         <div class="content">
-            {sections.map(section => <Fragment set:html={localize(section, lang)} />)}
+            <Fragment set:html={localize(problems, lang)} />
+            <Fragment set:html={reviewsSection(lang)} />
+            <Fragment set:html={localize(start, lang)} />
             <Footer lang={lang} />
         </div>
     </main>

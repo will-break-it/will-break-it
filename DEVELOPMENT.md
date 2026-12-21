@@ -22,6 +22,7 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 | `src/components/Home.astro`, `About.astro`, `Brief.astro`, `Book.astro` | The pages built from those sections. `Book.astro` holds the interim booking page. |
 | `src/content/services/`, `src/content/work/` | Service pages and case studies as Markdown, one file per language: `<key>.en.md` and `<key>.de.md`. The build fails if a translation is missing. |
 | `src/lib/site.ts` | Shared strings, URLs and the rate (read from `public/hire.json`). |
+| `src/data/reviews.json`, `src/lib/reviews.ts` | "What others say" on the home page. `original` is word for word and never edited; `translation` is the same quote in the other language, shown with a label and the original behind it. The order in the file is the order on the page. |
 | `src/data/llms.md` | The prose of `/llms.txt`. The list of pages is added at build time. |
 | `public/` | Files served as they are: images, CV files, `hire.json`, `openapi.json`, `_headers`. |
 | `src/components/Legal.astro` | Imprint and privacy notice, both languages. Update the privacy notice when the form, the mail route or the analytics change. |
