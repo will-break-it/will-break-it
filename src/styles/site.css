@@ -1574,7 +1574,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .foot-social a:hover { color: var(--ink); background: var(--surface); }
 .foot-social svg { width: 20px; height: 20px; }
 @media (max-width: 640px) {
-    .foot-social { flex-basis: 100%; margin-left: calc(-1 * var(--s-3)); margin-right: 0; }
+    .foot-social { flex-basis: 100%; margin-left: -10px; margin-right: 0; }
 }
 .agents-row { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-2); }
 .agents-row strong { color: var(--text); }
