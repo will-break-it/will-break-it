@@ -126,6 +126,24 @@ test('the old ?lang= links land on the page for that language', async () => {
     assert.equal(english.headers.get('location'), 'https://williwolff.com/?utm_source=x');
 });
 
+test('the deal sourcing case study names the industry, and its old address still leads to it', async () => {
+    for (const [from, to] of [
+        ['/work/operando-deal-sourcing/', '/work/ai-deal-sourcing/'],
+        ['/de/projekte/operando-deal-sourcing', '/de/projekte/ki-deal-sourcing/'],
+        ['/work/operando-deal-sourcing.md', '/work/ai-deal-sourcing.md'],
+    ]) {
+        const answer = await visit('https://williwolff.com' + from + '?ref=x');
+        assert.equal(answer.status, 301, from);
+        assert.equal(answer.headers.get('location'), 'https://williwolff.com' + to + '?ref=x');
+        assert.ok(existsSync(resolve(to)), to + ' is built');
+    }
+    // The client is named by its industry on every page, in every Markdown twin and in llms.txt.
+    const built = (function walk(dir) {
+        return readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(join(dir, item.name)) : /\.(html|md|txt|json|xml)$/.test(item.name) ? [join(dir, item.name)] : []);
+    })(dist);
+    for (const path of built) assert.doesNotMatch(readFileSync(path, 'utf8'), /operando/i, path);
+});
+
 test('the German home page is its own page, in one language', async () => {
     const response = await visit('https://williwolff.com/de/', { accept: 'text/html' });
     const german = await response.text();
