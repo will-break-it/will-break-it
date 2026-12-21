@@ -1104,9 +1104,9 @@ h3.project-title-link::after { content: none; }
 }
 @media (max-width: 900px) { .lead-heat i:nth-child(-n + 147) { display: none; } }
 /* On a phone the text runs long, so the grid sits behind the buttons instead
-   (their middle is about 205px above the bottom of the first screen). */
+   (portrait, name and two lines of headline put their middle about 380px down). */
 @media (max-width: 600px) {
-    .lead-heat { top: auto; bottom: 205px; transform: translateY(50%); }
+    .lead-heat { top: 380px; transform: translateY(-50%); }
     .lead-heat i:nth-child(-n + 259) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1135,20 +1135,43 @@ h3.project-title-link::after { content: none; }
 
 .lead-title {
     margin-top: var(--s-5);
-    font-size: clamp(2.3rem, 1.1rem + 4.2vw, 4.4rem);
+    font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem);
     font-weight: 800;
     letter-spacing: -0.045em;
     line-height: 1.03;
     text-wrap: balance;
 }
 .lead-title em { font-style: normal; color: var(--brand); }
+/* A narrow screen breaks the headline before the coloured word only, the same place the intro does. */
+.lead-title .keep { white-space: nowrap; }
+
+/* --- home: the intro (js/hero.js) ---------------------------------- */
+/* The head script sets .intro on the home page once per session without reduced
+   motion. The first screen waits hidden for js/hero.js; if that never runs, a timer
+   in CSS shows it after 4.5 s. */
+.intro .lead-portrait, .intro .lead-name, .intro .lead-title, .intro .lead-sub,
+.intro .lead-actions > *, .intro .lead-now, .intro .lead-heat { opacity: 0; }
+.intro:not(.intro-run) .lead-inner > *, .intro:not(.intro-run) .lead-actions > * { animation: intro-failsafe 0s 4.5s forwards; }
+.intro:not(.intro-run) .lead-heat { animation: intro-failsafe-heat 0s 4.5s forwards; }
+@keyframes intro-failsafe { to { opacity: 1; } }
+@keyframes intro-failsafe-heat { to { opacity: 0.45; } }
+.intro .lead-heat i, .intro .lead-heat .is-glow::after { animation: none; }
+.intro .lead-title .intro-pre { position: relative; display: inline-block; white-space: pre; }
+.intro .lead-title .intro-pre > span, .intro .lead-title .intro-dot { display: inline-block; white-space: pre; }
+.intro .lead-title .intro-problem { color: var(--signal); }
+.intro .lead-title .intro-solution { color: var(--brand); }
+.intro-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+.intro-tile { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform, opacity; }
+.intro-tile > span { position: absolute; white-space: nowrap; display: block; }
+.intro-tile .intro-from { color: var(--signal); }
+.intro-tile .intro-to { color: var(--brand); opacity: 0; }
 
 .lead-sub {
-    margin-top: var(--s-5);
-    max-width: 58ch;
-    font-size: 1.15rem;
+    margin-top: var(--s-6);
+    max-width: 62ch;
+    font-size: 1.08rem;
     color: var(--muted);
-    text-wrap: pretty;
+    text-wrap: balance;
 }
 
 .lead-actions {
@@ -1157,7 +1180,7 @@ h3.project-title-link::after { content: none; }
     align-items: center;
     justify-content: center;
     gap: var(--s-3);
-    margin-top: var(--s-6);
+    margin-top: clamp(var(--s-6), 1.6rem + 2.6vw, var(--s-8));
 }
 
 .btn-lg { height: 48px; padding: 0 1.4rem; font-size: 1rem; }

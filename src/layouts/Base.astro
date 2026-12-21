@@ -80,8 +80,10 @@ const image = abs(card.image);
     <meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
     {/* Before the first paint: a visitor who picked a palette gets it without a flash of the other one.
-        The js class tells the styles that scripts run, so only then is anything collapsed. */}
-    <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+        The js class tells the styles that scripts run, so only then is anything collapsed.
+        The intro class (home page, first visit this session, no reduced motion) hides the
+        first screen until js/hero.js plays it in. */}
+    <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}try{if(/^\/(de\/)?$/.test(location.pathname)&&!location.hash&&!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
@@ -97,6 +99,7 @@ const image = abs(card.image);
         so links that manage a booking never reach the statistics;
         js/track.js strips them from the referrer as well. */}
     <script defer src="/js/track.js"></script>
+    {onHome && <script defer src="/js/hero.js"></script>}
     <script defer src={`${STATS.origin}/script.js`} data-website-id={STATS.websiteId} data-domains="williwolff.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="wwBeforeSend"></script>
 
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}

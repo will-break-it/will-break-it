@@ -1242,3 +1242,20 @@ test('statistics: Umami on every page, without query strings, and booking events
         }
     }
 });
+
+test('the home intro: final headline in the HTML, script only on the home pages, off for reduced motion and repeat visits', () => {
+    for (const [path, text] of [['/', 'I’ll bring the</span> <em>solution</em>.'], ['/de/', 'Ich bringe die</span> <em>Lösung</em>.']]) {
+        const html = file(path);
+        const h1 = html.match(/<h1 class="lead-title"[^>]*>([\s\S]*?)<\/h1>/);
+        assert.ok(h1 && h1[1].includes(text), path + ' headline is not the final text');
+        assert.ok(html.includes('<script defer src="/js/hero.js"></script>'), path + ' does not load js/hero.js');
+        const head = html.match(/<script>document\.documentElement\.classList\.add\('js'\)[^<]*<\/script>/);
+        assert.ok(head, path + ' lost its head script');
+        for (const guard of ["sessionStorage.getItem('intro')", "prefers-reduced-motion: reduce", '!location.hash']) assert.ok(head[0].includes(guard), path + ' intro is not gated by ' + guard);
+    }
+    for (const path of pages.filter(p => p !== '/' && p !== '/de/')) assert.ok(!file(path).includes('/js/hero.js'), path + ' loads the home intro');
+    const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
+    assert.match(css, /\.intro:not\(\.intro-run\)[^{]*\{\s*animation: intro-failsafe/, 'the first screen has no fallback if js/hero.js never runs');
+    const js = readFileSync(join(root, 'public/js/hero.js'), 'utf8');
+    for (const listener of ['scroll', 'keydown', 'pointerdown']) assert.ok(js.includes("addEventListener('" + listener + "', skip"), 'the intro cannot be skipped by ' + listener);
+});
