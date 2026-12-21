@@ -27,6 +27,7 @@
     const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
     const fmtTime = d => d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
     const fmtDay = d => d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+    const money = n => n.toLocaleString(locale, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
     const fmtWhen = d => fmtDay(d) + ', ' + fmtTime(d);
 
     function say(text, error) {
@@ -165,7 +166,7 @@
         $('bk-chosen-call').textContent = config.calls[state.call].label;
         $('bk-waiver-row').hidden = !paid();
         $('bk-paynote').hidden = !paid();
-        submit.textContent = paid() ? T.bookPaid + ', ' + config.calls[state.call].price + ' EUR' : T.bookFree;
+        submit.textContent = paid() ? T.bookPaid + ', ' + money(config.calls[state.call].price) + ' EUR' : T.bookFree;
         pick.hidden = true;
         form.hidden = false;
         say('');
@@ -237,7 +238,7 @@
             : mark === 'ok' ? fill(T.seeYou, { day: start.toLocaleDateString(locale, { weekday: 'long' }) })
             : T.manage;
         $('bk-done-when').textContent = start.toLocaleDateString(locale, { day: 'numeric', month: 'long' }) + ', ' + fmtTime(start) + ' – ' + fmtTime(new Date(b.end));
-        $('bk-done-what').textContent = [call.title, fill(T.minutes, { n: call.minutes }), call.price ? fill(T.paidSum, { eur: call.price }) : T.free].join(', ');
+        $('bk-done-what').textContent = [call.title, fill(T.minutes, { n: call.minutes }), call.price ? fill(T.paidSum, { eur: money(call.price) }) : T.free].join(', ');
         const open = mark !== 'x' && !holding;
         const meet = $('bk-chip-meet');
         meet.hidden = !open;

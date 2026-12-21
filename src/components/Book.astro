@@ -8,7 +8,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { pageCard } from '../lib/previews';
-import { CALLS } from '../../lib/booking.js';
+import { CALLS, gross } from '../../lib/booking.js';
 import { type Lang, T, ORIGIN, PERSON_ID, EMAIL, PAGES, abs, home } from '../lib/site';
 
 interface Props { lang: Lang }
@@ -16,7 +16,7 @@ const { lang } = Astro.props;
 const t = T[lang];
 const de = lang === 'de';
 const paths = PAGES.book;
-const eur = (cents: number) => String(cents / 100);
+const eur = (cents: number, de = false) => (cents / 100).toFixed(cents % 100 ? 2 : 0).replace('.', de ? ',' : '.');
 
 const TEXT = {
     en: {
@@ -26,8 +26,8 @@ const TEXT = {
         lead: 'A short intro call is free. A consultation is paid when you book. In German or English, by video.',
         calls: {
             intro: { title: 'Intro call', meta: `${CALLS.intro.minutes} minutes, free`, text: 'We find out whether I can help. You describe the problem, I say what I would do first.' },
-            short: { title: 'Consultation', meta: `${CALLS.short.minutes} minutes, ${eur(CALLS.short.price)} EUR`, text: 'One focused question: a design decision, a code or architecture choice, a second opinion.' },
-            hour: { title: 'Consultation', meta: `${CALLS.hour.minutes} minutes, ${eur(CALLS.hour.price)} EUR`, text: 'A working session on your problem: an architecture review, a plan, or a look at your system together.' },
+            short: { title: 'Consultation', meta: `${CALLS.short.minutes} minutes, ${eur(CALLS.short.price)} EUR + VAT (${eur(gross(CALLS.short.price))} EUR)`, text: 'One focused question: a design decision, a code or architecture choice, a second opinion.' },
+            hour: { title: 'Consultation', meta: `${CALLS.hour.minutes} minutes, ${eur(CALLS.hour.price)} EUR + VAT (${eur(gross(CALLS.hour.price))} EUR)`, text: 'A working session on your problem: an architecture review, a plan, or a look at your system together.' },
         },
         video: 'Video call. The link comes with the invitation.',
         prev: 'Previous month', next: 'Next month',
@@ -42,7 +42,7 @@ const TEXT = {
         waiver: 'I want the call to take place before the 14 day withdrawal period ends. I know that my right of withdrawal ends once the call has fully taken place.',
         bookFree: 'Book the intro call',
         bookPaid: 'Book and pay',
-        payNote: 'Pay by card, Apple Pay or Google Pay on the next page. Free cancellation up to 24 hours before.',
+        payNote: 'Prices plus 19% VAT. Pay by card, Apple Pay or Google Pay on the next page. Move or cancel up to 24 hours before.',
         trap: 'Leave this field empty',
         how: 'Prefer email?',
         howText: 'Send me two or three times that suit you and say which call you want. I confirm one by email.',
@@ -61,7 +61,7 @@ const TEXT = {
         ics: 'Add to calendar',
         icsTitle: 'Call with Willi Wolff',
         moveShort: 'Move', cancel: 'Cancel', cancelSure: 'Yes, cancel',
-        footPaid: 'Free cancellation up to 24 hours before. Everything is also in your inbox.',
+        footPaid: 'You can move or cancel up to 24 hours before. Everything is also in your inbox.',
         footFree: 'Everything is also in your inbox, with a link to move or cancel.',
         footLocked: 'Less than 24 hours to go, so the call can no longer be changed here. Just write to me.',
         move: 'Move to another time',
@@ -75,8 +75,8 @@ const TEXT = {
         lead: 'Ein kurzes Kennenlernen ist kostenlos. Eine Beratung bezahlen Sie bei der Buchung. Auf Deutsch oder Englisch, per Video.',
         calls: {
             intro: { title: 'Kennenlernen', meta: `${CALLS.intro.minutes} Minuten, kostenlos`, text: 'Wir klären, ob ich helfen kann. Sie beschreiben das Problem, ich sage, was ich zuerst tun würde.' },
-            short: { title: 'Beratung', meta: `${CALLS.short.minutes} Minuten, ${eur(CALLS.short.price)} EUR`, text: 'Eine gezielte Frage: eine Designentscheidung, eine Code- oder Architekturfrage, eine zweite Meinung.' },
-            hour: { title: 'Beratung', meta: `${CALLS.hour.minutes} Minuten, ${eur(CALLS.hour.price)} EUR`, text: 'Eine Arbeitssitzung zu Ihrem Problem: Architektur-Review, ein Plan oder ein gemeinsamer Blick auf Ihr System.' },
+            short: { title: 'Beratung', meta: `${CALLS.short.minutes} Minuten, ${eur(CALLS.short.price, true)} EUR zzgl. MwSt. (${eur(gross(CALLS.short.price), true)} EUR)`, text: 'Eine gezielte Frage: eine Designentscheidung, eine Code- oder Architekturfrage, eine zweite Meinung.' },
+            hour: { title: 'Beratung', meta: `${CALLS.hour.minutes} Minuten, ${eur(CALLS.hour.price, true)} EUR zzgl. MwSt. (${eur(gross(CALLS.hour.price), true)} EUR)`, text: 'Eine Arbeitssitzung zu Ihrem Problem: Architektur-Review, ein Plan oder ein gemeinsamer Blick auf Ihr System.' },
         },
         video: 'Videoanruf. Der Link kommt mit der Einladung.',
         prev: 'Voriger Monat', next: 'Nächster Monat',
@@ -91,7 +91,7 @@ const TEXT = {
         waiver: 'Ich möchte, dass das Gespräch vor Ende der 14-tägigen Widerrufsfrist stattfindet. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald das Gespräch vollständig stattgefunden hat.',
         bookFree: 'Kennenlernen buchen',
         bookPaid: 'Zahlungspflichtig buchen',
-        payNote: 'Bezahlung per Karte, Apple Pay oder Google Pay auf der nächsten Seite. Kostenlos stornieren bis 24 Stunden vorher.',
+        payNote: 'Preise zzgl. 19 % MwSt. Bezahlung per Karte, Apple Pay oder Google Pay auf der nächsten Seite. Verschieben oder absagen bis 24 Stunden vorher.',
         trap: 'Dieses Feld bitte leer lassen',
         how: 'Lieber per E-Mail?',
         howText: 'Schicken Sie mir zwei oder drei Zeiten, die Ihnen passen, und welches Gespräch Sie möchten. Ich bestätige eine per E-Mail.',
@@ -110,7 +110,7 @@ const TEXT = {
         ics: 'In Kalender eintragen',
         icsTitle: 'Gespräch mit Willi Wolff',
         moveShort: 'Verschieben', cancel: 'Absagen', cancelSure: 'Ja, absagen',
-        footPaid: 'Kostenlos stornieren bis 24 Stunden vorher. Alles steht auch in Ihrem Postfach.',
+        footPaid: 'Verschieben oder absagen bis 24 Stunden vorher. Alles steht auch in Ihrem Postfach.',
         footFree: 'Alles steht auch in Ihrem Postfach, mit einem Link zum Verschieben oder Absagen.',
         footLocked: 'Es sind weniger als 24 Stunden, daher lässt sich der Termin hier nicht mehr ändern. Schreiben Sie mir einfach.',
         move: 'Auf eine andere Zeit verschieben',
@@ -123,7 +123,7 @@ const keys = Object.keys(CALLS) as (keyof typeof CALLS)[];
 // What the script needs: texts it writes itself, and the calls with their prices.
 const config = JSON.stringify({
     lang,
-    calls: Object.fromEntries(keys.map(k => [k, { minutes: CALLS[k].minutes, price: CALLS[k].price / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}`, title: text.calls[k].title }])),
+    calls: Object.fromEntries(keys.map(k => [k, { minutes: CALLS[k].minutes, price: gross(CALLS[k].price) / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}`, title: text.calls[k].title }])),
     t: {
         noTimes: text.noTimes, loading: text.loading, bookFree: text.bookFree, bookPaid: text.bookPaid, unpaid: text.unpaid, zone: text.zone, move: text.move,
         manage: text.manage, seeYou: text.seeYou, confirming: text.confirming, cancelled: text.cancelled, minutes: text.minutes, free: text.free, paidSum: text.paidSum,
