@@ -19,7 +19,7 @@ const env = {
 };
 
 // --- stand-ins -------------------------------------------------------------------
-let events, calls, busy;
+let events, calls, busy, holidays;
 const realFetch = globalThis.fetch;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -27,6 +27,7 @@ beforeEach(() => {
     events = new Map();
     calls = [];
     busy = [];
+    holidays = [];
     forgetGoogleToken();
     forgetBookingCounts();
     globalThis.fetch = async (input, init = {}) => {
@@ -39,6 +40,7 @@ beforeEach(() => {
             const fromEvents = [...events.values()].map(e => ({ start: e.start.dateTime, end: e.end.dateTime }));
             return json({ calendars: { primary: { busy: [...busy, ...fromEvents] } } });
         }
+        if (url.pathname.includes('holiday')) return json({ items: holidays });
         if (url.hostname === 'www.googleapis.com') {
             const id = decodeURIComponent(url.pathname.split('/events/')[1] || '');
             if (method === 'POST') { const e = { ...body, created: new Date().toISOString(), status: 'confirmed' }; events.set(e.id, e); return json(e); }
@@ -128,6 +130,14 @@ test('the slots endpoint lists free times and leaves out booked ones', async () 
     assert.ok(!result.body.slots.includes(new Date(TUE_10).toISOString()));
     assert.ok(result.body.slots.length > 20);
     assert.equal((await slots(env, 'nope', NOW)).status, 400);
+});
+
+test('a public holiday closes the whole day', async () => {
+    holidays = [{ summary: 'Holiday', start: { date: '2027-01-05' }, end: { date: '2027-01-06' } }];
+    const result = await slots(env, 'intro', NOW);
+    assert.equal(result.status, 200);
+    assert.ok(!result.body.slots.some(s => s.startsWith('2027-01-05')));
+    assert.ok(result.body.slots.some(s => s.startsWith('2027-01-06')));
 });
 
 test('a free intro call is booked at once and Google invites the guest', async () => {

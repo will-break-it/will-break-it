@@ -175,7 +175,8 @@ Secrets for the Pages project:
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | OAuth client of type Desktop app, Calendar API on |
 | `GOOGLE_REFRESH_TOKEN` | from `node scripts/google-refresh-token.mjs` |
 | `GOOGLE_CALENDAR_ID` | where bookings go, `primary` if unset |
-| `BOOKING_BUSY_CALENDARS` | comma separated calendars that count as busy; the one above if unset |
+| `BOOKING_BUSY_CALENDARS` | comma separated calendars that count as busy; the one above if unset. Include `primary` and every calendar whose busy times should block slots, such as a work calendar shared with your Gmail |
+| `BOOKING_HOLIDAYS` | holiday calendar whose days are closed; German public holidays if unset, `none` to skip |
 | `STRIPE_SECRET_KEY` | restricted key: Checkout Sessions write, Refunds write |
 | `STRIPE_WEBHOOK_SECRET` | of the endpoint `https://williwolff.com/api/booking/stripe`, events `checkout.session.completed` and `checkout.session.expired` |
 | `STRIPE_AUTOMATIC_TAX` | `1` once Stripe Tax is set up in the Dashboard; prices are then gross |
