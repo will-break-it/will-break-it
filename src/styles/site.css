@@ -1331,6 +1331,8 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     color: var(--muted);
 }
 .worked-with strong { color: var(--ink); margin-right: var(--s-2); }
+/* Employers and clients sit as two lines under one rule. */
+.worked-with + .worked-with { margin-top: var(--s-2); padding-top: 0; border-top: none; }
 
 /* Reviews: client quotes, word for word, in the language they were written in. */
 .reviews {

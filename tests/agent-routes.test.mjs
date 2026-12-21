@@ -1130,9 +1130,11 @@ test('what others say is word for word, translated openly, and not marked up as 
     assert.match(file('/de/projekte/lace-wallet-neuarchitektur/'), /class="article-reviews"[\s\S]*aus dem Englischen übersetzt/);
 });
 
-test('the home page names who Will worked with, and hire.json says where to book', async () => {
-    assert.match(file('/'), /<strong>Worked with<\/strong> IOG, Deloitte \(onsite at Target and Walmart\), Amazon/);
-    assert.match(file('/de/'), /<strong>Gearbeitet mit<\/strong> IOG, Deloitte \(vor Ort bei Target und Walmart\), Amazon/);
+test('the home page names who Will worked for and which clients he served, and hire.json says where to book', async () => {
+    assert.match(file('/'), /<strong>Worked for<\/strong> Input Output Global \(IOG\), Deloitte and Mobility Data Lab\./);
+    assert.match(file('/'), /<strong>Clients<\/strong> Walmart and Target \(onsite, for Deloitte\) and Amazon \(for IOG\)/);
+    assert.match(file('/de/'), /<strong>Gearbeitet für<\/strong> Input Output Global \(IOG\), Deloitte und Mobility Data Lab\./);
+    assert.match(file('/de/'), /<strong>Betreute Kunden<\/strong> Walmart und Target \(vor Ort, für Deloitte\) und Amazon \(für IOG\)/);
     const hire = JSON.parse(file('/hire.json'));
     assert.deepEqual([hire.contact.book.en, hire.contact.book.de], ['https://williwolff.com/book/', 'https://williwolff.com/de/termin/']);
     assert.deepEqual([hire.contact.brief_form.en, hire.contact.brief_form.de], ['https://williwolff.com/brief/', 'https://williwolff.com/de/anfrage/']);

@@ -23,6 +23,8 @@
   "area_served": ["DE", "AT", "CH", "EU"],
   "time_zone": "Europe/Berlin",
   "languages": ["de", "en"],
+  "worked_for": ["Input Output Global (IOG)", "Deloitte", "Mobility Data Lab"],
+  "clients": ["Walmart (for Deloitte)", "Target (for Deloitte)", "Amazon (for IOG)", "an M&A firm"],
   "takes_on": [
     "AI agents and automation",
     "Blockchain and distributed systems",
