@@ -52,6 +52,12 @@
     --level-4: #0f766e;
     /* The three soft glows behind the first screen. */
     --glow-1: rgba(13, 148, 136, 0.12);
+    /* The contribution grid behind the first screen: faint levels and the glow of the busiest days. */
+    --heat-1: rgba(13, 148, 136, 0.10);
+    --heat-2: rgba(13, 148, 136, 0.20);
+    --heat-3: rgba(13, 148, 136, 0.34);
+    --heat-4: rgba(13, 148, 136, 0.52);
+    --heat-glow: rgba(20, 184, 166, 0.9);
     --glow-2: rgba(56, 189, 248, 0.12);
     --glow-3: rgba(251, 191, 36, 0.10);
     --radius: 16px;
@@ -158,6 +164,11 @@
         --level-3: #14b8a6;
         --level-4: #5eead4;
         --glow-1: rgba(45, 212, 191, 0.14);
+        --heat-1: rgba(45, 212, 191, 0.10);
+        --heat-2: rgba(45, 212, 191, 0.20);
+        --heat-3: rgba(45, 212, 191, 0.34);
+        --heat-4: rgba(45, 212, 191, 0.52);
+        --heat-glow: rgba(94, 234, 212, 0.95);
         --glow-2: rgba(56, 189, 248, 0.08);
         --glow-3: rgba(251, 191, 36, 0.05);
     }
@@ -194,6 +205,11 @@
     --level-3: #14b8a6;
     --level-4: #5eead4;
     --glow-1: rgba(45, 212, 191, 0.14);
+    --heat-1: rgba(45, 212, 191, 0.10);
+    --heat-2: rgba(45, 212, 191, 0.20);
+    --heat-3: rgba(45, 212, 191, 0.34);
+    --heat-4: rgba(45, 212, 191, 0.52);
+    --heat-glow: rgba(94, 234, 212, 0.95);
     --glow-2: rgba(56, 189, 248, 0.08);
     --glow-3: rgba(251, 191, 36, 0.05);
 }
@@ -1028,6 +1044,75 @@ h3.project-title-link::after { content: none; }
         radial-gradient(600px 320px at 100% 100%, var(--glow-2), transparent 70%),
         radial-gradient(500px 260px at 90% 10%, var(--glow-3), transparent 70%),
         var(--surface);
+}
+
+/* The last twelve months of GitHub contributions, faint and behind the
+   headline. Decorative only (aria-hidden). The days appear one by one in date
+   order; the busiest days and today then glow in turn, slowly and back again
+   (after transitions.dev's matrix loader twinkle). Narrow screens show the
+   latest weeks so the cells stay square: each week is a column of seven. */
+.lead { position: relative; isolation: isolate; overflow: hidden; }
+.lead-heat {
+    --heat-step: 5ms;
+    --heat-cycle: 2400ms;
+    --skip: 0;
+    position: absolute;
+    z-index: -1;
+    left: 2%;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-40%);
+    display: grid;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+    opacity: 0.45;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, black 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, black 30%, transparent 100%);
+}
+.lead-heat i {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 3px;
+    animation: heat-tile-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(300ms + (var(--i) - var(--skip)) * var(--heat-step));
+}
+.lead-heat [data-l="1"] { background: var(--heat-1); }
+.lead-heat [data-l="2"] { background: var(--heat-2); }
+.lead-heat [data-l="3"] { background: var(--heat-3); }
+.lead-heat [data-l="4"] { background: var(--heat-4); }
+/* The glow is a layer of its own, so only its opacity animates. */
+.lead-heat .is-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--heat-glow);
+    box-shadow: 0 0 12px 2px var(--heat-glow);
+    opacity: 0;
+    animation: heat-glow var(--heat-cycle) ease-in-out infinite alternate;
+    animation-delay: calc(2600ms + var(--g) * var(--heat-cycle) / 16);
+}
+@keyframes heat-tile-in {
+    from { opacity: 0; transform: scale(0.4); }
+}
+@keyframes heat-glow {
+    0%, 35% { opacity: 0; }
+    100% { opacity: 0.8; }
+}
+@media (max-width: 900px) {
+    .lead-heat { --skip: 147; --heat-step: 7ms; }
+    .lead-heat i:nth-child(-n + 147) { display: none; }
+}
+@media (max-width: 600px) {
+    .lead-heat { --skip: 259; --heat-step: 12ms; }
+    .lead-heat i:nth-child(-n + 259) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lead-heat i, .lead-heat .is-glow::after { animation: none; }
 }
 
 .lead-inner {
@@ -1919,6 +2004,7 @@ a.icon-btn:hover { text-decoration: none; }
     .site-header, .lead-actions, .lead-now, .article-actions, .article-crumb, .site-foot .foot-links, #brief, #now, .project-logo, .job-toggle, .role-links, .company-ships { display: none !important; }
     .page { display: block; }
     .lead { border: none; background: none; }
+    .lead-heat { display: none; }
     .lead-inner { padding: 0 0 1rem; }
     .content { padding: 0; max-width: none; }
     .job-content { grid-template-rows: 1fr !important; visibility: visible !important; }

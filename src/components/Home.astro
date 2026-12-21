@@ -8,6 +8,7 @@ import Footer from './Footer.astro';
 import { type Lang, HOME, ORIGIN, home } from '../lib/site';
 import { localize } from '../lib/localize';
 import { reviewsSection } from '../lib/reviews';
+import { heatGrid } from '../lib/heat';
 import graph from '../data/jsonld.json';
 import hire from '../../public/hire.json';
 import { entries } from '../lib/content';
@@ -63,7 +64,7 @@ for (const node of jsonld['@graph']) {
         <link rel="alternate" type="application/json" hreflang="de" href={`${ORIGIN}/cv.de.json`} title="Lebenslauf (Deutsch, JSON Resume)">
     </Fragment>
     <main class="page" id="top">
-        <Fragment set:html={localize(lead, lang)} />
+        <Fragment set:html={localize(lead, lang).replace('<!-- heat -->', heatGrid())} />
         <div class="content">
             <Fragment set:html={localize(problems, lang)} />
             <Fragment set:html={reviewsSection(lang)} />
