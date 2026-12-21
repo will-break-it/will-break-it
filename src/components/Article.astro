@@ -52,7 +52,12 @@ const main = isWork
         description: entry.description,
         url: page,
         provider: { '@id': PERSON_ID },
-        areaServed: { '@type': 'Place', name: 'Worldwide' },
+        areaServed: [
+            { '@type': 'Country', name: 'Germany' },
+            { '@type': 'Country', name: 'Austria' },
+            { '@type': 'Country', name: 'Switzerland' },
+            { '@type': 'Place', name: 'Europe' },
+        ],
         // schema.org has no language on a Service itself; it sits on the channel it is ordered through.
         availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(PAGES.brief[lang]), availableLanguage: ['de', 'en'] },
         offers: {
