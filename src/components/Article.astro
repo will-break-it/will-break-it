@@ -37,8 +37,9 @@ const main = isWork
         headline: entry.title,
         description: entry.description,
         inLanguage: lang,
-        dateModified: entry.updated,
-        datePublished: entry.updated,
+        // Google's Rich Results Test wants a full datetime with a time zone here, as for ProfilePage.
+        dateModified: `${entry.updated}T00:00:00Z`,
+        datePublished: `${entry.updated}T00:00:00Z`,
         author: { '@id': PERSON_ID },
         publisher: { '@id': PERSON_ID },
         mainEntityOfPage: page,
