@@ -50,7 +50,20 @@ const TEXT = {
         subject: 'Call request',
         brief: 'Prefer to write it down first?',
         manage: 'Your booking',
-        cancel: 'Cancel the call',
+        seeYou: 'See you on {day}',
+        confirming: 'Payment received. Confirming your booking…',
+        cancelled: 'Call cancelled',
+        minutes: '{n} minutes',
+        free: 'free',
+        paidSum: '{eur} EUR paid',
+        meet: 'Google Meet', join: 'Join Google Meet',
+        invited: 'Invitation sent', invoiced: 'Invoice sent',
+        ics: 'Add to calendar',
+        icsTitle: 'Call with Willi Wolff',
+        moveShort: 'Move', cancel: 'Cancel', cancelSure: 'Yes, cancel',
+        footPaid: 'Free cancellation up to 24 hours before. Everything is also in your inbox.',
+        footFree: 'Everything is also in your inbox, with a link to move or cancel.',
+        footLocked: 'Less than 24 hours to go, so the call can no longer be changed here. Just write to me.',
         move: 'Move to another time',
         paid: 'Payment received. The invitation with the video link is on its way to your inbox.',
         unpaid: 'The payment was not completed, so nothing is booked. Choose a time to try again.',
@@ -86,7 +99,20 @@ const TEXT = {
         subject: 'Gesprächsanfrage',
         brief: 'Lieber erst schriftlich?',
         manage: 'Ihre Buchung',
-        cancel: 'Gespräch absagen',
+        seeYou: 'Bis {day}',
+        confirming: 'Zahlung erhalten. Die Buchung wird bestätigt…',
+        cancelled: 'Gespräch abgesagt',
+        minutes: '{n} Minuten',
+        free: 'kostenlos',
+        paidSum: '{eur} EUR bezahlt',
+        meet: 'Google Meet', join: 'Google Meet öffnen',
+        invited: 'Einladung verschickt', invoiced: 'Rechnung verschickt',
+        ics: 'In Kalender eintragen',
+        icsTitle: 'Gespräch mit Willi Wolff',
+        moveShort: 'Verschieben', cancel: 'Absagen', cancelSure: 'Ja, absagen',
+        footPaid: 'Kostenlos stornieren bis 24 Stunden vorher. Alles steht auch in Ihrem Postfach.',
+        footFree: 'Alles steht auch in Ihrem Postfach, mit einem Link zum Verschieben oder Absagen.',
+        footLocked: 'Es sind weniger als 24 Stunden, daher lässt sich der Termin hier nicht mehr ändern. Schreiben Sie mir einfach.',
         move: 'Auf eine andere Zeit verschieben',
         paid: 'Zahlung erhalten. Die Einladung mit dem Videolink ist unterwegs in Ihr Postfach.',
         unpaid: 'Die Zahlung wurde nicht abgeschlossen, daher ist nichts gebucht. Wählen Sie eine Zeit, um es erneut zu versuchen.',
@@ -97,8 +123,12 @@ const keys = Object.keys(CALLS) as (keyof typeof CALLS)[];
 // What the script needs: texts it writes itself, and the calls with their prices.
 const config = JSON.stringify({
     lang,
-    calls: Object.fromEntries(keys.map(k => [k, { minutes: CALLS[k].minutes, price: CALLS[k].price / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}` }])),
-    t: { noTimes: text.noTimes, loading: text.loading, bookFree: text.bookFree, bookPaid: text.bookPaid, paid: text.paid, unpaid: text.unpaid, zone: text.zone, cancel: text.cancel, move: text.move },
+    calls: Object.fromEntries(keys.map(k => [k, { minutes: CALLS[k].minutes, price: CALLS[k].price / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}`, title: text.calls[k].title }])),
+    t: {
+        noTimes: text.noTimes, loading: text.loading, bookFree: text.bookFree, bookPaid: text.bookPaid, unpaid: text.unpaid, zone: text.zone, move: text.move,
+        manage: text.manage, seeYou: text.seeYou, confirming: text.confirming, cancelled: text.cancelled, minutes: text.minutes, free: text.free, paidSum: text.paidSum,
+        join: text.join, icsTitle: text.icsTitle, cancel: text.cancel, cancelSure: text.cancelSure, footPaid: text.footPaid, footFree: text.footFree, footLocked: text.footLocked,
+    },
 });
 
 const page = abs(paths[lang]);
@@ -132,14 +162,28 @@ const jsonld = {
                 <div class="bk" id="book" data-config={config}>
                     <p class="bk-status" id="bk-status" role="status" aria-live="polite" hidden></p>
 
-                    <div class="bk-manage" id="bk-manage" hidden>
-                        <h2>{text.manage}</h2>
-                        <p class="bk-manage-when" id="bk-manage-when"></p>
-                        <div class="article-actions">
-                            <button type="button" class="btn" id="bk-move">{text.move}</button>
-                            <button type="button" class="btn" id="bk-cancel">{text.cancel}</button>
+                    <!-- After booking or paying, and for the link in the invitation: the booking itself. -->
+                    <section class="bk-done t-panel-slide" id="bk-done" aria-labelledby="bk-done-title" data-open="false" hidden>
+                        <div class="bk-mark" id="bk-mark" aria-hidden="true">
+                            <span class="t-success-check bk-mark-ok" id="bk-check" data-state="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                            <svg class="bk-mark-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect><path d="M16 3v3M8 3v3M3 9.5h18"></path></svg>
+                            <svg class="bk-mark-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
                         </div>
-                    </div>
+                        <h2 id="bk-done-title" tabindex="-1"></h2>
+                        <p class="bk-done-when" id="bk-done-when"></p>
+                        <p class="bk-done-what" id="bk-done-what"></p>
+                        <ul class="bk-chips" id="bk-chips">
+                            <li id="bk-chip-meet"><svg class="bk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"></rect><path d="m15.5 10.5 6-3.5v10l-6-3.5"></path></svg><span>{text.meet}</span></li>
+                            <li id="bk-chip-invite"><svg class="bk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg><span>{text.invited}</span></li>
+                            <li id="bk-chip-invoice"><svg class="bk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg><span>{text.invoiced}</span></li>
+                        </ul>
+                        <div class="bk-done-actions" id="bk-done-actions">
+                            <a class="btn btn-primary bk-pill" id="bk-ics" download="call-willi-wolff.ics"><svg class="bk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect><path d="M3 9.5h18M12 12.5v5M9.5 15h5"></path></svg><span>{text.ics}</span></a>
+                            <button type="button" class="btn bk-pill" id="bk-move"><svg class="bk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg><span>{text.moveShort}</span></button>
+                            <button type="button" class="btn bk-pill" id="bk-cancel"><svg class="bk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span id="bk-cancel-label">{text.cancel}</span></button>
+                        </div>
+                        <p class="bk-done-foot" id="bk-done-foot"></p>
+                    </section>
 
                     <!-- Step 1: the call, the day, the time. Shown only when scripts run. -->
                     <div class="bk-panes" id="bk-pick">

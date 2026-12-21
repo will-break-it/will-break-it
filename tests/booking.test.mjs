@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 import { CALLS, candidates, freeSlots, zonedToUtc, verifyStripe, manageToken, readToken, forgetGoogleToken } from '../lib/booking.js';
-import { book, paymentDone, paymentExpired, change, slots, forgetBookingCounts } from '../lib/booking-flow.js';
+import { book, paymentDone, paymentExpired, change, slots, describe, forgetBookingCounts } from '../lib/booking-flow.js';
 import { onRequest as webhook } from '../functions/api/booking/stripe.js';
 
 const H = 3600 * 1000;
@@ -150,6 +150,20 @@ test('a free intro call is booked at once and Google invites the guest', async (
     assert.match(insert.body.description, /\/book\/\?manage=/);
     assert.equal(sent('api.stripe.com').length, 0);
     assert.equal(sent('api.brevo.com').length, 1, 'Will gets a note');
+    const shown = await describe(env, result.body.manage, 'en', NOW);
+    assert.equal(shown.body.state, 'confirmed');
+    assert.equal(shown.body.call, 'intro');
+});
+
+test('back from Stripe, the page can read the booking while it is still held', async () => {
+    await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.1', NOW);
+    const success = new URL(sent('api.stripe.com', 'checkout')[0].body.success_url);
+    const token = success.searchParams.get('paid');
+    const shown = await describe(env, token, 'en', NOW);
+    assert.equal(shown.status, 200, JSON.stringify(shown.body));
+    assert.equal(shown.body.state, 'hold');
+    assert.equal(shown.body.can_change, false);
+    assert.equal((await change(env, { token, action: 'cancel', locale: 'en' }, NOW)).status, 404, 'a hold cannot be cancelled by link');
 });
 
 test('a paid call is held silently and sent to Stripe; payment confirms it', async () => {
