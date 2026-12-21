@@ -285,4 +285,9 @@ test('Checkout asks for an invoice, the billing address and a VAT ID; tax only w
     session = sent('api.stripe.com', 'checkout')[0];
     assert.equal(session.body['automatic_tax[enabled]'], 'true');
     assert.equal(session.body['line_items[0][price_data][tax_behavior]'], 'inclusive');
+    calls.length = 0;
+    await book({ ...visitor, call: 'short', start: new Date(TUE_10 + 48 * 3600 * 1000).toISOString(), waiver: true }, { ...env, STRIPE_TAX_RATE: 'txr_19' }, '1.1.1.10', NOW);
+    session = sent('api.stripe.com', 'checkout')[0];
+    assert.equal(session.body['line_items[0][tax_rates][0]'], 'txr_19');
+    assert.equal(session.body['automatic_tax[enabled]'], undefined);
 });

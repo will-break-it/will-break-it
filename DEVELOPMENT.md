@@ -180,6 +180,7 @@ Secrets for the Pages project:
 | `STRIPE_SECRET_KEY` | restricted key: Checkout Sessions write, Refunds write |
 | `STRIPE_WEBHOOK_SECRET` | of the endpoint `https://williwolff.com/api/booking/stripe`, events `checkout.session.completed` and `checkout.session.expired` |
 | `STRIPE_AUTOMATIC_TAX` | `1` once Stripe Tax is set up in the Dashboard; prices are then gross |
+| `STRIPE_TAX_RATE` | instead of Stripe Tax: `txr_…` of an inclusive tax rate (19% DE VAT) so the invoice shows the VAT inside the price |
 | `BOOKING_ORIGIN` | Preview only: the preview's address, e.g. `https://claude-project-thread-xt8ahi.wwolff.pages.dev` |
 | `BOOKING_LINK_SECRET` | any long random string; signs the links in the invitation |
 
