@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-21T05:46:37Z",
+  "generated": "2026-12-21T15:32:34Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 18655,
+    "total": 18743,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,17 +54,17 @@
       },
       {
         "month": "2026-12",
-        "total": 2713
+        "total": 2801
       }
     ]
   },
   "streakDays": 32,
   "totals": {
-    "contributions": 23899,
+    "contributions": 23987,
     "private": 85,
-    "commits": 18632,
-    "pullRequests": 4278,
-    "reviews": 145,
+    "commits": 18684,
+    "pullRequests": 4303,
+    "reviews": 155,
     "repositories": 49,
     "publicRepositories": 11
   },
@@ -167,11 +167,11 @@
     },
     {
       "year": 2026,
-      "total": 18538,
+      "total": 18626,
       "private": 0,
-      "commits": 13667,
-      "prs": 4073,
-      "reviews": 113
+      "commits": 13719,
+      "prs": 4098,
+      "reviews": 123
     }
   ],
   "monthly": [
@@ -522,8 +522,8 @@
     },
     {
       "month": "2026-12",
-      "total": 2713,
-      "commits": 1920
+      "total": 2801,
+      "commits": 1972
     }
   ],
   "days": [
@@ -2139,7 +2139,7 @@
     },
     {
       "date": "2026-12-19",
-      "total": 22,
+      "total": 21,
       "commits": 12
     },
     {
@@ -2149,14 +2149,14 @@
     },
     {
       "date": "2026-12-21",
-      "total": 34,
-      "commits": 29
+      "total": 123,
+      "commits": 81
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "share": 68.9
+      "share": 68.8
     },
     {
       "name": "PLpgSQL",
@@ -2164,7 +2164,7 @@
     },
     {
       "name": "HTML",
-      "share": 9.2
+      "share": 9.1
     },
     {
       "name": "JavaScript",
@@ -2180,16 +2180,16 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-21T03:05:22Z",
-    "repo": null,
-    "url": null,
-    "private": true
+    "at": "2026-12-21T15:32:49Z",
+    "repo": "will-break-it",
+    "url": "https://github.com/will-break-it/will-break-it",
+    "private": false
   },
   "recentPublic": [
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-20T21:41:44Z",
+      "pushedAt": "2026-12-21T15:32:49Z",
       "language": "JavaScript"
     },
     {
