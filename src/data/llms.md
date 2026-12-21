@@ -100,6 +100,8 @@ Three employers, two companies founded.
 
 ## Publications
 
+- **CIP: Decentralised Pub/Sub Message Dissemination** — lead author. The protocol behind Cardano PubSub: identifiable publishers, verifiable events and on-chain registered topics, disseminated over a Byzantine-resistant overlay. Status: proposed. https://github.com/cardano-foundation/CIPs/pull/1271
+- **CPS: Trustworthy Off-chain Message Dissemination** — Cardano Problem Statement, companion to the PubSub CIP: why Cardano needs a way to spread off-chain messages that participants can trust, and what any solution has to guarantee. https://github.com/cardano-foundation/CIPs/pull/1270
 - **CIP-0164: Ouroboros Leios** — principal author. Canonical architecture and design specification for Cardano's high-throughput overlay protocol, an open industry RFC comparable to Bitcoin's BIPs or IETF standards. https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md
 - **CIP-0118: Nested Transactions** — co-author. Ledger-level batching of partially valid transactions, the mechanism behind Babel fees (paying transaction fees in non-ADA tokens), giving swaps and fee sponsorship counterparty irrelevance. Status: proposed. https://github.com/cardano-foundation/CIPs/blob/master/CIP-0118/README.md
 
