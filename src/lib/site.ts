@@ -33,7 +33,7 @@ export const HOME = {
     },
     de: {
         title: 'Willi Wolff – Freelance Software Engineer & Architekt, Berlin',
-        description: 'Freiberuflicher Software Engineer und Architekt in Berlin, buchbar für Projekte: KI-Agenten, verteilte Systeme, Enterprise-Software, Websites und Mobile-Apps.',
+        description: 'Freiberuflicher Softwareentwickler und Architekt in Berlin, buchbar für Projekte: KI-Agenten, verteilte Systeme, Enterprise-Software, Websites und Mobile-Apps.',
         ogLocale: 'de_DE',
     },
 } as const;
