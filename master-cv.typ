@@ -93,11 +93,11 @@ Software engineer and solution architect with 10+ years in production systems, t
   #b[Helped Amazon design node provisioning for Cardano and Midnight; trained 100+ Amazon engineers.]
 ]
 
-#exp("Senior Software Engineer", "Feb 2020 – Nov 2021", [Mobility Data Lab, Berlin · Rust, Java, Vert.x])[
+#exp("Founding Engineer", "Feb 2020 – Nov 2021", [Mobility Data Lab, Berlin · Rust, Java, Vert.x])[
   #b[Over-the-air updates and a real-time ELK pipeline for Miles and Share Now; pilot with 20+ vehicles.]
 ]
 
-#exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm])[
+#exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019])[
   #b[Migrated Cobol to Java (parser, AST, code generation) for Target, Walmart and a German insurer: 16M lines, €6M a year saved. Grew the team from 3 to 20.]
 ]
 

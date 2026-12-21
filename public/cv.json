@@ -94,7 +94,7 @@
     },
     {
       "name": "Mobility Data Lab",
-      "position": "Senior Software Engineer",
+      "position": "Founding Engineer",
       "location": "Berlin",
       "description": "Rust, Java, Vert.x",
       "startDate": "2020-02",
@@ -316,7 +316,7 @@
   "meta": {
     "canonical": "https://williwolff.com/cv.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-19",
+    "lastModified": "2026-12-21",
     "language": "en"
   }
 }

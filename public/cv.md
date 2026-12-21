@@ -64,7 +64,7 @@ Input Output Global (IOG) · Contract · Enterprise partners incl. Amazon · Nov
 
 - Helped Amazon design node provisioning for Cardano and Midnight; trained 100+ Amazon engineers.
 
-### Senior Software Engineer
+### Founding Engineer
 
 Mobility Data Lab, Berlin · Rust, Java, Vert.x · Feb 2020 – Nov 2021
 
@@ -72,7 +72,7 @@ Mobility Data Lab, Berlin · Rust, Java, Vert.x · Feb 2020 – Nov 2021
 
 ### Software Engineer → Lead Engineer
 
-Deloitte Consulting · Austin, TX → Ulm · Sep 2016 – Nov 2019
+Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019 · Sep 2016 – Nov 2019
 
 - Migrated Cobol to Java (parser, AST, code generation) for Target, Walmart and a German insurer: 16M lines, €6M a year saved. Grew the team from 3 to 20.
 
@@ -97,4 +97,4 @@ CityXcape Inc., San Francisco · Swift, Angular, Django · Feb 2015 – Sep 2016
 
 ---
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21

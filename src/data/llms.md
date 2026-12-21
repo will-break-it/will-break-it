@@ -15,8 +15,8 @@
 - **Rate:** 75 to 110 EUR per hour, billed as a freelancer on a contract basis. Where a
   project lands in that range depends on scope and length; his quote names the number.
 - **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients include:** Walmart, Target and Amazon (all S&P 500), US state agencies for pensions and healthcare (public sector), and an M&A firm. EU business clients outside Germany are invoiced under the reverse-charge procedure.
-- **Availability:** currently on contract with IOG (Ouroboros Leios); open to selected
-  additional contract work. Based in Berlin, works remote for clients across Europe (Germany, Austria, Switzerland and beyond) on Central European Time, in German or English.
+- **Availability:** open to selected contract work. Based in Berlin, works remote or partly
+  on site for clients across Europe (Germany, Austria, Switzerland and beyond) on Central European Time, in German or English.
 - **Websites and small products:** the same routes as any other project. His former studio name, Pagebase (pagebase.dev), was retired in December 2026 and redirects here.
 - **How to start:** book a call or send a brief. Calls are listed at https://williwolff.com/book/
   (German: https://williwolff.com/de/termin/): an intro call of 15 minutes, free, or a
