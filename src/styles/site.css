@@ -862,7 +862,7 @@ h3.project-title-link::after { content: none; }
 .project-more[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-    .reel-strip, .contrib-grid i { transition: none; }
+    .reel-strip, .contrib-grid i, .chevron { transition: none; }
 }
 
 @media (max-width: 640px) {
@@ -1257,9 +1257,9 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 @media (max-width: 760px) {
     .reviews { grid-template-columns: minmax(0, 1fr); }
 }
-/* Where a quote was posted: a small mark, named for screen readers, before its date. */
+/* Where a quote was posted: the platform's logo, small, before its date. */
 .review-source { display: inline-flex; align-items: center; gap: var(--s-2); }
-.review-mark { width: 16px; height: 16px; flex: none; color: var(--faint); }
+.review-mark { width: 15px; height: 15px; flex: none; }
 .review {
     margin: 0;
     padding-left: var(--s-4);
@@ -1268,35 +1268,31 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .review blockquote { margin: 0; color: var(--ink); }
 .review blockquote p + p { margin-top: var(--s-3); }
 .reviews-links { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
-/* A long review shows its first paragraph. The rest is folded, not cut. */
-.review-more summary {
-    display: inline-block;
+/* A long review shows its first paragraph. The rest is folded, not cut, behind
+   "Read more" and a chevron; the line goes away once the text is open. */
+.review-more summary,
+.review-original summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
     margin-top: var(--s-2);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--brand-strong);
-    text-decoration: underline;
-    text-decoration-color: var(--brand-line);
-    text-underline-offset: 4px;
     cursor: pointer;
     list-style: none;
 }
-.review-more summary::-webkit-details-marker { display: none; }
+.review-more summary::-webkit-details-marker,
+.review-original summary::-webkit-details-marker { display: none; }
+.review-more summary:hover,
+.review-original summary:hover { color: var(--ink); }
 .review-more[open] summary { display: none; }
 .review-more p { margin-top: var(--s-3); }
+.chevron { width: 16px; height: 16px; flex: none; transition: transform 0.2s ease; }
+.review-original[open] .chevron { transform: rotate(180deg); }
 /* A translated quote keeps its original in the page, behind a quieter line. */
-.review-original { margin-top: var(--s-2); }
-.review-original summary {
-    display: inline-block;
-    font-size: 0.85rem;
-    color: var(--muted);
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 4px;
-    cursor: pointer;
-    list-style: none;
-}
-.review-original summary::-webkit-details-marker { display: none; }
+.review-original { margin-top: var(--s-1); }
+.review-original summary { font-weight: 500; color: var(--muted); }
 .review-original blockquote { margin-top: var(--s-2); font-size: 0.92rem; color: var(--muted); }
 .review figcaption {
     display: flex;
