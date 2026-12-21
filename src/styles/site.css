@@ -1250,10 +1250,16 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 /* Reviews: client quotes, word for word, in the language they were written in. */
 .reviews {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: var(--s-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-6);
     align-items: start;
 }
+@media (max-width: 760px) {
+    .reviews { grid-template-columns: minmax(0, 1fr); }
+}
+/* Where a quote was posted: a small mark, named for screen readers, before its date. */
+.review-source { display: inline-flex; align-items: center; gap: var(--s-2); }
+.review-mark { width: 16px; height: 16px; flex: none; color: var(--faint); }
 .review {
     margin: 0;
     padding-left: var(--s-4);
@@ -1261,6 +1267,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 }
 .review blockquote { margin: 0; color: var(--ink); }
 .review blockquote p + p { margin-top: var(--s-3); }
+.reviews-links { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
 /* A long review shows its first paragraph. The rest is folded, not cut. */
 .review-more summary {
     display: inline-block;
