@@ -14,7 +14,7 @@
   every result is reviewed by him before it ships.
 - **Rate:** 75 to 110 EUR per hour, billed as a freelancer on a contract basis. Where a
   project lands in that range depends on scope and length; his quote names the number.
-- **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients:** Walmart and Target (onsite, for Deloitte), Amazon (for IOG), all three in the S&P 500, and an M&A firm.
+- **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients:** Walmart, Target, Amazon, all three in the S&P 500, and an M&A firm.
 - **Availability:** currently on contract with IOG (Ouroboros Leios); open to selected
   additional contract work. Based in Berlin, works remote for clients across Europe (Germany, Austria, Switzerland and beyond) on Central European Time, in German or English.
 - **Websites and small products:** the same routes as any other project. His former studio name, Pagebase (pagebase.dev), was retired in December 2026 and redirects here.
