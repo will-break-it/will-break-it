@@ -262,6 +262,7 @@ test('Checkout asks for an invoice, the billing address and a VAT ID; tax only w
     await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.8', NOW);
     let session = sent('api.stripe.com', 'checkout')[0];
     assert.equal(session.body['invoice_creation[enabled]'], 'true');
+    assert.equal(session.body['payment_method_types[0]'], 'card');
     assert.equal(session.body['tax_id_collection[enabled]'], 'true');
     assert.equal(session.body.billing_address_collection, 'required');
     assert.equal(session.body['automatic_tax[enabled]'], undefined);
