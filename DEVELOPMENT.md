@@ -179,6 +179,9 @@ Secrets for the Pages project:
 | `STRIPE_SECRET_KEY` | restricted key: Checkout Sessions write, Refunds write |
 | `STRIPE_WEBHOOK_SECRET` | of the endpoint `https://williwolff.com/api/booking/stripe`, events `checkout.session.completed` and `checkout.session.expired` |
 | `STRIPE_AUTOMATIC_TAX` | `1` once Stripe Tax is set up in the Dashboard; prices are then gross |
+| `BOOKING_ORIGIN` | Preview only: the preview's address, e.g. `https://claude-project-thread-xt8ahi.wwolff.pages.dev` |
 | `BOOKING_LINK_SECRET` | any long random string; signs the links in the invitation |
 
 The notes to Will use the brief's mail secrets.
+
+To try it before merging, run the deploy workflow by hand on the branch (Actions → Deploy to Cloudflare Pages → Run workflow). It deploys a preview at `https://<branch with - for />.wwolff.pages.dev`, which reads the Preview secrets: use Stripe test-mode keys and a test-mode webhook to the preview there.
