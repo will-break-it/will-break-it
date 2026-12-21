@@ -94,9 +94,10 @@ const image = abs(card.image);
     <slot name="head" />
 
     {/* Statistics: self-hosted Umami, no cookies. Query strings and hashes stay out,
-        so links that manage a booking never reach the statistics. */}
-    <script defer src={`${STATS.origin}/script.js`} data-website-id={STATS.websiteId} data-domains="williwolff.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+        so links that manage a booking never reach the statistics;
+        js/track.js strips them from the referrer as well. */}
     <script defer src="/js/track.js"></script>
+    <script defer src={`${STATS.origin}/script.js`} data-website-id={STATS.websiteId} data-domains="williwolff.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="wwBeforeSend"></script>
 
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>

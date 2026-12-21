@@ -1,40 +1,59 @@
-// Statistics events for Umami (self-hosted at stats.williwolff.com). The Umami
-// script counts page views itself; this file adds the steps that matter: a click
-// on "Book a call", a CV download, and (from book.js and brief.js) each step of a
-// booking or a brief. Events carry no name, email or text the visitor typed: only
-// the kind of call, the language and where a click came from.
+// Statistics events for Umami (self-hosted at stats.williwolff.com). Loaded before
+// the Umami script. Umami counts page views itself; this file adds the steps that
+// matter: clicks on "Book a call", "Send a brief" and the CV (as data-umami-event
+// attributes, which Umami sends before the browser leaves the page), and
+// window.wwTrack for book.js and brief.js. Events carry no name, email or text the
+// visitor typed: only the kind of call, the language and where a click came from.
 (function () {
+    // Addresses go to the statistics without query or hash, the referrer too:
+    // a link that manages a booking carries its token in the query.
+    var bare = function (value) { return typeof value === 'string' ? value.split(/[?#]/)[0] : value; };
+    window.wwBeforeSend = function (type, payload) {
+        if (payload) { payload.url = bare(payload.url); payload.referrer = bare(payload.referrer); }
+        return payload;
+    };
+
     var queue = [];
-    function send(name, data) {
-        try {
-            if (window.umami && typeof window.umami.track === 'function') { window.umami.track(name, data); return true; }
-        } catch (e) {}
+    var send = function (name, data) {
+        try { if (window.umami && typeof window.umami.track === 'function') return window.umami.track(name, data) || true; } catch (e) {}
         return false;
-    }
-    // The Umami script may arrive after a click; hold events for a few seconds.
+    };
+    // Returns a promise that settles once the event is on its way (or after a short wait),
+    // so a caller about to leave the page can wait for it.
     window.wwTrack = function (name, data) {
-        if (send(name, data)) return;
+        var sent = send(name, data);
+        if (sent) return Promise.resolve(sent).catch(function () {});
         queue.push([name, data]);
         if (queue.length === 1) {
             var tries = 0;
             var timer = setInterval(function () {
-                tries++;
-                if (window.umami || tries > 20) {
+                if (window.umami || ++tries > 20) {
                     clearInterval(timer);
                     var held = queue; queue = [];
                     held.forEach(function (e) { send(e[0], e[1]); });
                 }
             }, 250);
         }
+        return new Promise(function (resolve) { setTimeout(resolve, 300); });
     };
+
     var lang = document.documentElement.lang === 'de' ? 'de' : 'en';
-    document.addEventListener('click', function (event) {
-        var link = event.target.closest && event.target.closest('a[href]');
-        if (!link) return;
-        var href = link.getAttribute('href');
+    var mark = function () {
         var from = location.pathname;
-        if (href === '/book/' || href === '/de/termin/') window.wwTrack('book-call-click', { from: from, place: link.closest('header') ? 'header' : link.closest('.lead') ? 'hero' : 'page', lang: lang });
-        else if (/\/willi-wolff-cv-(en|de)\.pdf$/.test(href)) window.wwTrack('cv-download', { from: from, lang: href.indexOf('-de.pdf') > 0 ? 'de' : 'en' });
-        else if (href === '/brief/' || href === '/de/anfrage/') window.wwTrack('brief-click', { from: from, lang: lang });
-    });
+        document.querySelectorAll('a[href]').forEach(function (link) {
+            var url;
+            try { url = new URL(link.href, location.href); } catch (e) { return; }
+            if (url.origin !== location.origin) return;
+            var path = url.pathname, name = '';
+            if (path === '/book/' || path === '/de/termin/') name = 'book-call-click';
+            else if (path === '/brief/' || path === '/de/anfrage/') name = 'brief-click';
+            else if (/^\/willi-wolff-cv-(en|de)\.pdf$/.test(path)) name = 'cv-download';
+            if (!name) return;
+            link.setAttribute('data-umami-event', name);
+            link.setAttribute('data-umami-event-from', from);
+            link.setAttribute('data-umami-event-lang', name === 'cv-download' ? (path.indexOf('-de.pdf') > 0 ? 'de' : 'en') : lang);
+            link.setAttribute('data-umami-event-place', link.closest('header') ? 'header' : link.closest('.lead') ? 'hero' : 'page');
+        });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
 })();

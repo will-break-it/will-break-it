@@ -1231,8 +1231,9 @@ test('statistics: Umami on every page, without query strings, and booking events
     for (const path of pages) {
         const tag = file(path).match(/<script[^>]*stats\.williwolff\.com\/script\.js[^>]*>/);
         assert.ok(tag, path + ' has no Umami script');
-        for (const attr of ['data-website-id="', 'data-exclude-search="true"', 'data-exclude-hash="true"', 'data-domains="williwolff.com"']) assert.ok(tag[0].includes(attr), path + ' Umami tag lacks ' + attr);
-        assert.match(file(path), /<script defer src="\/js\/track\.js"><\/script>/, path + ' lacks js/track.js');
+        for (const attr of ['data-website-id="', 'data-exclude-search="true"', 'data-exclude-hash="true"', 'data-domains="williwolff.com"', 'data-before-send="wwBeforeSend"']) assert.ok(tag[0].includes(attr), path + ' Umami tag lacks ' + attr);
+        const html = file(path);
+        assert.ok(html.indexOf('src="/js/track.js"') > -1 && html.indexOf('src="/js/track.js"') < html.indexOf(tag[0]), path + ' loads js/track.js after Umami');
     }
     for (const name of ['book.js', 'brief.js', 'track.js']) {
         const source = readFileSync(join(root, 'public', 'js', name), 'utf8');

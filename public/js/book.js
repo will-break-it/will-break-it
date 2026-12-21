@@ -10,7 +10,13 @@
     const locale = lang === 'de' ? 'de-DE' : 'en-GB';
     const $ = id => document.getElementById(id);
     // Statistics (js/track.js): steps only, never what the visitor typed.
-    const track = (name, data) => { if (window.wwTrack) window.wwTrack(name, Object.assign({ lang }, data)); };
+    // This file runs while the page is parsed, before the deferred js/track.js:
+    // an event from that moment waits for it.
+    const track = (name, data) => {
+        const go = () => window.wwTrack ? window.wwTrack(name, Object.assign({ lang }, data)) : Promise.resolve();
+        if (window.wwTrack) return go();
+        return new Promise(resolve => document.addEventListener('DOMContentLoaded', () => resolve(go()), { once: true }));
+    };
     const pick = $('bk-pick');
     const form = $('bk-form');
     const status = $('bk-status');
@@ -198,7 +204,12 @@
             waiver: $('bk-waiver').checked, hp_confirm: $('bk-confirm').value,
         });
         submit.disabled = false;
-        if (data.ok && data.checkout_url) { track('booking-checkout', { call: state.call }); location.href = data.checkout_url; return; }
+        if (data.ok && data.checkout_url) {
+            // Leaving for Stripe: give the event a moment to go out first.
+            await Promise.race([track('booking-checkout', { call: state.call }), new Promise(resolve => setTimeout(resolve, 400))]);
+            location.href = data.checkout_url;
+            return;
+        }
         if (data.ok && data.manage) { track('booking-confirmed', { call: state.call, paid: false }); show(data.manage, 'ok'); return; }
         if (!data.ok) track('booking-error', { call: state.call, status: code });
         if (data.ok) { form.hidden = true; say(data.message); return; }
