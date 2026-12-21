@@ -9,6 +9,8 @@
     const lang = config.lang;
     const locale = lang === 'de' ? 'de-DE' : 'en-GB';
     const $ = id => document.getElementById(id);
+    // Statistics (js/track.js): steps only, never what the visitor typed.
+    const track = (name, data) => { if (window.wwTrack) window.wwTrack(name, Object.assign({ lang }, data)); };
     const pick = $('bk-pick');
     const form = $('bk-form');
     const status = $('bk-status');
@@ -130,6 +132,7 @@
             b.addEventListener('click', () => {
                 state.time = d.toISOString();
                 go.disabled = false;
+                track('booking-slot', { call: state.call });
                 slotBox.querySelectorAll('.bk-slot').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
             });
             slotBox.appendChild(b);
@@ -152,6 +155,7 @@
 
     root.querySelectorAll('input[name="bk-call"]').forEach(input => input.addEventListener('change', () => {
         state.call = input.value;
+        track('booking-call-type', { call: state.call });
         root.querySelectorAll('.bk-call-text[data-call]').forEach(p => { p.hidden = p.getAttribute('data-call') !== state.call; });
         load();
     }));
@@ -169,6 +173,7 @@
         submit.textContent = paid() ? T.bookPaid + ', ' + money(config.calls[state.call].price) + ' EUR' : T.bookFree;
         pick.hidden = true;
         form.hidden = false;
+        track('booking-details', { call: state.call, paid: paid() });
         say('');
         $('bk-email').focus();
     });
@@ -193,8 +198,9 @@
             waiver: $('bk-waiver').checked, hp_confirm: $('bk-confirm').value,
         });
         submit.disabled = false;
-        if (data.ok && data.checkout_url) { location.href = data.checkout_url; return; }
-        if (data.ok && data.manage) { show(data.manage, 'ok'); return; }
+        if (data.ok && data.checkout_url) { track('booking-checkout', { call: state.call }); location.href = data.checkout_url; return; }
+        if (data.ok && data.manage) { track('booking-confirmed', { call: state.call, paid: false }); show(data.manage, 'ok'); return; }
+        if (!data.ok) track('booking-error', { call: state.call, status: code });
         if (data.ok) { form.hidden = true; say(data.message); return; }
         if (data.fields) {
             if (data.fields.email) fieldError('bk-email', data.fields.email);
@@ -291,6 +297,7 @@
         const { data: result } = await api('/api/booking/manage', { token: state.token, action: 'cancel', locale: lang });
         $('bk-cancel').disabled = false;
         if (!result.ok) { say(result.error, true); return; }
+        track('booking-cancelled', { call: shown.call });
         render({ ...shown, can_change: false }, 'x');
         $('bk-done-foot').textContent = result.message;
     });
@@ -310,13 +317,14 @@
         const { data } = await api('/api/booking/manage', { token: state.token, action: 'move', start: state.time, locale: lang });
         if (!data.ok) { say(data.error, true); load(); return; }
         state.mode = 'book';
+        track('booking-moved', { call: shown.call });
         await show(state.token, 'ok');
         say(data.message);
     }
 
     const params = new URLSearchParams(location.search);
     if (params.get('manage')) { show(params.get('manage'), 'cal'); return; }
-    if (params.get('paid')) { show(params.get('paid'), 'ok'); return; }
-    if (params.get('unpaid')) say(T.unpaid, true);
+    if (params.get('paid')) { track('booking-paid', {}); show(params.get('paid'), 'ok'); return; }
+    if (params.get('unpaid')) { track('booking-payment-abandoned', {}); say(T.unpaid, true); }
     load();
 })();

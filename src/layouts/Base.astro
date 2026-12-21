@@ -7,7 +7,7 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import sprite from '../partials/sprite.html?raw';
-import { type Lang, HOME, ORIGIN, abs } from '../lib/site';
+import { type Lang, HOME, ORIGIN, STATS, abs } from '../lib/site';
 import { type Card, homeCard } from '../lib/previews';
 
 interface Props {
@@ -92,6 +92,11 @@ const image = abs(card.image);
     <link rel="alternate" type="application/json" href={`${ORIGIN}/hire.json`} title="Availability, rate and contact as JSON">
     <link rel="service-desc" type="application/openapi+json" href={`${ORIGIN}/openapi.json`}>
     <slot name="head" />
+
+    {/* Statistics: self-hosted Umami, no cookies. Query strings and hashes stay out,
+        so links that manage a booking never reach the statistics. */}
+    <script defer src={`${STATS.origin}/script.js`} data-website-id={STATS.websiteId} data-domains="williwolff.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+    <script defer src="/js/track.js"></script>
 
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>

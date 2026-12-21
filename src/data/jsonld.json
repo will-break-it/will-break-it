@@ -118,11 +118,6 @@
           "educationalLevel": "Bachelor's degree"
         }
       ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Input Output Global (IOG)",
-        "url": "https://www.iog.io/"
-      },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "project enquiries",

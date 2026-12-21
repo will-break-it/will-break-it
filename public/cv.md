@@ -8,7 +8,7 @@ Other formats: [PDF](https://williwolff.com/willi-wolff-cv-en.pdf) · [JSON](htt
 
 ## Profile
 
-Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Walmart to CIP-0164, the architecture standard for Cardano's throughput upgrade. Today I work on that protocol at IOG and build LLM systems in production with Claude and MCP.
+Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Walmart to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
 
 ## Skills
 

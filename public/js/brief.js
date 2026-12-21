@@ -210,6 +210,7 @@
     // Brief sent: the form gives way to the confirmation, which names the address the
     // reply goes to and the reference. "Send another brief" brings the form back.
     function showSent(email, reference) {
+        if (window.wwTrack) window.wwTrack('brief-sent', { lang: document.documentElement.lang === 'de' ? 'de' : 'en' });
         sentBox.querySelectorAll('[data-sent-email]').forEach(el => { el.textContent = email; });
         sentCode.textContent = reference || '';
         sentRef.hidden = !reference;

@@ -6,7 +6,7 @@
     "image": "https://williwolff.com/assets/images/will.jpg",
     "email": "contact@williwolff.com",
     "url": "https://williwolff.com/",
-    "summary": "Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Walmart bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Heute arbeite ich an diesem Protokoll bei IOG und baue LLM-Systeme in Produktion mit Claude und MCP.",
+    "summary": "Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Walmart bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.",
     "location": {
       "city": "Berlin",
       "countryCode": "DE"

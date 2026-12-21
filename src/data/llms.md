@@ -2,9 +2,9 @@
 
 > Portfolio and CV for Willi Wolff (goes by Will), a Berlin-based software engineer and
 > technical architect. Eleven years shipping professionally, writing code since 2008.
-> Since October 2026 back on Ouroboros Leios as software engineer and architect at
-> Input Output Global (IOG), after leading a Byzantine-resistant publish/subscribe
-> network through formal verification and a working prototype.
+> Open to selected projects, remote from Berlin or partly on site. Recent work includes
+> Ouroboros Leios at Input Output Global (IOG) and a Byzantine-resistant publish/subscribe
+> network taken through formal verification to a working prototype.
 
 ## How to work with him
 
@@ -76,7 +76,7 @@ The pages, each in both languages:
 Until December 2026 all of this was one long home page. Old links into it, such as `/#brief`
 or `/#cv`, are forwarded to the page that holds the section now.
 
-## Current work
+## Recent work
 
 Software Engineer & Architect, Ouroboros Leios, IOG (Oct 2026–present): back on Cardano's high-throughput
 protocol, building it towards mainnet. https://leios.cardano-scaling.org/
