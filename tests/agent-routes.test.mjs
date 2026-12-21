@@ -1148,6 +1148,10 @@ test('the structured data is well formed: references resolve, dates parse, prope
             assert.equal(node.inLanguage, undefined, path);
         }
         if (node['@type'] === 'Article') assert.ok(node.headline.length <= 110 && node.image && node.datePublished && node.author, path);
+        // Google flags a bare date on Article and ProfilePage: a datetime with a time zone.
+        if (['Article', 'ProfilePage'].includes(node['@type'])) {
+            for (const key of ['datePublished', 'dateModified']) if (node[key]) assert.match(node[key], /T\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d)$/, `${path}: ${key}`);
+        }
         if (node['@type'] === 'TechArticle') assert.ok(node.headline, `${path}: ${node.name} needs a headline`);
         if (node['@type'] === 'BreadcrumbList') node.itemListElement.forEach((item, index) => assert.equal(item.position, index + 1, path));
     }
