@@ -193,6 +193,7 @@
         });
         submit.disabled = false;
         if (data.ok && data.checkout_url) { location.href = data.checkout_url; return; }
+        if (data.ok && data.manage) { show(data.manage, 'ok'); return; }
         if (data.ok) { form.hidden = true; say(data.message); return; }
         if (data.fields) {
             if (data.fields.email) fieldError('bk-email', data.fields.email);
@@ -204,46 +205,117 @@
         say(data.error || 'Error', true);
     });
 
-    // --- the link in the invitation --------------------------------------------
+    // --- the booking: after booking, after paying, and from the invitation --------
+    const done = $('bk-done');
+    const fill = (template, values) => template.replace(/\{(\w+)\}/g, (m, k) => values[k]);
+    let shown = null; // the booking on screen, as /api/booking/manage describes it
+
+    function icsLink(b) {
+        const stamp = iso => iso.replace(/[-:]/g, '').replace(/\.\d+/, '');
+        const lines = [
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//williwolff.com//booking//EN', 'BEGIN:VEVENT',
+            'UID:' + state.token.split('.')[0] + '@williwolff.com',
+            'DTSTAMP:' + stamp(new Date().toISOString()),
+            'DTSTART:' + stamp(new Date(b.start).toISOString()), 'DTEND:' + stamp(new Date(b.end).toISOString()),
+            'SUMMARY:' + T.icsTitle,
+            b.meet ? 'LOCATION:' + b.meet : '',
+            'DESCRIPTION:' + [b.meet, location.origin + location.pathname + '?manage=' + state.token].filter(Boolean).join('\\n'),
+            'END:VEVENT', 'END:VCALENDAR',
+        ].filter(Boolean);
+        return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
+    }
+
+    // mark: 'ok' after booking, 'cal' for the link in the invitation, 'x' once cancelled.
+    function render(b, mark) {
+        shown = b;
+        const start = new Date(b.start);
+        const call = config.calls[b.call];
+        const holding = b.state === 'hold';
+        done.dataset.mark = mark;
+        $('bk-done-title').textContent = mark === 'x' ? T.cancelled
+            : holding ? T.confirming
+            : mark === 'ok' ? fill(T.seeYou, { day: start.toLocaleDateString(locale, { weekday: 'long' }) })
+            : T.manage;
+        $('bk-done-when').textContent = start.toLocaleDateString(locale, { day: 'numeric', month: 'long' }) + ', ' + fmtTime(start) + ' – ' + fmtTime(new Date(b.end));
+        $('bk-done-what').textContent = [call.title, fill(T.minutes, { n: call.minutes }), call.price ? fill(T.paidSum, { eur: call.price }) : T.free].join(', ');
+        const open = mark !== 'x' && !holding;
+        const meet = $('bk-chip-meet');
+        meet.hidden = !open;
+        meet.querySelector('span').textContent = '';
+        if (b.meet) { const a = document.createElement('a'); a.href = b.meet; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.join; meet.querySelector('span').append(a); }
+        else meet.querySelector('span').textContent = 'Google Meet';
+        $('bk-chip-invite').hidden = !open;
+        $('bk-chip-invoice').hidden = !open || !b.paid;
+        $('bk-chips').hidden = !open;
+        $('bk-done-actions').hidden = !open;
+        $('bk-ics').href = open ? icsLink(b) : '#';
+        $('bk-move').hidden = !b.can_change;
+        $('bk-cancel').hidden = !b.can_change;
+        $('bk-done-foot').textContent = mark === 'x' ? '' : holding ? '' : !b.can_change ? T.footLocked : b.paid ? T.footPaid : T.footFree;
+        say('');
+        pick.hidden = true;
+        form.hidden = true;
+        done.hidden = false;
+        // The transitions.dev panel reveal and success check, restarted on every change.
+        done.dataset.open = 'false';
+        $('bk-check').dataset.state = 'out';
+        void done.offsetWidth;
+        requestAnimationFrame(() => { done.dataset.open = 'true'; $('bk-check').dataset.state = 'in'; });
+    }
+
+    async function describe() {
+        return api('/api/booking/manage?locale=' + lang + '&token=' + encodeURIComponent(state.token));
+    }
+
+    // Back from Stripe the webhook may not have confirmed yet: ask again for a while.
+    async function show(token, mark) {
+        state.token = token;
+        pick.hidden = true;
+        for (let tries = 0; ; tries++) {
+            const { data } = await describe();
+            if (!data.ok) { say(data.error, true); pick.hidden = false; load(); return; }
+            render(data, mark);
+            if (data.state !== 'hold' || tries >= 15) break;
+            await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+        $('bk-done-title').focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
+    let armed = false;
+    $('bk-cancel').addEventListener('click', async () => {
+        // A second press confirms; no browser dialog.
+        if (!armed) { armed = true; $('bk-cancel').classList.add('is-armed'); $('bk-cancel-label').textContent = T.cancelSure; return; }
+        $('bk-cancel').disabled = true;
+        const { data: result } = await api('/api/booking/manage', { token: state.token, action: 'cancel', locale: lang });
+        $('bk-cancel').disabled = false;
+        if (!result.ok) { say(result.error, true); return; }
+        render({ ...shown, can_change: false }, 'x');
+        $('bk-done-foot').textContent = result.message;
+    });
+    $('bk-move').addEventListener('click', () => {
+        state.mode = 'move';
+        state.call = shown.call;
+        root.querySelectorAll('input[name="bk-call"]').forEach(i => { i.checked = i.value === shown.call; i.disabled = true; });
+        root.querySelectorAll('.bk-call-text[data-call]').forEach(p => { p.hidden = p.getAttribute('data-call') !== shown.call; });
+        go.textContent = T.move;
+        done.hidden = true;
+        pick.hidden = false;
+        load();
+    });
+
     async function move() {
         go.disabled = true;
         const { data } = await api('/api/booking/manage', { token: state.token, action: 'move', start: state.time, locale: lang });
-        say(data.error || data.message, !data.ok);
-        if (data.ok) { pick.hidden = true; $('bk-manage-when').textContent = fmtWhen(new Date(data.start)); $('bk-manage').hidden = false; }
-        else load();
-    }
-
-    async function manage(token) {
-        state.token = token;
-        pick.hidden = true;
-        const { data } = await api('/api/booking/manage?locale=' + lang + '&token=' + encodeURIComponent(token));
-        if (!data.ok) { say(data.error, true); pick.hidden = false; load(); return; }
-        $('bk-manage-when').textContent = config.calls[data.call].label + ': ' + fmtWhen(new Date(data.start));
-        $('bk-manage').hidden = false;
-        if (!data.can_change) { $('bk-move').hidden = true; $('bk-cancel').hidden = true; return; }
-        let armed = false;
-        $('bk-cancel').addEventListener('click', async () => {
-            // A second press confirms; no browser dialog.
-            if (!armed) { armed = true; $('bk-cancel').textContent = T.cancel + ' ✓?'; return; }
-            const { data: done } = await api('/api/booking/manage', { token, action: 'cancel', locale: lang });
-            say(done.error || done.message, !done.ok);
-            if (done.ok) $('bk-manage').hidden = true;
-        });
-        $('bk-move').addEventListener('click', () => {
-            state.mode = 'move';
-            state.call = data.call;
-            root.querySelectorAll('input[name="bk-call"]').forEach(i => { i.checked = i.value === data.call; i.disabled = true; });
-            root.querySelectorAll('.bk-call-text[data-call]').forEach(p => { p.hidden = p.getAttribute('data-call') !== data.call; });
-            go.textContent = T.move;
-            $('bk-manage').hidden = true;
-            pick.hidden = false;
-            load();
-        });
+        if (!data.ok) { say(data.error, true); load(); return; }
+        state.mode = 'book';
+        await show(state.token, 'ok');
+        say(data.message);
     }
 
     const params = new URLSearchParams(location.search);
-    if (params.get('manage')) { manage(params.get('manage')); return; }
-    if (params.get('paid')) say(T.paid);
-    else if (params.get('unpaid')) say(T.unpaid, true);
+    if (params.get('manage')) { show(params.get('manage'), 'cal'); return; }
+    if (params.get('paid')) { show(params.get('paid'), 'ok'); return; }
+    if (params.get('unpaid')) say(T.unpaid, true);
     load();
 })();

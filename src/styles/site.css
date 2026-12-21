@@ -1973,10 +1973,36 @@ html:not(.js) .bk-panes, html:not(.js) .bk-details { display: none; }
 .bk-status { padding: var(--s-4) var(--s-5); border-radius: var(--radius-sm); background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--ink); }
 .bk-status.is-error { background: var(--signal-soft); border-color: var(--signal); }
 .bk-status[hidden] { display: none; }
-.bk-manage { display: grid; gap: var(--s-3); padding: var(--s-5); border: 1px solid var(--border); border-radius: var(--radius); }
-.bk-manage[hidden] { display: none; }
-.bk-manage h2 { font-size: 1.2rem; font-weight: 700; }
-.bk-manage-when { color: var(--text); }
+/* The booking once made: centred card with a mark, the time, chips and actions.
+   Opens with the panel reveal of transitions.dev; the tick is its success check. */
+.bk-done { max-width: 40rem; margin-inline: auto; padding: clamp(var(--s-6), 5vw, 3rem) clamp(var(--s-5), 4vw, var(--s-7)); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-align: center; --panel-translate-y: 12px; }
+.bk-done[hidden] { display: none; }
+.bk-mark { width: 72px; height: 72px; margin: 0 auto var(--s-5); border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--brand-ink); box-shadow: 0 0 0 8px var(--brand-soft); }
+.bk-mark > * { grid-area: 1 / 1; }
+.bk-mark svg { width: 34px; height: 34px; }
+.bk-mark .t-success-check svg path { stroke-dasharray: 23; stroke-dashoffset: 23; }
+.bk-mark-cal, .bk-mark-x, .bk-mark-ok { display: none; }
+.bk-done[data-mark="ok"] .bk-mark-ok { display: inline-block; }
+.bk-done[data-mark="cal"] .bk-mark-cal { display: block; }
+.bk-done[data-mark="x"] .bk-mark-x { display: block; }
+.bk-done[data-mark="x"] .bk-mark { background: var(--surface-2); color: var(--muted); box-shadow: 0 0 0 8px var(--hover); }
+.bk-done h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; color: var(--ink); margin: 0 0 var(--s-2); }
+.bk-done h2:focus { outline: none; }
+.bk-done-when { font-size: 1.2rem; color: var(--ink); margin: 0 0 var(--s-1); }
+.bk-done-what { color: var(--muted); margin: 0; }
+.bk-chips { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.bk-chips[hidden], .bk-chips li[hidden] { display: none; }
+.bk-chips li { display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--text); font-size: 0.875rem; }
+.bk-chips a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.bk-ic { width: 18px; height: 18px; flex: none; }
+.bk-chips .bk-ic { width: 16px; height: 16px; color: var(--brand); }
+.bk-done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-6); }
+.bk-done-actions[hidden] { display: none; }
+.bk-pill { display: inline-flex; align-items: center; gap: var(--s-2); border-radius: 999px; }
+.bk-pill[hidden] { display: none; }
+.bk-pill.is-armed { border-color: var(--signal); color: var(--signal); }
+.bk-done-foot { margin: var(--s-6) 0 0; color: var(--muted); font-size: 0.875rem; }
+.bk-done-foot:empty { display: none; }
 .js .bk-fallback { margin-top: 0; }
 @media (max-width: 860px) {
     .bk-panes { grid-template-columns: minmax(0, 1fr); }
