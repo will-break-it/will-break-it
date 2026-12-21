@@ -1132,9 +1132,9 @@ test('what others say is word for word, translated openly, and not marked up as 
 
 test('the home page names who Will worked for and which clients he served, and hire.json says where to book', async () => {
     assert.match(file('/'), /<strong>Worked for<\/strong> Input Output Global \(IOG\), Deloitte and Mobility Data Lab\./);
-    assert.match(file('/'), /<strong>Clients include<\/strong> Walmart, Target and Amazon, all in the S&amp;P 500/);
+    assert.match(file('/'), /<strong>Clients include<\/strong> Walmart, Target and Amazon \(all S&amp;P 500\), US state agencies/);
     assert.match(file('/de/'), /<strong>Gearbeitet für<\/strong> Input Output Global \(IOG\), Deloitte und Mobility Data Lab\./);
-    assert.match(file('/de/'), /<strong>Kunden, darunter<\/strong> Walmart, Target und Amazon, alle im S&amp;P 500/);
+    assert.match(file('/de/'), /<strong>Kunden, darunter<\/strong> Walmart, Target und Amazon \(alle im S&amp;P 500\), US-Behörden/);
     const hire = JSON.parse(file('/hire.json'));
     assert.deepEqual([hire.contact.book.en, hire.contact.book.de], ['https://williwolff.com/book/', 'https://williwolff.com/de/termin/']);
     assert.deepEqual([hire.contact.brief_form.en, hire.contact.brief_form.de], ['https://williwolff.com/brief/', 'https://williwolff.com/de/anfrage/']);

@@ -14,7 +14,7 @@
   every result is reviewed by him before it ships.
 - **Rate:** 75 to 110 EUR per hour, billed as a freelancer on a contract basis. Where a
   project lands in that range depends on scope and length; his quote names the number.
-- **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients include:** Walmart, Target and Amazon, all in the S&P 500, and an M&A firm.
+- **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients include:** Walmart, Target and Amazon (all S&P 500), US state agencies for pensions and healthcare (public sector), and an M&A firm. EU business clients outside Germany are invoiced under the reverse-charge procedure.
 - **Availability:** currently on contract with IOG (Ouroboros Leios); open to selected
   additional contract work. Based in Berlin, works remote for clients across Europe (Germany, Austria, Switzerland and beyond) on Central European Time, in German or English.
 - **Websites and small products:** the same routes as any other project. His former studio name, Pagebase (pagebase.dev), was retired in December 2026 and redirects here.
@@ -93,8 +93,8 @@ Also building, on his own time:
 - **Technical Architect — Ouroboros Leios**, IOG (Nov 2024–Feb 2026): led R&D for Cardano's high-throughput overlay protocol; principal author of CIP-0164; ran monthly public demo and review sessions (~5k views per session, sustained over 1.5 years).
 - **Technical Architect — Lace Wallet**, IOG (Nov 2022–Nov 2024): event-driven re-architecture using CQRS and event sourcing (45% latency reduction, 60%+ infrastructure savings), custom chain indexer with bloom filters and credential-based indexing (2,000+ tx/s, sub-second wallet sync), led a 7-person team delivering the MetaDex swap feature.
 - **Solutions Architect**, IOG (Nov 2021–Nov 2022): Plutus smart-contract architecture for a collateralised debt position platform; workshops for 100+ Amazon engineers on the eUTxO model; helped Amazon design its provisioning and deployment scheme for Cardano and Midnight nodes.
-- **Senior Software Engineer**, Mobility Data Lab, Berlin (Feb 2020–Nov 2021): IoT and connected-vehicle systems; OTA fleet-update pipeline (Rust embedded, Vert.x backend).
-- **Software Engineer → Lead Engineer**, Deloitte, Austin TX then Ulm (Sep 2016–Nov 2019): onsite with clients including Target, Walmart, a large German insurer and a US state pension fund; programmatic mainframe-to-Java migrations (Cobol parsing, custom runtime, end-to-end tests); toolchain that migrated 16M lines of legacy code to Java; €6M/yr license savings.
+- **Founding Engineer**, Mobility Data Lab, Berlin (Feb 2020–Nov 2021): IoT and connected-vehicle systems; OTA fleet-update pipeline (Rust embedded, Vert.x backend).
+- **Software Engineer → Lead Engineer**, Deloitte, Austin TX then Ulm (Sep 2016–Nov 2019; employee, then contractor from Feb 2019): onsite with clients including Target, Walmart, a large German insurer and a US state pension fund; programmatic mainframe-to-Java migrations (Cobol parsing, custom runtime, end-to-end tests); toolchain that migrated 16M lines of legacy code to Java; €6M/yr license savings.
 - **Co-Founder & CTO**, CityXcape, San Francisco (Feb 2015–Sep 2016): social discovery platform; raised ~€150k seed; native iOS (Swift) and Android apps and the Django/Rails backend, from concept to App Store launch.
 
 Three employers, two companies founded.
