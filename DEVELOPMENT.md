@@ -152,3 +152,33 @@ change the numbers). The counters live in the Function's memory, so there is not
 up, and they are approximate: each running copy of the Function counts for itself. If briefs
 are ever abused beyond that, the next steps are a rate-limiting rule in Cloudflare (Security
 rules) or counters in a shared store.
+
+## Booking a call
+
+`/book/` and `/de/termin/` book a free intro call or a paid consultation. Prices, lengths and
+working hours are at the top of `lib/booking.js` (`CALLS`, `HOURS`); the page reads the same
+values. The flow is in `lib/booking-flow.js`, the endpoints under `functions/api/booking/`,
+the page script in `public/js/book.js`. Tests: `tests/booking.test.mjs`, with stand-ins for
+Google and Stripe.
+
+There is no database: every booking is an event in Will's Google Calendar, with its state in
+the event's private properties. A paid call is first written as a silent hold, then the
+visitor pays on Stripe Checkout; the Stripe webhook turns the hold into the real event with
+the guest and a Meet link (Google sends the invitation) or removes it when the payment
+expires. The invitation carries a signed link back to the page to cancel (refund up to 24
+hours before) or move the call.
+
+Secrets for the Pages project:
+
+| Name | What |
+| --- | --- |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | OAuth client of type Desktop app, Calendar API on |
+| `GOOGLE_REFRESH_TOKEN` | from `node scripts/google-refresh-token.mjs` |
+| `GOOGLE_CALENDAR_ID` | where bookings go, `primary` if unset |
+| `BOOKING_BUSY_CALENDARS` | comma separated calendars that count as busy; the one above if unset |
+| `STRIPE_SECRET_KEY` | restricted key: Checkout Sessions write, Refunds write |
+| `STRIPE_WEBHOOK_SECRET` | of the endpoint `https://williwolff.com/api/booking/stripe`, events `checkout.session.completed` and `checkout.session.expired` |
+| `STRIPE_AUTOMATIC_TAX` | `1` once Stripe Tax is set up in the Dashboard; prices are then gross |
+| `BOOKING_LINK_SECRET` | any long random string; signs the links in the invitation |
+
+The notes to Will use the brief's mail secrets.

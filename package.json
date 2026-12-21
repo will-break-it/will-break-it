@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "node scripts/build-cv-data.mjs --check && astro build",
     "preview": "astro preview",
-    "test": "npm run build && node --test tests/agent-routes.test.mjs",
+    "test": "npm run build && node --test tests/agent-routes.test.mjs tests/booking.test.mjs",
     "cv": "node scripts/build-cv-data.mjs",
     "previews": "npm run build && node scripts/build-previews.mjs"
   },
