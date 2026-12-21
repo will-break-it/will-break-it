@@ -10,6 +10,9 @@
 (function () {
     const html = document.documentElement;
     if (!html.classList.contains('intro')) return;
+    // Arriving this late (a slow connection), the CSS failsafe is about to show the page or
+    // already has: leave it as it is rather than hide it again.
+    if (performance.now() > 3500) { html.classList.remove('intro'); return; }
     const h1 = document.querySelector('.lead-title');
     const noun = h1 && h1.querySelector('em');
     if (!h1 || !noun || scrollY > 40) { html.classList.remove('intro'); return; }

@@ -1151,9 +1151,10 @@ h3.project-title-link::after { content: none; }
    in CSS shows it after 4.5 s. */
 .intro .lead-portrait, .intro .lead-name, .intro .lead-title, .intro .lead-sub,
 .intro .lead-actions > *, .intro .lead-now, .intro .lead-heat { opacity: 0; }
-.intro:not(.intro-run) .lead-inner > *, .intro:not(.intro-run) .lead-actions > *,
-.intro:not(.intro-run) .lead-heat { animation: intro-failsafe 0s 4.5s forwards; }
+.intro:not(.intro-run) .lead-inner > *, .intro:not(.intro-run) .lead-actions > * { animation: intro-failsafe 0s 4.5s forwards; }
+.intro:not(.intro-run) .lead-heat { animation: intro-failsafe-heat 0s 4.5s forwards; }
 @keyframes intro-failsafe { to { opacity: 1; } }
+@keyframes intro-failsafe-heat { to { opacity: 0.45; } }
 .intro .lead-heat i, .intro .lead-heat .is-glow::after { animation: none; }
 .intro .lead-title .intro-pre { position: relative; display: inline-block; white-space: pre; }
 .intro .lead-title .intro-pre > span, .intro .lead-title .intro-dot { display: inline-block; white-space: pre; }
