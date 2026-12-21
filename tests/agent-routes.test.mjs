@@ -1046,6 +1046,10 @@ test('the client reviews are the same on both pages and in llms.txt, and not mar
         assert.match(html, /<blockquote lang="en-GB"[^>]*>\s*<p>Will is true visionary\./, path);
         assert.match(html, /<blockquote lang="de-DE"[^>]*>\s*<p>Ich habe innerhalb kürzester Zeit/, path);
         for (const paragraph of quotes.flat()) assert.ok(html.includes(paragraph), path + ': ' + paragraph.slice(0, 40));
+        // The long review shows its first paragraph; the rest is folded, in the page, and closed.
+        const [, shown, folded] = html.match(/<blockquote lang="en-GB"[^>]*>([\s\S]*?)<details class="review-more">([\s\S]*?)<\/details>\s*<\/blockquote>/);
+        assert.equal((shown.match(/<p>/g) || []).length, 1, path + ' shows one paragraph');
+        assert.equal((folded.match(/<p>/g) || []).length, quotes[0].length - 1, path + ' folds the rest');
     }
     for (const paragraph of quotes.flat()) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
 });
