@@ -43,11 +43,27 @@ export function heatCells(data: { generated: string; days?: Day[] } = activity):
     });
 }
 
-// Each cell carries its day number (--i) for the reveal in date order; a
-// glowing cell also carries its turn (--g) in the twinkle.
+// A small seeded generator (mulberry32), so the scattered order is the same
+// on every build of the same day and both languages match.
+function random(seed: number): () => number {
+    return () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// Each cell carries a scattered moment (--i, 0 to 999) at which it appears,
+// so the year fills in at random places rather than in date order; a glowing
+// cell also carries its turn (--g) in the twinkle.
 export function heatGrid(): string {
-    const cells = heatCells().map((c, i) => c.glow === null
-        ? `<i data-l="${c.level}" style="--i:${i}"></i>`
-        : `<i data-l="${Math.max(c.level, 1)}" class="is-glow" style="--i:${i};--g:${c.glow}"></i>`).join('');
+    const next = random(Number(activity.generated.slice(0, 10).replaceAll('-', '')));
+    const cells = heatCells().map(c => {
+        const at = Math.floor(next() * 1000);
+        return c.glow === null
+            ? `<i data-l="${c.level}" style="--i:${at}"></i>`
+            : `<i data-l="${Math.max(c.level, 1)}" class="is-glow" style="--i:${at};--g:${c.glow}"></i>`;
+    }).join('');
     return `<div class="lead-heat" aria-hidden="true">${cells}</div>`;
 }
