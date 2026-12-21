@@ -76,7 +76,7 @@ The pages, each in both languages:
 Until December 2026 all of this was one long home page. Old links into it, such as `/#brief`
 or `/#cv`, are forwarded to the page that holds the section now.
 
-## Current work
+## Recent work
 
 Software Engineer & Architect, Ouroboros Leios, IOG (Oct 2026–present): back on Cardano's high-throughput
 protocol, building it towards mainnet. https://leios.cardano-scaling.org/

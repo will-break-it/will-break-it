@@ -47,7 +47,7 @@
 
 #section("Profil")
 
-Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Walmart bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Heute arbeite ich an diesem Protokoll bei IOG und baue LLM-Systeme in Produktion mit Claude und MCP.
+Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Walmart bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.
 
 #section("Kenntnisse")
 
