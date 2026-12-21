@@ -200,16 +200,17 @@
         },
         {
           "@type": "TechArticle",
-          "name": "CIP: Decentralised Pub/Sub Message Dissemination",
-          "headline": "CIP: Decentralised Pub/Sub Message Dissemination",
+          "name": "CIP-0201: Decentralised Pub/Sub Message Dissemination",
+          "headline": "CIP-0201: Decentralised Pub/Sub Message Dissemination",
           "author": { "@id": "https://williwolff.com/#willi" },
-          "url": "https://github.com/cardano-foundation/CIPs/pull/1271"
+          "url": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0201/README.md"
         },
         {
           "@type": "TechArticle",
-          "name": "CPS: Trustworthy Off-chain Message Dissemination",
-          "headline": "CPS: Trustworthy Off-chain Message Dissemination",
-          "url": "https://github.com/cardano-foundation/CIPs/pull/1270"
+          "name": "CPS-0038: Trustworthy Off-chain Message Dissemination",
+          "headline": "CPS-0038: Trustworthy Off-chain Message Dissemination",
+          "author": { "@id": "https://williwolff.com/#willi" },
+          "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0038/README.md"
         },
         {
           "@type": "DigitalDocument",
