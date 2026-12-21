@@ -163,7 +163,7 @@ Ouroboros Leios; nodes and indexers for Lace and Leios).
 
 Two recommendations from colleagues, word for word as posted on his LinkedIn profile (https://linkedin.com/in/wwolff, where he is listed as William Wolff; also on https://williwolff.com/#reviews):
 
-**Piotr Czeglik, Engineering Lead, worked with him on the same team, October 2026:**
+**Piotr Czeglik, Engineering Lead, a teammate, October 2026:**
 
 > When it comes to solution architecture, William is truly top-notch — one of the best architects I've had the pleasure of working with throughout my career.
 >
@@ -173,7 +173,7 @@ Two recommendations from colleagues, word for word as posted on his LinkedIn pro
 >
 > I highly recommend Will. You really can't go wrong with having him on your team.
 
-**Brett Witt, Head of Engineering at FutureAdvisor, worked with him on the same team, June 2015:**
+**Brett Witt, Head of Engineering at FutureAdvisor, a teammate, June 2015:**
 
 > Simply put, William is one of the best and brightest UX/UI designers I've had the pleasure of working with. He's not at all afraid to dive into the code and implement things on his own; in fact, he showed zero hesitation committing to and meeting goals which required extensive work in both a programming language and framework he had zero prior experience in.
 >
