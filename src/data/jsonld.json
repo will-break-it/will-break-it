@@ -5,7 +5,10 @@
       "@type": "Person",
       "@id": "https://williwolff.com/#willi",
       "name": "Willi Wolff",
-      "alternateName": "Will Wolff",
+      "alternateName": [
+        "Will Wolff",
+        "William Wolff"
+      ],
       "givenName": "Willi",
       "familyName": "Wolff",
       "jobTitle": "Software Engineer & Architect",
