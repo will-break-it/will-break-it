@@ -144,6 +144,20 @@ test('the deal sourcing case study names the industry, and its old address still
     for (const path of built) assert.doesNotMatch(readFileSync(path, 'utf8'), /operando/i, path);
 });
 
+test('the contribution year behind the first screen is built in, hidden from screen readers and calm', () => {
+    for (const path of ['/', '/de/']) {
+        const grid = file(path).match(/<div class="lead-heat" aria-hidden="true">(.*?)<\/div>/s);
+        assert.ok(grid, path + ' has the grid');
+        const cells = grid[1].match(/<i /g).length;
+        // A full year of weeks plus the current one, Sunday on top.
+        assert.ok(cells > 52 * 7 && cells <= 53 * 7, path + ' cells ' + cells);
+        const glowing = (grid[1].match(/is-glow/g) || []).length;
+        assert.ok(glowing >= 1 && glowing <= 16, path + ' glowing ' + glowing);
+    }
+    const css = readFileSync(join(root, 'src', 'styles', 'site.css'), 'utf8');
+    assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.lead-heat i, \.lead-heat \.is-glow::after \{ animation: none; \}/);
+});
+
 test('the German home page is its own page, in one language', async () => {
     const response = await visit('https://williwolff.com/de/', { accept: 'text/html' });
     const german = await response.text();
