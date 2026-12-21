@@ -1261,6 +1261,22 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 }
 .review blockquote { margin: 0; color: var(--ink); }
 .review blockquote p + p { margin-top: var(--s-3); }
+/* A long review shows its first paragraph. The rest is folded, not cut. */
+.review-more summary {
+    display: inline-block;
+    margin-top: var(--s-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--brand-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-line);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    list-style: none;
+}
+.review-more summary::-webkit-details-marker { display: none; }
+.review-more[open] summary { display: none; }
+.review-more p { margin-top: var(--s-3); }
 .review figcaption {
     display: flex;
     flex-direction: column;
