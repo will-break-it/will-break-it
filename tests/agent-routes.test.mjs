@@ -1029,37 +1029,46 @@ test('IndexNow: the key file is served and only changed URLs are announced', () 
     assert.deepEqual(changedUrls(gone, hashes), ['https://williwolff.com/old/']);
 });
 
-// Client reviews (December 2026): quoted word for word from Google, in the language they
-// were written in, on both home pages and in llms.txt. They stay out of the structured data:
-// Google treats Review markup a business puts on its own site about itself as self-serving.
-test('the client reviews are the same on both pages and in llms.txt, and not marked up as reviews', () => {
-    const source = readFileSync(join(root, 'src', 'partials', 'home', 'reviews.html'), 'utf8');
-    const quotes = [...source.matchAll(/<blockquote lang="(en-GB|de-DE)"[^>]*>([\s\S]*?)<\/blockquote>/g)]
-        .map(([, , inner]) => [...inner.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => text.trim()));
-    // Two recommendations from LinkedIn and two reviews from Google (Will chose them).
-    assert.equal(quotes.length, 4);
+// What others say (December 2026): LinkedIn recommendations and Google reviews Will chose,
+// in src/data/reviews.json. Each page shows a quote in its own language: the original where
+// it was written in that language, otherwise a translation that says so, with the original
+// in the page behind it. They stay out of the structured data: Google treats Review markup
+// a business puts on its own site about itself as self-serving.
+test('what others say is word for word, translated openly, and not marked up as reviews', () => {
+    const reviews = JSON.parse(readFileSync(join(root, 'src', 'data', 'reviews.json'), 'utf8'));
+    assert.equal(reviews.length, 4);
     const graph = JSON.parse(readFileSync(join(root, 'src', 'data', 'jsonld.json'), 'utf8'))['@graph'];
     assert.equal(JSON.stringify(graph).includes('"Review"'), false);
     const llms = file('/llms.txt');
-    for (const path of ['/', '/de/']) {
-        const html = file(path);
-        assert.match(html, /<section id="reviews"/, path);
-        // Both quotes in their own language on each page, never dropped as "the other language".
-        assert.match(html, /<blockquote lang="en-GB"[^>]*>\s*<p>Will is true visionary\./, path);
-        assert.match(html, /<blockquote lang="de-DE"[^>]*>\s*<p>Ich habe innerhalb kürzester Zeit/, path);
-        for (const paragraph of quotes.flat()) assert.ok(html.includes(paragraph), path + ': ' + paragraph.slice(0, 40));
-        // The long review shows its first paragraph; the rest is folded, in the page, and closed.
-        // A quote of several paragraphs shows the first; the rest is folded, in the page, and closed.
-        const built = [...html.matchAll(/<blockquote lang="(?:en-GB|de-DE)"[^>]*>([\s\S]*?)<\/blockquote>/g)].map(m => m[1]);
-        assert.equal(built.length, quotes.length, path);
-        built.forEach((quote, index) => {
-            const [shown, folded = ''] = quote.split('<details class="review-more">');
-            assert.equal((shown.match(/<p>/g) || []).length, 1, path + ' quote ' + index + ' shows one paragraph');
-            assert.equal((folded.match(/<p>/g) || []).length, quotes[index].length - 1, path + ' quote ' + index + ' folds the rest');
+    const paragraphs = html => [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1]);
+    const TAG = { en: 'en-GB', de: 'de-DE' };
+    for (const [path, lang] of [['/', 'en'], ['/de/', 'de']]) {
+        const section = file(path).match(/<section id="reviews"[\s\S]*?<\/section>/)[0];
+        const figures = section.split('<figure class="review">').slice(1);
+        assert.equal(figures.length, reviews.length, path);
+        figures.forEach((figure, index) => {
+            const review = reviews[index];
+            const where = `${path} ${review.name}`;
+            assert.ok(figure.includes(`<strong>${review.name}</strong>`), where + ' is in its place');
+            // The original, whole and unchanged, tagged with the language it was written in.
+            const original = figure.match(new RegExp(`<blockquote lang="${TAG[review.lang]}" cite="[^"]+">([\\s\\S]*?)</blockquote>`))[1];
+            assert.deepEqual(paragraphs(original), review.original, where + ' original');
+            const own = review.lang === lang;
+            const shown = own ? original : figure.match(/<blockquote class="review-translated">([\s\S]*?)<\/blockquote>/)[1];
+            const texts = own ? review.original : review.translation;
+            assert.deepEqual(paragraphs(shown), texts, where + ' shown text');
+            // One paragraph shows; the rest is folded, in the page, and closed.
+            const [first, rest = ''] = shown.split('<details class="review-more">');
+            assert.equal(paragraphs(first).length, 1, where + ' shows one paragraph');
+            assert.equal(paragraphs(rest).length, texts.length - 1, where + ' folds the rest');
+            // A translation says that it is one and keeps the original behind it.
+            assert.equal(/translated from|übersetzt/.test(figure), !own, where + ' translation label');
+            assert.equal(figure.includes('<details class="review-original">'), !own, where + ' original behind the translation');
+            assert.equal(review.translation.length, review.original.length, where + ' translation covers every paragraph');
+            // Where it was posted, as a mark with a name.
+            assert.match(figure, new RegExp(`<svg class="review-mark"[^>]*aria-label="${review.source === 'google' ? 'Google' : 'LinkedIn'}"`), where);
         });
-        assert.match(html, /<blockquote lang="en-GB"[^>]*>\s*<p>When it comes to solution architecture/, path);
-        // Each quote names where it was posted, as a mark with a name.
-        assert.equal((html.match(/<svg class="review-mark"[^>]*aria-label="(LinkedIn|Google)"/g) || []).length, 4, path);
+        assert.doesNotMatch(section, /<details[^>]* open/, path + ' opens nothing by default');
     }
-    for (const paragraph of quotes.flat()) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
+    for (const review of reviews) for (const paragraph of review.original) assert.ok(llms.includes(paragraph), 'llms.txt: ' + paragraph.slice(0, 40));
 });

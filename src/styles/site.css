@@ -1284,6 +1284,20 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .review-more summary::-webkit-details-marker { display: none; }
 .review-more[open] summary { display: none; }
 .review-more p { margin-top: var(--s-3); }
+/* A translated quote keeps its original in the page, behind a quieter line. */
+.review-original { margin-top: var(--s-2); }
+.review-original summary {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    list-style: none;
+}
+.review-original summary::-webkit-details-marker { display: none; }
+.review-original blockquote { margin-top: var(--s-2); font-size: 0.92rem; color: var(--muted); }
 .review figcaption {
     display: flex;
     flex-direction: column;
