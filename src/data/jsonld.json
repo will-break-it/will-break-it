@@ -196,7 +196,6 @@
           "@type": "TechArticle",
           "name": "CIP-0118: Nested Transactions",
           "headline": "CIP-0118: Nested Transactions",
-          "author": { "@id": "https://williwolff.com/#willi" },
           "url": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0118/README.md"
         },
         {
