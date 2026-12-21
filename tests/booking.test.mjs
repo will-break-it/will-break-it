@@ -74,26 +74,29 @@ test('wall clock in Berlin to UTC, winter and summer', () => {
     assert.equal(new Date(zonedToUtc('Europe/Berlin', 2027, 7, 6, 600)).toISOString(), '2027-07-06T08:00:00.000Z');
 });
 
-test('candidates keep to weekdays, working hours and 24 hours notice', () => {
+test('candidates keep to Will\'s call windows and 24 hours notice', () => {
     const list = candidates('hour', NOW);
-    assert.ok(list.length > 50);
+    assert.ok(list.length > 20);
     for (const { start, end } of list) {
         assert.ok(start >= NOW + 24 * H, 'notice');
         const local = new Date(start).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
         assert.doesNotMatch(local, /Sat|Sun/);
         const [hh, mm] = local.split(' ').pop().split(':').map(Number);
-        assert.ok(hh * 60 + mm >= 600 && hh * 60 + mm + 60 <= 1020, local);
+        const day = local.split(' ')[0];
+        const windows = { Mon: [[600, 720]], Tue: [[600, 720]], Wed: [[720, 840]], Fri: [[540, 720], [780, 900]] }[day];
+        assert.ok(windows && windows.some(([a, b]) => hh * 60 + mm >= a && hh * 60 + mm + 60 <= b), local);
         assert.equal(end - start, 60 * 60 * 1000);
     }
     assert.equal(list[0].start, TUE_10, 'Monday 09:00 plus a day: Tuesday 10:00 first');
 });
 
 test('a busy period blocks overlapping slots and the buffer around it', () => {
-    const list = candidates('short', NOW).filter(s => s.start < TUE_10 + 3 * H);
-    const free = freeSlots(list, [{ start: new Date(TUE_10 + H).toISOString(), end: new Date(TUE_10 + 2 * H).toISOString() }]);
+    const list = candidates('intro', NOW).filter(s => s.start < TUE_10 + 3 * H);
+    const free = freeSlots(list, [{ start: new Date(TUE_10 + 30 * 60000).toISOString(), end: new Date(TUE_10 + H).toISOString() }]);
     const starts = free.map(s => (s.start - TUE_10) / 60000);
-    // 20 minute calls with 15 minutes buffer around 11:00 to 12:00: 10:00 and 10:30 fit? 10:30+20+15=11:05 no.
-    assert.deepEqual(starts.filter(m => m < 180), [0, 150]);
+    // Tuesday 10:00 to 12:00, busy 10:30 to 11:00: 10:00 + 15 + 15 buffer touches 10:30 and fits;
+    // 11:00 starts right at the end of the busy time, inside its buffer.
+    assert.deepEqual(starts, [0, 90]);
 });
 
 // --- signatures and links ------------------------------------------------------------
@@ -155,8 +158,14 @@ test('a free intro call is booked at once and Google invites the guest', async (
     assert.equal(shown.body.call, 'intro');
 });
 
+test('a retired call is not bookable any more', async () => {
+    const result = await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.11', NOW);
+    assert.equal(result.status, 400);
+    assert.ok(result.body.fields.call);
+});
+
 test('back from Stripe, the page can read the booking while it is still held', async () => {
-    await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.1', NOW);
+    await book({ ...visitor, call: 'hour', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.1', NOW);
     const success = new URL(sent('api.stripe.com', 'checkout')[0].body.success_url);
     const token = success.searchParams.get('paid');
     const shown = await describe(env, token, 'en', NOW);
@@ -193,11 +202,11 @@ test('a paid call is held silently and sent to Stripe; payment confirms it', asy
 });
 
 test('a paid call needs the withdrawal box; an expired payment frees the slot', async () => {
-    const refused = await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString() }, env, '1.1.1.2', NOW);
+    const refused = await book({ ...visitor, call: 'hour', start: new Date(TUE_10).toISOString() }, env, '1.1.1.2', NOW);
     assert.equal(refused.status, 400);
     assert.ok(refused.body.fields.waiver);
 
-    await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.2', NOW);
+    await book({ ...visitor, call: 'hour', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.2', NOW);
     const [hold] = [...events.values()];
     assert.equal(await paymentExpired(env, { id: 'cs_test_1', client_reference_id: hold.id }), 'released');
     assert.equal(events.size, 0);
@@ -246,7 +255,7 @@ test('moving a booking checks the new time and updates the event', async () => {
     await book({ ...visitor, call: 'intro', start: new Date(TUE_10).toISOString() }, env, '1.1.1.7', NOW);
     const [event] = [...events.values()];
     const token = await manageToken(env, event.id);
-    const target = new Date(TUE_10 + 24 * H).toISOString();
+    const target = new Date(TUE_10 + 26 * H).toISOString();
     const moved = await change(env, { token, action: 'move', start: target }, NOW);
     assert.equal(moved.status, 200, JSON.stringify(moved.body));
     assert.equal(events.get(event.id).start.dateTime, target);
@@ -274,7 +283,7 @@ test('the built booking pages carry the calendar and the email fallback', () => 
 });
 
 test('Checkout asks for an invoice, the billing address and a VAT ID; tax only when switched on', async () => {
-    await book({ ...visitor, call: 'short', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.8', NOW);
+    await book({ ...visitor, call: 'hour', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.8', NOW);
     let session = sent('api.stripe.com', 'checkout')[0];
     assert.equal(session.body['invoice_creation[enabled]'], 'true');
     assert.equal(session.body['payment_method_types[0]'], 'card');
@@ -282,12 +291,12 @@ test('Checkout asks for an invoice, the billing address and a VAT ID; tax only w
     assert.equal(session.body.billing_address_collection, 'required');
     assert.equal(session.body['automatic_tax[enabled]'], undefined);
     calls.length = 0;
-    await book({ ...visitor, call: 'short', start: new Date(TUE_10 + 24 * 3600 * 1000).toISOString(), waiver: true }, { ...env, STRIPE_AUTOMATIC_TAX: '1' }, '1.1.1.9', NOW);
+    await book({ ...visitor, call: 'hour', start: new Date(TUE_10 + 26 * 3600 * 1000).toISOString(), waiver: true }, { ...env, STRIPE_AUTOMATIC_TAX: '1' }, '1.1.1.9', NOW);
     session = sent('api.stripe.com', 'checkout')[0];
     assert.equal(session.body['automatic_tax[enabled]'], 'true');
     assert.equal(session.body['line_items[0][price_data][tax_behavior]'], 'inclusive');
     calls.length = 0;
-    await book({ ...visitor, call: 'short', start: new Date(TUE_10 + 48 * 3600 * 1000).toISOString(), waiver: true }, { ...env, STRIPE_TAX_RATE: 'txr_19' }, '1.1.1.10', NOW);
+    await book({ ...visitor, call: 'hour', start: new Date(TUE_10 + 71 * 3600 * 1000).toISOString(), waiver: true }, { ...env, STRIPE_TAX_RATE: 'txr_19' }, '1.1.1.10', NOW);
     session = sent('api.stripe.com', 'checkout')[0];
     assert.equal(session.body['line_items[0][tax_rates][0]'], 'txr_19');
     assert.equal(session.body['automatic_tax[enabled]'], undefined);
