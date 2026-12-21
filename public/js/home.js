@@ -1,5 +1,6 @@
-// Home page behaviour: project figures and filters, the contribution grid,
-// collapsible career entries and expandable project descriptions.
+// Behaviour of the Work and About pages: project figures and filters, the
+// contribution grid, collapsible career entries and expandable project
+// descriptions. Each part looks for its own markup and does nothing without it.
 
 const html = document.documentElement;
 // Each page is one language. Text this script inserts has to be in it too:
@@ -326,23 +327,6 @@ function spinReels(root) {
         });
 })();
 
-// Header nav: mark the section currently being read.
-(function () {
-    const links = Array.from(document.querySelectorAll('.site-nav a'));
-    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if (!sections.length || !('IntersectionObserver' in window)) return;
-    const visible = new Set();
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-        // Some sections have no link in the header. While one of those is being
-        // read, no link is marked, instead of the last one staying lit.
-        // When one section ends and the next begins inside the reading band, the
-        // later one is the one being read, also right after a jump to its anchor.
-        const current = sections.filter(s => visible.has(s)).pop();
-        links.forEach(a => a.classList.toggle('active', !!current && a.getAttribute('href') === '#' + current.id));
-    }, { rootMargin: '-80px 0px -60% 0px' });
-    sections.forEach(s => observer.observe(s));
-})();
 
 // Descriptions show three lines; "More" expands one card at a time.
 (function () {

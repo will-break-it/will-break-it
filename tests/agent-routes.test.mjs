@@ -130,16 +130,16 @@ test('the German home page is its own page, in one language', async () => {
     const response = await visit('https://williwolff.com/de/', { accept: 'text/html' });
     const german = await response.text();
     assert.match(german, /<html lang="de"/);
-    assert.match(german, /Zur Fallstudie/);
+    assert.match(german, /Probleme, die ich schon gelöst habe/);
     // Besides <html> itself, the only thing marked with a language on either
     // page is the switch to the other one. Anything else is a leftover translation.
     assert.deepEqual(german.match(/ lang="[a-z]+"/g), [' lang="de"', ' lang="en"']);
     assert.deepEqual(file('/').match(/ lang="[a-z]+"/g), [' lang="en"', ' lang="de"']);
-    assert.doesNotMatch(german, /Read the case study/);
+    assert.doesNotMatch(german, /Problems I have already solved/);
     const english = file('/');
     assert.match(english, /<html lang="en"/);
-    assert.match(english, /Read the case study/);
-    assert.doesNotMatch(english, /Zur Fallstudie/);
+    assert.match(english, /Problems I have already solved/);
+    assert.doesNotMatch(english, /Probleme, die ich schon gelöst habe/);
 });
 
 test('a service page or case study answers an agent with its Markdown twin', async () => {
@@ -226,10 +226,12 @@ test('the home page script writes one language, and the German page describes it
         const id = part.url.split('#')[1];
         assert.ok(file('/de/').includes(`id="${id}"`), 'no section #' + id + ' on the German page');
     }
-    assert.ok(page.hasPart.some(part => part.name === 'Leistungen'));
+    assert.ok(page.hasPart.some(part => part.name === 'Gelöste Probleme'));
     // Group counts in the markup match the cards under them before any script runs.
-    for (const path of ['/', '/de/']) {
+    // The project list is on the Work page.
+    for (const path of ['/work/', '/de/projekte/']) {
         const groups = file(path).split('class="group-count">').slice(1);
+        assert.equal(groups.length, 4, path + ' project groups');
         for (const group of groups) {
             const count = Number(group.match(/^(\d+)/)[1]);
             assert.equal((group.match(/class="project-card[ "]/g) || []).length, count, path + ' group count');
@@ -396,7 +398,7 @@ test('an address no mail server would accept is a field error, not an outage', a
 });
 
 test('the form works without its script and states nothing the visitor did not choose', () => {
-    for (const path of ['/', '/de/']) {
+    for (const path of ['/brief/', '/de/anfrage/']) {
         const html = file(path);
         const form = html.match(/<form[^>]*id="brief-form"[^>]*>/)[0];
         assert.match(form, /action="mailto:contact@williwolff\.com/, path);
@@ -633,8 +635,14 @@ test('the rate is the same on the page, in llms.txt and in hire.json', () => {
     const terms = JSON.parse(file('/hire.json'));
     const { from, to } = terms.rate;
     assert.match(file('/llms.txt'), new RegExp(from + ' to ' + to + ' EUR per hour'));
-    assert.match(file('/'), new RegExp(from + ' to ' + to + ' EUR per hour'));
-    assert.match(file('/de/'), new RegExp(from + ' bis ' + to + ' EUR pro Stunde'));
+    assert.match(file('/brief/'), new RegExp(from + ' to ' + to + ' EUR per hour'));
+    assert.match(file('/de/anfrage/'), new RegExp(from + ' bis ' + to + ' EUR pro Stunde'));
+    // The home page does not show the hourly rate (Will, December 2026): it is on the
+    // brief page, the service pages and in hire.json, and stays in the structured data.
+    for (const path of ['/', '/de/']) {
+        const visible = file(path).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+        assert.doesNotMatch(visible, /EUR per hour|EUR pro Stunde/, path + ' shows the rate');
+    }
     // The range is typed by hand in a few places. Every mention, on every page
     // and in every Markdown twin, has to be the one in hire.json.
     const texts = pages.concat(subpages.map(p => p.slice(0, -1) + '.md'), ['/llms.txt', '/404.html']);
@@ -661,13 +669,14 @@ test('the technologies recruiters search for are named where they look', () => {
     const wanted = ['React', 'React Native', 'TypeScript', 'JavaScript', 'Rust', 'Flutter', 'Swift', 'Java', 'Next.js', 'Kotlin', 'Node.js', 'PostgreSQL'];
     const word = name => new RegExp('(^|[^\\w.])' + name.replace(/[.]/g, '\\.') + '($|[^\\w.])');
 
-    // The home page, in both languages, as visible text.
-    for (const page of ['index.html', 'de/index.html']) {
+    // The home page sells the range, not the keywords (December 2026). The names sit one
+    // level down, as visible text, on the services overview and the about page.
+    for (const page of ['services/index.html', 'de/leistungen/index.html', 'about/index.html', 'de/ueber-mich/index.html']) {
         const text = readFileSync(join(dist, page), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
         for (const name of wanted) assert.match(text, word(name), page + ' names ' + name);
     }
-    // Each kind of work names its own stack on the home page.
-    assert.equal((readFileSync(join(dist, 'index.html'), 'utf8').match(/class="lane-stack"/g) || []).length, 4);
+    // Each kind of work names its own stack on the services overview.
+    assert.equal((readFileSync(join(dist, 'services', 'index.html'), 'utf8').match(/class="lane-stack"/g) || []).length, 4);
 
     // Structured data, the hiring summary and the profile for agents.
     const home = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -694,7 +703,7 @@ test('every page has its own title, description and link preview image', () => {
     const pages = (function walk(dir) {
         return readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(join(dir, item.name)) : [join(dir, item.name)]);
     })(dist).filter(file => file.endsWith('index.html'));
-    assert.equal(pages.length, 28);
+    assert.equal(pages.length, 34);
     const cards = JSON.parse(readFileSync(join(dist, 'og', 'cards.json'), 'utf8'));
     const lock = JSON.parse(readFileSync(join(root, 'scripts', 'previews.lock.json'), 'utf8'));
     const plain = text => text.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
@@ -705,8 +714,8 @@ test('every page has its own title, description and link preview image', () => {
         const html = readFileSync(file, 'utf8');
         const name = file.slice(dist.length);
         const isHome = /^\/(de\/)?index\.html$/.test(name);
-        // The two overviews and the legal pages have no card of their own; they show the home card of their language.
-        const isPlain = /^\/(services|work|imprint|privacy|de\/(leistungen|projekte|impressum|datenschutz))\/index\.html$/.test(name);
+        // The overviews, the about, booking and brief pages and the legal pages have no card of their own; they show the home card of their language.
+        const isPlain = /^\/(services|work|about|book|brief|imprint|privacy|de\/(leistungen|projekte|ueber-mich|termin|anfrage|impressum|datenschutz))\/index\.html$/.test(name);
         const title = plain(html.match(/<title>([^<]*)<\/title>/)[1]);
         const description = plain(meta(html, 'description'));
 
@@ -804,7 +813,7 @@ test('the design holds the rules of the November 2026 audit', () => {
         assert.match(file(path).slice(0, file(path).indexOf('</head>')), /classList\.add\('js'\)/, path);
     }
     // A role in the career section opens with a real button, and is open when scripts do not run.
-    for (const path of ['/', '/de/']) {
+    for (const path of ['/about/', '/de/ueber-mich/']) {
         const toggles = file(path).match(/<button type="button" class="job-toggle" aria-expanded="false">/g) || [];
         assert.equal(toggles.length, 9, path);
     }
@@ -815,7 +824,7 @@ test('the design holds the rules of the November 2026 audit', () => {
 test('the form keeps its fallback without scripts and its motion rules', () => {
     const css = readFileSync(join(root, 'src', 'styles', 'site.css'), 'utf8');
     const js = readFileSync(join(root, 'public', 'js', 'brief.js'), 'utf8');
-    for (const path of ['/', '/de/']) {
+    for (const path of ['/brief/', '/de/anfrage/']) {
         const html = file(path);
         // Each select stays in the page, in a wrapper with its own arrow, so it holds the
         // value and looks like the other fields when the script does not run.
@@ -831,7 +840,7 @@ test('the form keeps its fallback without scripts and its motion rules', () => {
         assert.match(sent[0], /^<div[^>]* hidden>/, path);
         assert.match(sent[0], /<code id="brief-sent-code"><\/code>\s*<button type="button" class="sent-copy" id="brief-sent-copy">/, path);
         assert.match(sent[0], /<b data-sent-email><\/b>/, path);
-        assert.match(sent[0], path === '/de/' ? /Anfrage erhalten\.[\s\S]*Weitere Anfrage senden/ : /Brief received\.[\s\S]*Send another brief/, path);
+        assert.match(sent[0], path === '/de/anfrage/' ? /Anfrage erhalten\.[\s\S]*Weitere Anfrage senden/ : /Brief received\.[\s\S]*Send another brief/, path);
     }
     assert.match(css, /\.sent\[hidden\] \{ display: none; \}/);
     assert.match(css, /\.is-sent > \.section-head,\s*\.is-sent > \.brief \{ display: none; \}/);
@@ -905,8 +914,8 @@ test('the legal pages name the operator, and every page links to them', () => {
         assert.ok(html.includes(`href="${german ? '/de/datenschutz/' : '/privacy/'}"`), path + ' links to the privacy notice');
     }
     // The form says what happens to the details, next to the button.
-    assert.match(file('/'), /class="brief-privacy">[^<]*<a href="\/privacy\/">/);
-    assert.match(file('/de/'), /class="brief-privacy">[^<]*<a href="\/de\/datenschutz\/">/);
+    assert.match(file('/brief/'), /class="brief-privacy">[^<]*<a href="\/privacy\/">/);
+    assert.match(file('/de/anfrage/'), /class="brief-privacy">[^<]*<a href="\/de\/datenschutz\/">/);
 });
 
 test('the overviews list every service page and case study', () => {
@@ -919,6 +928,49 @@ test('the overviews list every service page and case study', () => {
             assert.ok(file(path).includes(`href="${overview}"`), path + ' does not link back to ' + overview);
         }
     }
+});
+
+// December 2026: the home page became a short personal-brand page. Career, CV,
+// projects and the brief form moved to pages of their own.
+test('the home page is short, and everything that left it still has an address', () => {
+    const moved = readFileSync(join(dist, 'js', 'moved.js'), 'utf8');
+    const homes = {
+        '/': { about: '/about/', work: '/work/', brief: '/brief/', book: '/book/' },
+        '/de/': { about: '/de/ueber-mich/', work: '/de/projekte/', brief: '/de/anfrage/', book: '/de/termin/' },
+    };
+    for (const [home, to] of Object.entries(homes)) {
+        const html = file(home);
+        // The first screen and three sections under it.
+        assert.deepEqual([...html.matchAll(/<section[^>]*\bid="([a-z]+)"/g)].map(m => m[1]), ['home', 'work', 'reviews', 'start'], home);
+        // The main button books a call.
+        assert.ok(html.includes(`<a href="${to.book}" class="btn btn-primary btn-lg">`), home + ' main button');
+        // Links from other sites into the old long page are forwarded to where the section is now.
+        assert.match(html, /<script src="\/js\/moved\.js"><\/script>/, home);
+        for (const [id, page] of [['cv', to.about], ['experience', to.about], ['technologies', to.about], ['publications', to.about], ['projects', to.work], ['now', to.work], ['brief', to.brief]]) {
+            assert.ok(!html.includes(`id="${id}"`), `${home} still has #${id}`);
+            assert.ok(file(page).includes(`id="${id}"`), `${page} has no #${id}`);
+            assert.match(moved, new RegExp('\\b' + id + ': pages\\.'), 'moved.js forwards #' + id);
+            assert.ok(moved.includes(`'${page}'`), 'moved.js knows ' + page);
+        }
+    }
+    for (const path of pages) {
+        const html = file(path);
+        // A link to a place inside a page finds that place.
+        for (const [, target, id] of html.matchAll(/href="(\/[^"#?]*)?(?:\?[^"#]*)?#([^"]+)"/g)) {
+            assert.ok(file(target || path).includes(`id="${id}"`), `${path} links to ${target || ''}#${id}, which does not exist`);
+        }
+        // The same four page links on every page, in the header and in the menu a phone shows.
+        const to = homes[path.startsWith('/de/') ? '/de/' : '/'];
+        for (const href of [to.work, to.about, to.about + '#cv']) {
+            assert.ok(html.split(`<a href="${href}"`).length - 1 >= 2, `${path} header and menu link to ${href}`);
+        }
+        assert.match(html, /<details class="nav-menu">\s*<summary class="icon-btn" aria-label="[^"]+">/, path + ' has the menu');
+        assert.ok(html.includes(`href="${to.book}" class="btn btn-primary"`), path + ' header button');
+    }
+    // The date of the CV is written at build time, from the CV's own data.
+    const changed = new Date(JSON.parse(file('/cv.json')).meta.lastModified.slice(0, 10) + 'T00:00:00Z');
+    assert.ok(file('/about/').includes(`class="cv-updated">Last updated ${changed.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.<`));
+    assert.ok(file('/de/ueber-mich/').includes(`class="cv-updated">Stand: ${changed.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.<`));
 });
 
 test('the content policy names every script written into a page', async () => {
@@ -946,7 +998,7 @@ test('the content policy names every script written into a page', async () => {
 });
 
 test('the retired studio is not offered as a live one, and running dates are worked out', () => {
-    for (const name of ['/', '/de/', '/llms.txt', '/hire.json', '/services/web-mobile-products/', '/de/leistungen/web-mobile-produkte/']) {
+    for (const name of ['/', '/de/', '/work/', '/de/projekte/', '/about/', '/de/ueber-mich/', '/llms.txt', '/hire.json', '/services/web-mobile-products/', '/de/leistungen/web-mobile-produkte/']) {
         assert.doesNotMatch(file(name), /https:\/\/pagebase\.dev/, name + ' still links to pagebase.dev');
     }
     assert.doesNotMatch(file('/'), /"@id":"https:\/\/williwolff\.com\/#pagebase"/);
@@ -954,12 +1006,13 @@ test('the retired studio is not offered as a live one, and running dates are wor
     const stats = JSON.parse(file('/data/stats.json'));
     assert.notEqual(stats.projects.find(project => project.card === 'p-pagebase').status, 'live');
     for (const name of ['/cv.md', '/cv.de.md']) assert.match(file(name), /Pagebase[^\n]*\n[^\n]*2024 – 2026|Pagebase[\s\S]{0,200}2024 – 2026/, name);
-    assert.doesNotMatch(file('/'), /\{\{since:/);
-    assert.match(file('/'), /\d+ yrs?(?: \d+ mo)? · Remote · Contract · Nov 2021 – Present/);
-    assert.match(file('/de/'), /\d+ Jahre?(?:, \d+ Monate?)? · Remote · Auf Vertragsbasis · Nov\. 2021 – heute/);
+    // The career timeline is on the about page.
+    assert.doesNotMatch(file('/about/'), /\{\{since:/);
+    assert.match(file('/about/'), /\d+ yrs?(?: \d+ mo)? · Remote · Contract · Nov 2021 – Present/);
+    assert.match(file('/de/ueber-mich/'), /\d+ Jahre?(?:, \d+ Monate?)? · Remote · Auf Vertragsbasis · Nov\. 2021 – heute/);
     // Role dates are in the page language.
-    assert.doesNotMatch(file('/de/'), /class="job-date">[^<]*(Present|Oct )/);
-    assert.match(file('/de/'), /class="job-date">Okt\. 2026 – heute</);
+    assert.doesNotMatch(file('/de/ueber-mich/'), /class="job-date">[^<]*(Present|Oct )/);
+    assert.match(file('/de/ueber-mich/'), /class="job-date">Okt\. 2026 – heute</);
 });
 
 test('IndexNow: the key file is served and only changed URLs are announced', () => {

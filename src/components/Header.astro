@@ -1,26 +1,39 @@
 ---
 // The language switch is a link to the same page in the other language, so
 // each language has its own address for people and for search engines.
-import { type Lang, T, home } from '../lib/site';
+import { type Lang, T, PAGES, home } from '../lib/site';
 
-interface Props { lang: Lang; altPath: string; onHome?: boolean }
-const { lang, altPath, onHome = false } = Astro.props;
+interface Props { lang: Lang; altPath: string; /** Path of the page being shown, to mark its link. */ path?: string; onHome?: boolean }
+const { lang, altPath, path = '', onHome = false } = Astro.props;
 const t = T[lang];
-const base = onHome ? '' : home(lang);
+
+// The pages a visitor moves between. The CV is a section of the about page.
+const links = [
+    { key: 'work', href: PAGES.work[lang], label: t.nav.work },
+    { key: 'services', href: PAGES.services[lang], label: t.nav.services },
+    { key: 'about', href: PAGES.about[lang], label: t.nav.about },
+    { key: 'cv', href: `${PAGES.about[lang]}#cv`, label: t.nav.cv },
+];
+const current = (key: string) => key !== 'cv' && path.startsWith(PAGES[key as 'work' | 'services' | 'about'][lang]);
 ---
-{/* long-labels: the German labels need more room, see the header rules in site.css. */}
-<header class:list={['site-header', { 'long-labels': lang === 'de' }]} id="header">
+<header class="site-header" id="header">
     <a href={onHome ? '#top' : home(lang)} class="logo">Will<span class="name-soft">i</span> Wolff</a>
 
-    <nav class="site-nav" aria-label={lang === 'de' ? 'Abschnitte' : 'Sections'}>
-        <a href={`${base}#work`}>{t.nav.work}</a>
-        <a href={`${base}#brief`}>{t.nav.brief}</a>
-        <a href={`${base}#cv`}>{t.nav.cv}</a>
-        <a href={`${base}#projects`}>{t.nav.projects}</a>
-        <a href={`${base}#experience`}>{t.nav.experience}</a>
+    <nav class="site-nav" aria-label={t.nav.pages}>
+        {links.map(link => <a href={link.href} class:list={{ active: current(link.key) }} aria-current={current(link.key) ? 'page' : undefined}>{link.label}</a>)}
     </nav>
 
     <div class="header-controls">
+        {/* On a narrow screen the page links fold into this menu. It opens and closes without a script. */}
+        <details class="nav-menu">
+            <summary class="icon-btn" aria-label={t.nav.menu}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            </summary>
+            <nav class="nav-menu-list" aria-label={t.nav.menu}>
+                {links.map(link => <a href={link.href} aria-current={current(link.key) ? 'page' : undefined}>{link.label}</a>)}
+                <a href={PAGES.brief[lang]}>{t.sendBrief}</a>
+            </nav>
+        </details>
         <a class="icon-btn lang-toggle" id="lang-toggle" href={altPath} hreflang={lang === 'de' ? 'en' : 'de'} lang={lang === 'de' ? 'en' : 'de'} aria-label={t.switchLabel}>
             <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"></path></svg>
             <span class="lang-label">{t.switchText}</span>
@@ -30,10 +43,7 @@ const base = onHome ? '' : home(lang);
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         </button>
-        <a href={`/willi-wolff-cv-${lang}.pdf`} download id="cv-download" class="btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>CV<span class="btn-label-long"> (PDF)</span></span>
-        </a>
-        <a href={`${base}#brief`} class="btn btn-primary">{t.sendBrief}</a>
+        {/* One word on a small phone, where the full label does not fit beside the switches. */}
+        <a href={PAGES.book[lang]} class="btn btn-primary" aria-label={t.bookCall}><span class="btn-full">{t.bookCall}</span><span class="btn-short">{t.bookShort}</span></a>
     </div>
 </header>

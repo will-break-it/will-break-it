@@ -1,0 +1,98 @@
+---
+// /book/: where a call is booked. For now this page names the two kinds of call
+// and takes a request by email; the calendar with online booking and payment
+// (planned separately, December 2026) replaces the "How to book" part. The
+// address and the links that lead here stay as they are.
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { type Lang, T, ORIGIN, PERSON_ID, EMAIL, PAGES, abs, home } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const de = lang === 'de';
+const paths = PAGES.book;
+
+const TEXT = {
+    en: {
+        title: 'Book a call with Willi Wolff – intro or consultation',
+        description: 'Book a free 15 minute intro call or a paid 60 minute consultation with Willi Wolff, software engineer and architect in Berlin, in German or English.',
+        h1: 'Book a call',
+        lead: 'Two kinds of call, in German or English. Start with the short one if you are not sure.',
+        calls: [
+            { title: 'Intro call', meta: '15 minutes, free', text: 'We find out whether I can help. You describe the problem, I say what I would do first.' },
+            { title: 'Consultation', meta: '60 minutes, paid', text: 'A working session on your problem: an architecture review, a second opinion or a plan. I name the price when I confirm the time.' },
+        ],
+        how: 'How to book',
+        howText: 'Online booking with a calendar is being set up on this page. Until then, send me two or three times that suit you and say which call you want. I confirm one by email.',
+        mail: 'Suggest times by email',
+        subject: 'Call request',
+        brief: 'Prefer to write it down first?',
+    },
+    de: {
+        title: 'Gespräch mit Willi Wolff buchen – Kennenlernen, Beratung',
+        description: 'Buchen Sie ein kostenloses Kennenlernen von 15 Minuten oder eine Beratung von 60 Minuten mit Willi Wolff, Software Engineer und Architekt in Berlin.',
+        h1: 'Gespräch buchen',
+        lead: 'Zwei Arten von Gespräch, auf Deutsch oder Englisch. Wenn Sie unsicher sind, beginnen Sie mit dem kurzen.',
+        calls: [
+            { title: 'Kennenlernen', meta: '15 Minuten, kostenlos', text: 'Wir klären, ob ich helfen kann. Sie beschreiben das Problem, ich sage, was ich zuerst tun würde.' },
+            { title: 'Beratung', meta: '60 Minuten, kostenpflichtig', text: 'Eine Arbeitssitzung zu Ihrem Problem: Architektur-Review, zweite Meinung oder ein Plan. Den Preis nenne ich, wenn ich den Termin bestätige.' },
+        ],
+        how: 'So buchen Sie',
+        howText: 'Die Online-Buchung mit Kalender wird auf dieser Seite gerade eingerichtet. Bis dahin schicken Sie mir zwei oder drei Zeiten, die Ihnen passen, und welches Gespräch Sie möchten. Ich bestätige eine per E-Mail.',
+        mail: 'Zeiten per E-Mail vorschlagen',
+        subject: 'Gesprächsanfrage',
+        brief: 'Lieber erst schriftlich?',
+    },
+} as const;
+const text = TEXT[lang];
+
+const page = abs(paths[lang]);
+const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Person', '@id': PERSON_ID, name: 'Willi Wolff', url: `${ORIGIN}/` },
+        { '@type': 'ContactPage', '@id': `${page}#page`, url: page, name: text.title, description: text.description, inLanguage: lang, about: { '@id': PERSON_ID } },
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Willi Wolff', item: abs(home(lang)) },
+                { '@type': 'ListItem', position: 2, name: text.h1, item: page },
+            ],
+        },
+    ],
+};
+---
+<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld}>
+    <main class="page" id="top">
+        <div class="content">
+            <article class="article">
+                <nav class="article-crumb" aria-label={de ? 'Pfad' : 'Breadcrumb'}>
+                    <a href={home(lang)}>{t.back}</a>
+                </nav>
+                <header class="article-head">
+                    <h1>{text.h1}</h1>
+                    <p class="article-lead">{text.lead}</p>
+                </header>
+                <div class="ways ways-two">
+                    {text.calls.map(call => (
+                        <section class="way">
+                            <h2>{call.title}</h2>
+                            <p class="way-meta">{call.meta}</p>
+                            <p>{call.text}</p>
+                        </section>
+                    ))}
+                </div>
+                <section class="article-cta" aria-labelledby="how-title">
+                    <h2 id="how-title">{text.how}</h2>
+                    <p>{text.howText}</p>
+                    <div class="article-actions">
+                        <a class="btn btn-primary btn-lg" href={`mailto:${EMAIL}?subject=${encodeURIComponent(text.subject)}`}>{text.mail}</a>
+                        <a class="text-link" href={PAGES.brief[lang]}>{text.brief} {t.sendBrief}</a>
+                    </div>
+                </section>
+            </article>
+            <Footer lang={lang} />
+        </div>
+    </main>
+</Base>

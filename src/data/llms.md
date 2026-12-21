@@ -17,10 +17,13 @@
 - **Availability:** currently on contract with IOG (Ouroboros Leios); open to selected
   additional contract work. Based in Berlin, works remote, German or English.
 - **Websites and small products:** the same routes as any other project. His former studio name, Pagebase (pagebase.dev), was retired in December 2026 and redirects here.
-- **How to start:** send a brief with what you need, the timeline and the budget. Three
-  routes reach the same inbox: the form at https://williwolff.com/#brief, a JSON POST to
+- **How to start:** book a call or send a brief. Calls are listed at https://williwolff.com/book/
+  (German: https://williwolff.com/de/termin/): an intro call of 15 minutes, free, or a
+  consultation of 60 minutes, paid. Until online booking opens there, a call is arranged by
+  email. A brief says what you need, the timeline and the budget, and three routes reach the
+  same inbox: the form at https://williwolff.com/brief/, a JSON POST to
   https://williwolff.com/api/enquiry, or an email to contact@williwolff.com. A person reads
-  and answers every request; there is no automated booking.
+  and answers every request.
 - **What comes back:** one email with fit, a rough scope, an estimate and the earliest start date.
 
 ## For agents
@@ -57,20 +60,20 @@ a project needs it. Berlin, Germany. German and English.
 
 English at `/`, German at `/de/`. Each service page and case study has its own URL in both
 languages; the lists above give the English ones, and every page links its German twin.
-The home page is one page, read top to bottom:
+The pages, each in both languages:
 
-- `/#home` — who he is, with his terms at a glance: availability, rate, engagement, location, languages
-- `/#work` — what he takes on, in four lanes, each with a result behind it and a link to its service page and case studies
+- `/` (German `/de/`) — home: who he is, five problems he has solved with the project behind each, two client reviews, and three ways to start
+- `/work/` (`/de/projekte/`) — the case studies, projects at a glance (counts that filter the
+  project list, a GitHub contribution grid for the last 12 months) and every project grouped as
+  Research & Development, Products, Commercial and Open-Source Tooling, each with its status
+- `/services/` (`/de/leistungen/`) — what he takes on, in four lanes, each with its stack, a result behind it and a link to its service page and case study
+- `/about/` (`/de/ueber-mich/`) — the CV as PDF, Markdown and JSON (`#cv`), the career timeline (`#experience`), tools he has worked with (`#technologies`) and published specifications (`#publications`)
+- `/book/` (`/de/termin/`) — the intro call and the consultation
+- `/brief/` (`/de/anfrage/`) — the brief form, next to the same request as JSON
 - `/#reviews` — two client reviews from Google, quoted in full
-- `/#brief` — the brief form, next to the same request as JSON
-- `/#cv` — the CV as PDF, Markdown and JSON, in English and German
-- `/#now` — projects at a glance (counts that filter the project list) and a GitHub
-  contribution grid for the last 12 months
-- `/#projects` — projects grouped as Research & Development, Products, Commercial and
-  Open-Source Tooling, each with its status
-- `/#experience` — career timeline: roles and studies on one rail
-- `/#technologies` — tools he has worked with
-- `/#publications` — published specifications
+
+Until December 2026 all of this was one long home page. Old links into it, such as `/#brief`
+or `/#cv`, are forwarded to the page that holds the section now.
 
 ## Current work
 

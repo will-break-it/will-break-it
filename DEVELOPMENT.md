@@ -18,13 +18,15 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 
 | Path | What |
 | --- | --- |
-| `src/partials/home/*.html` | The home page, one file per section. Both languages sit side by side as `<span lang="en">` and `<span lang="de">`; the build keeps one of them per page. |
+| `src/partials/<page>/*.html` | The sections of the home page (`home/`), the About page (`about/`), the project list on Work (`work/`), the lanes on Services (`services/`) and the brief form (`brief/`), one file per section. Both languages sit side by side as `<span lang="en">` and `<span lang="de">`; the build keeps one of them per page. |
+| `src/components/Home.astro`, `About.astro`, `Brief.astro`, `Book.astro` | The pages built from those sections. `Book.astro` holds the interim booking page. |
 | `src/content/services/`, `src/content/work/` | Service pages and case studies as Markdown, one file per language: `<key>.en.md` and `<key>.de.md`. The build fails if a translation is missing. |
 | `src/lib/site.ts` | Shared strings, URLs and the rate (read from `public/hire.json`). |
 | `src/data/llms.md` | The prose of `/llms.txt`. The list of pages is added at build time. |
 | `public/` | Files served as they are: images, CV files, `hire.json`, `openapi.json`, `_headers`. |
 | `src/components/Legal.astro` | Imprint and privacy notice, both languages. Update the privacy notice when the form, the mail route or the analytics change. |
-| `src/components/Overview.astro` | `/services/`, `/work/` and their German twins: lists built from the content files. |
+| `src/components/Overview.astro` | `/services/`, `/work/` and their German twins: the lanes or the case studies, and on Work every project. |
+| `public/js/moved.js` | Forwards old links into the former one-page site (`/#brief`, `/#cv` and so on) to the page that holds the section now. |
 | `public/_headers` | Caching and security headers. The content policy names the two inline scripts of `Base.astro` by hash; `npm test` prints the new hash when one changes. |
 | `public/_routes.json` | Paths answered without running the Pages Function (static assets). |
 | `functions/`, `lib/` | Cloudflare Pages Functions: the brief endpoint, the MCP server, redirects and Markdown for agents. |
@@ -94,9 +96,9 @@ between the look before and after. `npm test` keeps the outcome:
   beside "What you get back". It names the address the reply goes to and the reference, with
   a button to copy it. Will chose this from four variants (November 2026). Errors still appear
   in `#brief-status` under the form.
-- The German header has longer labels. `Header.astro` marks it with `long-labels`, and the CV
-  button gives way where there is no room; check 320 to 1300 pixels in both languages after
-  changing the header.
+- The header holds four links and one button, "Book a call". Under 941 pixels the links move
+  into a menu that needs no script (`<details class="nav-menu">`). The German labels are
+  longer; check 320 to 1300 pixels in both languages after changing the header.
 
 ## Titles, descriptions and link previews
 

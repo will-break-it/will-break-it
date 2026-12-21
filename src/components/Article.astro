@@ -17,7 +17,7 @@ const card = entryCard(entry);
 const relatedKind = isWork ? 'services' : 'work';
 const related = entry.related.map(key => find(relatedKind, key, lang));
 const siblings = list(entry.kind, lang).filter(e => e.key !== entry.key);
-const briefHref = `${home(lang)}?type=${entry.brief}#brief`;
+const briefHref = `${PAGES.brief[lang]}?type=${entry.brief}`;
 const facts = Object.entries(entry.facts) as [keyof typeof t.facts, string][];
 
 const page = abs(entry.path);
@@ -83,14 +83,15 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
         <div class="content">
             <article class="article">
                 <nav class="article-crumb" aria-label={lang === 'de' ? 'Pfad' : 'Breadcrumb'}>
-                    <a href={`${home(lang)}#work`}>{t.back}</a>
+                    <a href={home(lang)}>{t.back}</a>
                     <span><a href={PAGES[entry.kind][lang]}>{isWork ? t.allWork : t.allServices}</a></span>
                 </nav>
                 <header class="article-head">
                     <h1>{entry.title}</h1>
                     <p class="article-lead">{entry.lead}</p>
                     <div class="article-actions">
-                        <a class="btn btn-primary btn-lg" href={briefHref}>{t.sendBrief}</a>
+                        <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
+                        <a class="btn btn-lg" href={briefHref}>{t.sendBrief}</a>
                         <a class="text-link" href={entry.markdownPath}>{t.markdown}</a>
                     </div>
                 </header>
@@ -124,8 +125,9 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
                     <h2 id="cta-title">{t.similar}</h2>
                     <p>{t.similarText}</p>
                     <div class="article-actions">
-                        <a class="btn btn-primary btn-lg" href={briefHref}>{t.sendBrief}</a>
-                        <a class="btn btn-lg" href={`/willi-wolff-cv-${lang}.pdf`} download>CV (PDF)</a>
+                        <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
+                        <a class="btn btn-lg" href={briefHref}>{t.sendBrief}</a>
+                        <a class="text-link" href={`/willi-wolff-cv-${lang}.pdf`} download>CV (PDF)</a>
                     </div>
                 </section>
 

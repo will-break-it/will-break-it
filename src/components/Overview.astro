@@ -1,11 +1,16 @@
 ---
-// /services/ and /work/: every service page or case study on one page, so the
-// address a visitor gets by shortening a URL exists, and search engines have a
-// page for the broader question.
+// /services/ and /work/: every service page or case study on one page. Services
+// shows the four lanes with their stacks and results; Work lists the case
+// studies and, below them, every project with its figures. Both were sections
+// of the home page until December 2026.
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { type Kind, list } from '../lib/content';
 import { type Lang, T, ORIGIN, PERSON_ID, PAGES, abs, home } from '../lib/site';
+import { localize } from '../lib/localize';
+import lanes from '../partials/services/lanes.html?raw';
+import now from '../partials/work/now.html?raw';
+import projects from '../partials/work/projects.html?raw';
 
 interface Props { lang: Lang; kind: Kind }
 const { lang, kind } = Astro.props;
@@ -34,13 +39,13 @@ const TEXT = {
             title: 'Case studies: client and product work – Willi Wolff',
             h1: 'Case studies',
             description: 'Five case studies by Willi Wolff: an LLM pipeline in production, a wallet re-architecture, a protocol specification, a mainframe migration and a mobile app.',
-            lead: 'Five projects written up around the problem, what I built and what came of it.',
+            lead: 'Five projects written up around the problem, what I built and what came of it. Below them, everything else I have worked on.',
         },
         de: {
             title: 'Fallstudien: Kunden- und Produktarbeit – Willi Wolff',
             h1: 'Fallstudien',
             description: 'Fünf Fallstudien von Willi Wolff: eine LLM-Pipeline in Produktion, eine Wallet-Neuarchitektur, eine Protokollspezifikation, eine Migration und eine App.',
-            lead: 'Fünf Projekte, aufgeschrieben entlang des Problems, dessen, was ich gebaut habe, und dessen, was daraus wurde.',
+            lead: 'Fünf Projekte, aufgeschrieben entlang des Problems, dessen, was ich gebaut habe, und dessen, was daraus wurde. Darunter alles Weitere, woran ich gearbeitet habe.',
         },
     },
 } as const;
@@ -78,35 +83,44 @@ const jsonld = {
         <div class="content">
             <article class="article">
                 <nav class="article-crumb" aria-label={lang === 'de' ? 'Pfad' : 'Breadcrumb'}>
-                    <a href={`${home(lang)}#work`}>{t.back}</a>
+                    <a href={home(lang)}>{t.back}</a>
                 </nav>
                 <header class="article-head">
                     <h1>{text.h1}</h1>
                     <p class="article-lead">{text.lead}</p>
                 </header>
-                <ul class="overview-list">
-                    {items.map(item => (
-                        <li>
-                            <h2><a href={item.path}>{item.title}</a></h2>
-                            <p>{item.description}</p>
-                            {(isWork ? item.facts.result : item.facts.stack) && <p class="overview-fact">{isWork ? item.facts.result : item.facts.stack}</p>}
-                        </li>
-                    ))}
-                </ul>
+                {isWork && (
+                    <ul class="overview-list">
+                        {items.map(item => (
+                            <li>
+                                <h2><a href={item.path}>{item.title}</a></h2>
+                                <p>{item.description}</p>
+                                {item.facts.result && <p class="overview-fact">{item.facts.result}</p>}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </article>
+            {isWork
+                ? <Fragment set:html={localize(now, lang) + localize(projects, lang)} />
+                : <Fragment set:html={localize(lanes, lang)} />}
+            <div class="overview-end">
                 <section class="article-cta" aria-labelledby="cta-title">
                     <h2 id="cta-title">{t.similar}</h2>
                     <p>{t.similarText}</p>
                     <div class="article-actions">
-                        <a class="btn btn-primary btn-lg" href={`${home(lang)}#brief`}>{t.sendBrief}</a>
-                        <a class="btn btn-lg" href={`/willi-wolff-cv-${lang}.pdf`} download>CV (PDF)</a>
+                        <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
+                        <a class="btn btn-lg" href={PAGES.brief[lang]}>{t.sendBrief}</a>
+                        <a class="text-link" href={`/willi-wolff-cv-${lang}.pdf`} download>CV (PDF)</a>
                     </div>
                 </section>
                 <div class="side-list" style="margin-top: var(--s-7)">
                     <h2 class="list-head">{isWork ? t.allServices : t.allWork}</h2>
                     <ul>{list(isWork ? 'services' : 'work', lang).map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
                 </div>
-            </article>
+            </div>
             <Footer lang={lang} />
         </div>
     </main>
+    {isWork && <script is:inline src="/js/home.js"></script>}
 </Base>

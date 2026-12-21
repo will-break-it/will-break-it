@@ -34,7 +34,6 @@
             mail: 'Send it by email instead',
             copied: 'Copied',
             copy: 'Copy',
-            updated: 'Last updated',
             sending: 'Sending…',
             done: 'Sent',
         },
@@ -46,7 +45,6 @@
             mail: 'Stattdessen per E-Mail senden',
             copied: 'Kopiert',
             copy: 'Kopieren',
-            updated: 'Stand',
             sending: 'Wird gesendet…',
             done: 'Gesendet',
         },
@@ -118,7 +116,6 @@
         form.querySelectorAll('option[data-en]').forEach(o => { o.textContent = o.getAttribute('data-' + l); });
         form.querySelectorAll('[data-placeholder-en]').forEach(el => { el.placeholder = el.getAttribute('data-placeholder-' + l); });
         copyLabel.textContent = T[l].copy;
-        showUpdated();
     }
 
     function fieldError(name, message) {
@@ -326,21 +323,6 @@
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done, select);
         else select();
     });
-
-    // The CV's own date, read from the data file the CV section links to.
-    let cvDate = null;
-    function showUpdated() {
-        const el = document.querySelector('[data-cv-updated]');
-        if (!el || !cvDate) return;
-        const l = lang();
-        const text = new Date(cvDate + 'T00:00:00Z').toLocaleDateString(l === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-        el.textContent = T[l].updated + (l === 'de' ? ': ' : ' ') + text + '.';
-        el.hidden = false;
-    }
-    fetch(lang() === 'de' ? '/cv.de.json' : '/cv.json').then(r => (r.ok ? r.json() : null)).then(cv => {
-        const date = cv && cv.meta && cv.meta.lastModified;
-        if (/^\d{4}-\d{2}-\d{2}$/.test(date || '')) { cvDate = date; showUpdated(); }
-    }).catch(() => {});
 
     // Service pages and case studies link here with ?type=<kind of project>.
     const wanted = new URLSearchParams(location.search).get('type');

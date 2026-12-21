@@ -5,6 +5,16 @@ const { lang, markdownPath } = Astro.props;
 const t = T[lang];
 ---
 <footer class="site-foot">
+    <nav class="foot-links" aria-label={t.nav.pages}>
+        <a href={PAGES.work[lang]}>{t.nav.work}</a>
+        <a href={PAGES.services[lang]}>{t.nav.services}</a>
+        <a href={PAGES.about[lang]}>{t.nav.about}</a>
+        <a href={PAGES.book[lang]}>{t.bookCall}</a>
+        <a href={PAGES.brief[lang]}>{t.sendBrief}</a>
+        <a href="https://github.com/will-break-it" target="_blank" rel="noopener me">GitHub</a>
+        <a href="https://linkedin.com/in/wwolff" target="_blank" rel="noopener me">LinkedIn</a>
+        <a href="https://x.com/will_break_it" target="_blank" rel="noopener me">X</a>
+    </nav>
     <p><span>Willi Wolff, Berlin</span> <a href={`mailto:${EMAIL}`}>{EMAIL}</a> <a href={PAGES.imprint[lang]}>{t.legal.imprint}</a> <a href={PAGES.privacy[lang]}>{t.legal.privacy}</a></p>
     <p class="agents-row">
         <strong>{t.forAgents}</strong>
