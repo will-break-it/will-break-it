@@ -226,7 +226,7 @@ test('bookings are capped per visitor', async () => {
     assert.equal(last.status, 429);
 });
 
-test('cancelling a paid call in time refunds it and removes the event', async () => {
+test('cancelling a paid call in time removes the event and leaves the refund to Will', async () => {
     await book({ ...visitor, call: 'hour', start: new Date(TUE_10).toISOString(), waiver: true }, env, '1.1.1.6', NOW);
     const [hold] = [...events.values()];
     await paymentDone(env, { id: 'cs_test_1', client_reference_id: hold.id, payment_status: 'paid', payment_intent: 'pi_9' });
@@ -237,7 +237,8 @@ test('cancelling a paid call in time refunds it and removes the event', async ()
 
     const done = await change(env, { token, action: 'cancel' }, NOW);
     assert.equal(done.status, 200);
-    assert.equal(sent('api.stripe.com', 'refunds')[0].body.payment_intent, 'pi_9');
+    assert.equal(sent('api.stripe.com', 'refunds').length, 0, 'no automatic refund');
+    assert.match(sent('api.brevo.com').at(-1).body.textContent, /pi_9/);
     assert.equal(events.size, 0);
 });
 

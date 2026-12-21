@@ -165,8 +165,8 @@ There is no database: every booking is an event in Will's Google Calendar, with 
 the event's private properties. A paid call is first written as a silent hold, then the
 visitor pays on Stripe Checkout; the Stripe webhook turns the hold into the real event with
 the guest and a Meet link (Google sends the invitation) or removes it when the payment
-expires. The invitation carries a signed link back to the page to cancel (refund up to 24
-hours before) or move the call.
+expires. The invitation carries a signed link back to the page to cancel (up to 24
+hours before; Will refunds by hand if he wants to) or move the call.
 
 Secrets for the Pages project:
 
@@ -177,10 +177,10 @@ Secrets for the Pages project:
 | `GOOGLE_CALENDAR_ID` | where bookings go, `primary` if unset |
 | `BOOKING_BUSY_CALENDARS` | comma separated calendars that count as busy; the one above if unset. Include `primary` and every calendar whose busy times should block slots, such as a work calendar shared with your Gmail |
 | `BOOKING_HOLIDAYS` | holiday calendar whose days are closed; German public holidays if unset, `none` to skip |
-| `STRIPE_SECRET_KEY` | restricted key: Checkout Sessions write, Refunds write |
+| `STRIPE_SECRET_KEY` | restricted key: Checkout Sessions write (refunds are done by hand in the Dashboard) |
 | `STRIPE_WEBHOOK_SECRET` | of the endpoint `https://williwolff.com/api/booking/stripe`, events `checkout.session.completed` and `checkout.session.expired` |
 | `STRIPE_AUTOMATIC_TAX` | `1` once Stripe Tax is set up in the Dashboard; prices are then gross |
-| `STRIPE_TAX_RATE` | instead of Stripe Tax: `txr_…` of an inclusive tax rate (19% DE VAT) so the invoice shows the VAT inside the price |
+| `STRIPE_TAX_RATE` | instead of Stripe Tax: `txr_…` of an exclusive 19% DE VAT rate; prices in `CALLS` are net and VAT comes on top |
 | `BOOKING_ORIGIN` | Preview only: the preview's address, e.g. `https://claude-project-thread-xt8ahi.wwolff.pages.dev` |
 | `BOOKING_LINK_SECRET` | any long random string; signs the links in the invitation |
 
