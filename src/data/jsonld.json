@@ -81,6 +81,8 @@
         "Model Context Protocol"
       ],
       "alumniOf": [
+        { "@type": "Organization", "name": "Deloitte Consulting", "url": "https://www.deloitte.com/" },
+        { "@type": "Organization", "name": "Mobility Data Lab" },
         {
           "@type": "EducationalOrganization",
           "name": "Hult International Business School",
