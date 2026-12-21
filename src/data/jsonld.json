@@ -184,21 +184,26 @@
         {
           "@type": "TechArticle",
           "name": "CIP-0164: Ouroboros Leios",
+          "headline": "CIP-0164: Ouroboros Leios",
           "url": "https://github.com/cardano-scaling/CIPs/blob/leios/CIP-0164/README.md"
         },
         {
           "@type": "TechArticle",
           "name": "CIP-0118: Nested Transactions",
+          "headline": "CIP-0118: Nested Transactions",
           "url": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0118/README.md"
         },
         {
           "@type": "TechArticle",
           "name": "CIP: Decentralised Pub/Sub Message Dissemination",
+          "headline": "CIP: Decentralised Pub/Sub Message Dissemination",
+          "author": { "@id": "https://williwolff.com/#willi" },
           "url": "https://github.com/cardano-foundation/CIPs/pull/1271"
         },
         {
           "@type": "TechArticle",
           "name": "CPS: Trustworthy Off-chain Message Dissemination",
+          "headline": "CPS: Trustworthy Off-chain Message Dissemination",
           "url": "https://github.com/cardano-foundation/CIPs/pull/1270"
         },
         {
