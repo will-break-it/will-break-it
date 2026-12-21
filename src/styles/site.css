@@ -1133,7 +1133,6 @@ h3.project-title-link::after { content: none; }
 }
 .lead-name { margin-top: var(--s-4); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 
-
 .lead-title {
     margin-top: var(--s-5);
     font-size: clamp(2.3rem, 1.1rem + 4.2vw, 4.4rem);
