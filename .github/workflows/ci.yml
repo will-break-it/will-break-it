@@ -1,0 +1,37 @@
+name: CI
+
+# Runs on every pull request to main. The ruleset on main requires the `test`
+# check from this workflow before a pull request can merge. Deploys still run
+# from deploy-cloudflare.yml on push to main.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Builds the site (checking the CV formats agree) and runs the
+      # Pages Functions tests against dist/, as the deploy does.
+      - name: Build the site and test it
+        run: npm test
