@@ -3,7 +3,7 @@
 // and answers every unknown path with the home page and status 200.
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
-import { T } from '../lib/site';
+import { T, PAGES } from '../lib/site';
 const en = T.en.notFound;
 const de = T.de.notFound;
 ---
@@ -17,8 +17,9 @@ const de = T.de.notFound;
                 <div class="side-list" style="margin-top: var(--s-6)">
                     <ul class="pair-list">
                         <li><a href="/">{en.home}</a> <a href="/de/" lang="de">{de.home}</a></li>
-                        <li><a href="/#brief">{T.en.sendBrief}</a> <a href="/de/#brief" lang="de">{T.de.sendBrief}</a></li>
-                        <li><a href="/#cv">{en.cv}</a> <a href="/de/#cv" lang="de">{de.cv}</a></li>
+                        <li><a href={PAGES.book.en}>{T.en.bookCall}</a> <a href={PAGES.book.de} lang="de">{T.de.bookCall}</a></li>
+                        <li><a href={PAGES.brief.en}>{T.en.sendBrief}</a> <a href={PAGES.brief.de} lang="de">{T.de.sendBrief}</a></li>
+                        <li><a href={`${PAGES.about.en}#cv`}>{en.cv}</a> <a href={`${PAGES.about.de}#cv`} lang="de">{de.cv}</a></li>
                         <li><a href="/llms.txt">{en.md}</a></li>
                     </ul>
                 </div>

@@ -1,0 +1,93 @@
+---
+// /about/: the person and the path. A short text, the CV in every format, the
+// career timeline, the technologies and the published specifications. Until
+// December 2026 these were sections of the home page; the keywords a recruiter
+// or an assistant looks for live here and on the service pages.
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { type Lang, T, ORIGIN, PERSON_ID, PAGES, abs, home } from '../lib/site';
+import { localize } from '../lib/localize';
+import { since } from '../lib/since';
+import cvData from '../../public/cv.json';
+
+import cv from '../partials/about/cv.html?raw';
+import experience from '../partials/about/experience.html?raw';
+import technologies from '../partials/about/technologies.html?raw';
+import publications from '../partials/about/publications.html?raw';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const de = lang === 'de';
+const paths = PAGES.about;
+
+const TEXT = {
+    en: {
+        title: 'About Willi Wolff: career, technologies and CV',
+        description: 'Willi Wolff, software engineer, architect and founder in Berlin: the career from Deloitte to IOG, the technologies used along the way, and the CV.',
+        h1: 'About me',
+        lead: 'In eleven years I have been the engineer, the team lead, the architect, the researcher and the founder: at Deloitte, at IOG on Cardano, in a startup I co-founded and for my own clients. Today I work on Ouroboros Leios at IOG and take on selected contract work, remote from Berlin, in German or English.',
+        cv: 'CV as PDF',
+    },
+    de: {
+        title: 'Über Willi Wolff: Werdegang, Technologien, Lebenslauf',
+        description: 'Willi Wolff, Software Engineer, Architekt und Gründer in Berlin: der Werdegang von Deloitte bis IOG, die Technologien auf dem Weg und der Lebenslauf.',
+        h1: 'Über mich',
+        lead: 'In elf Jahren war ich Engineer, Teamleiter, Architekt, Forscher und Gründer: bei Deloitte, bei IOG an Cardano, in einem Start-up, das ich mitgegründet habe, und für eigene Kunden. Heute arbeite ich bei IOG an Ouroboros Leios und übernehme ausgewählte Projekte, remote aus Berlin, auf Deutsch oder Englisch.',
+        cv: 'Lebenslauf als PDF',
+    },
+} as const;
+const text = TEXT[lang];
+
+// The CV's own date, from the data file the CV section links to.
+const cvDate = (cvData as { meta: { lastModified: string } }).meta.lastModified.slice(0, 10);
+const cvUpdated = `${t.updated}${de ? ': ' : ' '}${new Date(cvDate + 'T00:00:00Z').toLocaleDateString(de ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.`;
+const cvSection = localize(cv, lang).replace('<span class="cv-updated" data-cv-updated hidden></span>', `<span class="cv-updated">${cvUpdated}</span>`);
+
+// The career entries link to project cards, which are on the Work page.
+const career = localize(since(experience), lang).replaceAll('href="#p-', `href="${PAGES.work[lang]}#p-`);
+
+const page = abs(paths[lang]);
+const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Person', '@id': PERSON_ID, name: 'Willi Wolff', url: `${ORIGIN}/` },
+        { '@type': 'AboutPage', '@id': `${page}#page`, url: page, name: text.title, description: text.description, inLanguage: lang, about: { '@id': PERSON_ID }, mainEntity: { '@id': PERSON_ID } },
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Willi Wolff', item: abs(home(lang)) },
+                { '@type': 'ListItem', position: 2, name: text.h1, item: page },
+            ],
+        },
+    ],
+};
+---
+<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld}>
+    <main class="page" id="top">
+        <div class="content">
+            <article class="article">
+                <nav class="article-crumb" aria-label={de ? 'Pfad' : 'Breadcrumb'}>
+                    <a href={home(lang)}>{t.back}</a>
+                </nav>
+                <header class="article-head about-head">
+                    <img src="/assets/images/will.jpg" alt="Willi Wolff" class="about-portrait" width="160" height="160">
+                    <div>
+                        <h1>{text.h1}</h1>
+                        <p class="article-lead">{text.lead}</p>
+                        <div class="article-actions">
+                            <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
+                            <a class="btn btn-lg" href={`/willi-wolff-cv-${lang}.pdf`} download>{text.cv}</a>
+                        </div>
+                    </div>
+                </header>
+            </article>
+            <Fragment set:html={cvSection} />
+            <Fragment set:html={career} />
+            <Fragment set:html={localize(technologies, lang)} />
+            <Fragment set:html={localize(publications, lang)} />
+            <Footer lang={lang} />
+        </div>
+    </main>
+    <script is:inline src="/js/home.js"></script>
+</Base>

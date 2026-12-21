@@ -13,10 +13,14 @@ export const home = (lang: Lang) => (lang === 'de' ? '/de/' : '/');
 export const abs = (path: string) => ORIGIN + path;
 export const other = (lang: Lang): Lang => (lang === 'de' ? 'en' : 'de');
 
-// Pages that are not written as content files: the two overviews and the legal pages.
+// Pages that are not written as content files: the two overviews, the about,
+// booking and brief pages, and the legal pages.
 export const PAGES = {
     services: { en: '/services/', de: '/de/leistungen/' },
     work: { en: '/work/', de: '/de/projekte/' },
+    about: { en: '/about/', de: '/de/ueber-mich/' },
+    book: { en: '/book/', de: '/de/termin/' },
+    brief: { en: '/brief/', de: '/de/anfrage/' },
     imprint: { en: '/imprint/', de: '/de/impressum/' },
     privacy: { en: '/privacy/', de: '/de/datenschutz/' },
 } as const;
@@ -38,8 +42,10 @@ export const HOME = {
 // sections keep both languages side by side in src/partials.
 export const T = {
     en: {
-        nav: { work: 'Services', brief: 'Brief', cv: 'CV', projects: 'Projects', experience: 'Career' },
+        nav: { work: 'Work', services: 'Services', about: 'About', cv: 'CV', menu: 'Menu', pages: 'Pages' },
         sendBrief: 'Send a brief',
+        bookCall: 'Book a call',
+        bookShort: 'Book',
         switchLabel: 'DE: auf Deutsch umschalten',
         switchText: 'DE',
         theme: { toDark: 'Switch to the dark theme', toLight: 'Switch to the light theme' },
@@ -51,19 +57,21 @@ export const T = {
         workKicker: 'Case study',
         facts: { client: 'Client', role: 'Role', period: 'Period', team: 'Team', stack: 'Stack', result: 'Result' },
         similar: 'Have something similar?',
-        similarText: `Send a short brief and get one email back with fit, a rough scope, an estimate and the earliest start. ${RATE.from} to ${RATE.to} EUR per hour, by scope.`,
+        similarText: `Book a short call, or send a brief and get one email back with fit, a rough scope, an estimate and the earliest start. ${RATE.from} to ${RATE.to} EUR per hour, by scope.`,
         proof: 'Proof',
         related: 'Related work',
         moreServices: 'Other services',
         relatedService: 'Service',
         markdown: 'This page as Markdown',
-        back: 'Back to the overview',
+        back: 'Home',
         updated: 'Last updated',
         notFound: { title: 'This page does not exist.', text: 'The address may be old or mistyped.', home: 'Home', cv: 'CV', md: 'The site as Markdown' },
     },
     de: {
-        nav: { work: 'Leistungen', brief: 'Anfrage', cv: 'Lebenslauf', projects: 'Projekte', experience: 'Werdegang' },
+        nav: { work: 'Projekte', services: 'Leistungen', about: 'Über mich', cv: 'Lebenslauf', menu: 'Menü', pages: 'Seiten' },
         sendBrief: 'Projekt anfragen',
+        bookCall: 'Gespräch buchen',
+        bookShort: 'Buchen',
         switchLabel: 'EN: switch to English',
         switchText: 'EN',
         theme: { toDark: 'Zum dunklen Design wechseln', toLight: 'Zum hellen Design wechseln' },
@@ -75,13 +83,13 @@ export const T = {
         workKicker: 'Fallstudie',
         facts: { client: 'Kunde', role: 'Rolle', period: 'Zeitraum', team: 'Team', stack: 'Stack', result: 'Ergebnis' },
         similar: 'Ein ähnliches Vorhaben?',
-        similarText: `Schicken Sie eine kurze Anfrage und Sie bekommen eine E-Mail zurück: Passung, grober Umfang, Schätzung und frühester Start. ${RATE.from} bis ${RATE.to} EUR pro Stunde, je nach Umfang.`,
+        similarText: `Buchen Sie ein kurzes Gespräch oder schicken Sie eine Anfrage. Auf die Anfrage bekommen Sie eine E-Mail zurück: Passung, grober Umfang, Schätzung und frühester Start. ${RATE.from} bis ${RATE.to} EUR pro Stunde, je nach Umfang.`,
         proof: 'Belege',
         related: 'Passende Projekte',
         moreServices: 'Weitere Leistungen',
         relatedService: 'Leistung',
         markdown: 'Diese Seite als Markdown',
-        back: 'Zurück zur Übersicht',
+        back: 'Startseite',
         updated: 'Stand',
         notFound: { title: 'Diese Seite gibt es nicht.', text: 'Die Adresse ist vermutlich veraltet oder vertippt.', home: 'Startseite', cv: 'Lebenslauf', md: 'Die Seite als Markdown' },
     },

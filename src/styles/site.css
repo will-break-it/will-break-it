@@ -300,6 +300,34 @@ h2 { text-wrap: balance; }
 }
 .icon-btn:hover { color: var(--ink); background: var(--surface); }
 .icon-btn svg { width: 18px; height: 18px; }
+/* The page links on a narrow screen: a menu that opens without a script. */
+/* The list hangs from the header, not from the button, so it never leaves the screen. */
+.nav-menu { display: none; }
+.nav-menu summary { list-style: none; }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu[open] summary { color: var(--ink); background: var(--surface); }
+.nav-menu-list {
+    position: absolute;
+    top: calc(100% + var(--s-2));
+    right: var(--gutter);
+    z-index: 60;
+    display: grid;
+    min-width: 13rem;
+    padding: var(--s-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--pop);
+    box-shadow: var(--pop-shadow);
+}
+.nav-menu-list a {
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+.nav-menu-list a:hover, .nav-menu-list a[aria-current] { background: var(--surface); text-decoration: none; }
+
 /* Light or dark. Shows the palette a click leads to: a moon by day, a sun by night. */
 .theme-toggle { padding: 0; }
 .theme-toggle[hidden] { display: none; }
@@ -349,36 +377,6 @@ h2 { text-wrap: balance; }
     padding: 0 var(--gutter) var(--s-8);
 }
 
-/* --- identity ----------------------------------------------------- */
-.hero-id {
-    display: flex;
-    align-items: center;
-    gap: var(--s-4);
-}
-
-.profile-image {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--border);
-    flex: none;
-}
-
-.hero-name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--ink);
-}
-
-.hero-role {
-    margin-top: var(--s-1);
-    font-size: 0.9rem;
-    color: var(--muted);
-}
-
-
 /* Plain-word jump links: underlined, so they read as links without a pointer too. */
 .jump-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
 .jump-link {
@@ -395,20 +393,6 @@ h2 { text-wrap: balance; }
 }
 .jump-link:hover,
 .jump-link:focus-visible { color: var(--brand-strong); text-decoration-color: currentColor; }
-
-.social-links { display: flex; gap: var(--s-1); margin-right: calc(-1 * var(--s-2)); }
-.social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    color: var(--text);
-    transition: background 0.2s ease;
-}
-.social-link:hover { background: var(--hover); }
-.social-link svg { width: 22px; height: 22px; }
 
 .now-label {
     display: inline-flex;
@@ -433,11 +417,6 @@ h2 { text-wrap: balance; }
 @keyframes now-pulse {
     0% { box-shadow: 0 0 0 0 var(--brand-line); }
     100% { box-shadow: 0 0 0 8px transparent; }
-}
-
-.now-push {
-    font-size: 0.7rem;
-    color: var(--faint);
 }
 
 /* --- sections ----------------------------------------------------- */
@@ -818,12 +797,12 @@ h3.project-title-link::after { content: none; }
 /* --- small screens ------------------------------------------------ */
 @media (max-width: 940px) {
     .site-nav { display: none; }
+    .nav-menu { display: block; }
 }
 
 @media (max-width: 640px) {
     :root { --header-h: 56px; }
     .header-controls { gap: 0; }
-    .btn-label-long { display: none; }
     .timeline::before { left: 6px; }
     .company { padding-left: 28px; }
     .company::before, .company.present::after { left: 1px; }
@@ -893,23 +872,18 @@ h3.project-title-link::after { content: none; }
     .lang-toggle { padding: 0 0.4rem; }
     .lang-globe { display: none; }
 }
-/* On phones the CV button gives way to the theme switch; the page offers the CV right below. */
-@media (max-width: 400px) {
-    .site-header #cv-download { display: none; }
+/* Small phones: the button says it in one word, and the headline steps down a size. */
+.btn-short { display: none; }
+@media (max-width: 380px) {
+    .site-header .btn-full { display: none; }
+    .site-header .btn-short { display: inline; }
+    .lead .lead-title { font-size: 1.85rem; }
 }
-/* The smallest phones, where the German button label is long: tighten everything a little. */
 @media (max-width: 352px) {
     .site-header { gap: var(--s-2); }
     .site-header .btn { padding: 0 0.55rem; font-size: 0.85rem; }
     .site-header .icon-btn { min-width: 32px; }
 }
-/* German labels are longer (Header.astro marks the header): on a phone and
-   between the phone layout and a wide window there is no room for the CV
-   button, which the first screen offers anyway. */
-@media (min-width: 941px) and (max-width: 1100px), (max-width: 440px) {
-    .site-header.long-labels #cv-download { display: none; }
-}
-
 /* --- figures: big numbers, no boxes, each one a filter ----------- */
 .figures {
     display: grid;
@@ -1043,8 +1017,8 @@ h3.project-title-link::after { content: none; }
 }
 
 /* --- contract page: lead, lanes, brief, CV ------------------------ */
-/* The first screen answers a hiring question in one look: who, what,
-   on which terms, where the CV is and how to send a brief. */
+/* The first screen is one statement, centred: who, what he stands for and
+   one button. Terms, CV and the brief sit on their own pages. */
 .lead {
     border-bottom: 1px solid var(--border);
     background:
@@ -1057,39 +1031,48 @@ h3.project-title-link::after { content: none; }
 .lead-inner {
     max-width: var(--page-w);
     margin: 0 auto;
-    padding: var(--s-7) var(--gutter);
+    padding: calc(var(--s-8) + var(--s-4)) var(--gutter);
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--s-7) var(--s-8);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
-.lead-main { flex: 1.5 1 440px; min-width: 0; }
+.lead-portrait {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border);
+}
+.lead-name { margin-top: var(--s-4); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 
 .lead-sig { font-weight: 500; color: var(--muted); }
 
 .lead-title {
-    margin-top: var(--s-6);
-    max-width: 17ch;
-    font-size: clamp(2.2rem, 1.2rem + 3.4vw, 3.75rem);
+    margin-top: var(--s-5);
+    font-size: clamp(2.3rem, 1.1rem + 4.2vw, 4.4rem);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.04;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
     text-wrap: balance;
 }
 .lead-title em { font-style: normal; color: var(--brand); }
 
 .lead-sub {
     margin-top: var(--s-5);
-    max-width: 52ch;
+    max-width: 58ch;
     font-size: 1.15rem;
     color: var(--muted);
+    text-wrap: pretty;
 }
 
 .lead-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: var(--s-3);
     margin-top: var(--s-6);
 }
@@ -1117,44 +1100,100 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--s-2) var(--s-4);
+    justify-content: center;
+    gap: var(--s-2) var(--s-3);
     margin-top: var(--s-6);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
+    color: var(--muted);
 }
-.lead-now-list { display: inline-flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
-.lead-now-list a { font-weight: 600; }
+.lead-now-text a { font-weight: 600; }
 
-/* Terms: the block a headhunter or an agent is scanning for. Flat,
-   under one strong rule, like the lanes below. No box. */
-.terms {
-    flex: 1 1 340px;
-    min-width: 0;
+/* --- home: problems solved ---------------------------------------- */
+/* One row per problem: the question a client arrives with on the left, the
+   project that answered it on the right. Flat, under one strong rule. */
+.problems { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+.problems li { border-bottom: 1px solid var(--border); }
+.problems li > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 24px;
+    gap: var(--s-2) var(--s-7);
+    align-items: center;
+    padding: var(--s-5) 0;
+    color: inherit;
+}
+.problems li > a:hover { text-decoration: none; }
+.problem-q {
+    font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+    text-wrap: balance;
+    transition: color 0.2s ease;
+}
+.problems li > a:hover .problem-q { color: var(--brand-strong); }
+.problem-proof { font-size: 0.95rem; color: var(--muted); text-wrap: pretty; }
+.problem-proof strong { color: var(--ink); }
+.problems svg { width: 20px; height: 20px; color: var(--faint); transition: transform 0.2s ease, color 0.2s ease; }
+.problems li > a:hover svg { color: var(--brand-strong); transform: translateX(3px); }
+.problem-else .problem-q { font-weight: 600; color: var(--muted); }
+.problems-more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); font-size: 0.95rem; }
+
+/* --- home: three ways to start ------------------------------------- */
+.ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-7);
+}
+.ways-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 54rem; margin-top: var(--s-7); }
+.way {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
     padding-top: var(--s-4);
     border-top: 2px solid var(--ink);
 }
-
-.terms-list > div {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: var(--s-4);
-    padding: var(--s-3) 0;
-    border-bottom: 1px solid var(--border);
-}
-.terms-list dt { font-size: 0.88rem; color: var(--muted); padding-top: 1px; }
-.terms-list dd { font-weight: 600; color: var(--ink); }
-
-.terms-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-2) var(--s-4);
-    padding-top: var(--s-2);
-    font-size: 0.85rem;
+.way h2, .way h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; }
+.way p { color: var(--muted); text-wrap: pretty; }
+.way .way-meta { font-size: 0.88rem; font-weight: 600; color: var(--brand-strong); }
+.way .way-action { margin-top: auto; padding-top: var(--s-2); }
+.ways-terms {
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
     color: var(--muted);
 }
-.terms-foot .social-links { margin-right: calc(-1 * var(--s-3)); }
 
+@media (max-width: 860px) {
+    .ways, .ways-two { grid-template-columns: minmax(0, 1fr); }
+    .problems li > a { grid-template-columns: minmax(0, 1fr) 24px; }
+    .problem-proof { grid-column: 1; grid-row: 2; }
+    .problems svg { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* --- about and brief pages ----------------------------------------- */
+.about-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-5) var(--s-7); max-width: none; }
+.about-head > div { flex: 1 1 28rem; min-width: 0; max-width: 54rem; }
+.about-portrait {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border);
+}
+.brief-page > .article-crumb { padding-top: var(--s-7); }
+.brief-page > section { padding-top: var(--s-5); }
+.section-head h1 {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+.section-head h1 + p { margin-top: var(--s-3); }
+.overview-end .article-cta { margin-top: var(--s-8); }
 /* Lanes: flat columns under a rule, no boxes. */
 .lanes {
     display: grid;
@@ -1174,7 +1213,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     padding-top: var(--s-4);
     border-top: 2px solid var(--ink);
 }
-.lane h3 { font-size: 1.2rem; font-weight: 700; }
+.lane h2 { font-size: 1.2rem; font-weight: 700; }
 .lane-what { color: var(--muted); }
 .lane-proof { font-size: 0.95rem; }
 .lane-proof strong { color: var(--ink); }
@@ -1519,20 +1558,15 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .cv-lang a:hover { text-decoration: none; border-top-color: var(--brand); }
 .cv-lang a:hover strong { color: var(--brand-strong); }
 
+.foot-links { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-bottom: var(--s-3); font-size: 0.88rem; }
+.foot-links a { font-weight: 600; color: var(--text); }
 .agents-row { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-2); }
 .agents-row strong { color: var(--text); }
-.site-foot > p:first-child { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.site-foot > p:first-of-type { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
 .pair-list li { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
 
 @media (max-width: 640px) {
     .lead-inner { padding-top: var(--s-6); padding-bottom: var(--s-6); }
-    .terms-list > div { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-3); }
-    /* One label column for all rows, as wide as the longest label needs:
-       the German "Zusammenarbeit" does not fit the fixed width. */
-    @supports (grid-template-columns: subgrid) {
-        .terms-list { display: grid; grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr); column-gap: var(--s-3); }
-        .terms-list > div { grid-column: 1 / -1; grid-template-columns: subgrid; }
-    }
     .lead-actions .btn-lg { flex: 1 1 auto; justify-content: center; }
     .lead-more { margin-left: 0; }
 }
@@ -1540,8 +1574,8 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 /* --- print: a plain CV -------------------------------------------- */
 /* --- links added with the subpages -------------------------------- */
 a.icon-btn:hover { text-decoration: none; }
-.lane h3 a { color: inherit; }
-.lane h3 a:hover { color: var(--brand-strong); text-decoration: none; }
+.lane h2 a { color: inherit; }
+.lane h2 a:hover { color: var(--brand-strong); text-decoration: none; }
 .case-links { margin-top: var(--s-3); padding-top: 0; border-top: none; }
 .case-links a { font-weight: 600; }
 
@@ -1828,11 +1862,10 @@ a.icon-btn:hover { text-decoration: none; }
         --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --border: #ddd; --border-strong: #ccc;
         --ink: #000; --text: #222; --muted: #444; --faint: #666; --brand: #0d9488; --brand-strong: #0d9488;
     }
-    .site-header, .lead-actions, .lead-now, .terms-foot, .article-actions, .article-crumb, #brief, #now, .project-logo, .job-toggle, .role-links, .company-ships { display: none !important; }
+    .site-header, .lead-actions, .lead-now, .article-actions, .article-crumb, .site-foot .foot-links, #brief, #now, .project-logo, .job-toggle, .role-links, .company-ships { display: none !important; }
     .page { display: block; }
     .lead { border: none; background: none; }
     .lead-inner { padding: 0 0 1rem; }
-    .terms { border-top: none; padding: 0; }
     .content { padding: 0; max-width: none; }
     .job-content { grid-template-rows: 1fr !important; visibility: visible !important; }
     .job, .project-card, .education-item, .tech-category { box-shadow: none; break-inside: avoid; }

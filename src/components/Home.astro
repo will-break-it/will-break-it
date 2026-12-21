@@ -1,38 +1,33 @@
 ---
-// The home page. Its sections are HTML partials that hold both languages
-// side by side; localize() keeps one of them for this page.
+// The home page: who Willi is, problems he has solved, what clients say and how
+// to start. Its sections are HTML partials that hold both languages side by
+// side; localize() keeps one of them for this page. Career, technologies, CV,
+// projects and the brief form live on their own pages (About, Work, Brief).
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
-import { type Lang, HOME, ORIGIN, home, T } from '../lib/site';
+import { type Lang, HOME, ORIGIN, home } from '../lib/site';
 import { localize } from '../lib/localize';
 import graph from '../data/jsonld.json';
 import hire from '../../public/hire.json';
 import { entries } from '../lib/content';
 
 import lead from '../partials/home/lead.html?raw';
-import work from '../partials/home/work.html?raw';
+import problems from '../partials/home/problems.html?raw';
 import reviews from '../partials/home/reviews.html?raw';
-import brief from '../partials/home/brief.html?raw';
-import cv from '../partials/home/cv.html?raw';
-import now from '../partials/home/now.html?raw';
-import projects from '../partials/home/projects.html?raw';
-import experience from '../partials/home/experience.html?raw';
-import technologies from '../partials/home/technologies.html?raw';
-import publications from '../partials/home/publications.html?raw';
+import start from '../partials/home/start.html?raw';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const meta = HOME[lang];
 const paths = { en: home('en'), de: home('de') };
 
+// The German names of the sections the structured data lists.
 const SECTION_NAMES: Record<Lang, Record<string, string>> = {
     en: {},
     de: {
-        ...T.de.nav,
-        brief: T.de.sendBrief,
+        work: 'Gelöste Probleme',
         reviews: 'Was Kunden sagen',
-        technologies: 'Womit ich gearbeitet habe',
-        publications: 'Veröffentlichte Spezifikationen',
+        start: 'Drei Wege zum Start',
     },
 };
 
@@ -57,18 +52,7 @@ for (const node of jsonld['@graph']) {
         }
     }
 }
-// "{{since:2021-11:en}}" in a partial becomes the time since that month, worked out
-// at build time, so a running engagement never shows a stale length.
-function since(html: string) {
-    return html.replace(/\{\{since:(\d{4})-(\d{2}):(en|de)\}\}/g, (_, year, month, language) => {
-        const now = new Date();
-        const months = (now.getUTCFullYear() - Number(year)) * 12 + now.getUTCMonth() + 1 - Number(month);
-        const y = Math.floor(months / 12), m = months % 12;
-        if (language === 'de') return [y && `${y} ${y === 1 ? 'Jahr' : 'Jahre'}`, m && `${m} ${m === 1 ? 'Monat' : 'Monate'}`].filter(Boolean).join(', ');
-        return [y && `${y} ${y === 1 ? 'yr' : 'yrs'}`, m && `${m} mo`].filter(Boolean).join(' ');
-    });
-}
-const sections = [work, reviews, brief, cv, now, projects, since(experience), technologies, publications];
+const sections = [problems, reviews, start];
 ---
 <Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths} jsonld={jsonld} markdownPath="/llms.txt" onHome>
     <Fragment slot="head">
@@ -86,6 +70,6 @@ const sections = [work, reviews, brief, cv, now, projects, since(experience), te
             <Footer lang={lang} />
         </div>
     </main>
-    <script is:inline src="/js/home.js"></script>
-    <script is:inline src="/js/brief.js"></script>
+    {/* Old links into the long home page (#brief, #cv, #experience …) go to the page that holds the section now. */}
+    <script is:inline src="/js/moved.js"></script>
 </Base>

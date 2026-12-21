@@ -97,7 +97,7 @@ const image = abs(card.image);
 </head>
 <body>
     <Fragment set:html={sprite} />
-    <Header lang={lang} altPath={paths[altLang]} onHome={onHome} />
+    <Header lang={lang} altPath={paths[altLang]} path={path} onHome={onHome} />
     <slot />
     {/* The light/dark switch. The device decides until the visitor clicks; choosing
         what the device asks for anyway hands the decision back to the device. */}

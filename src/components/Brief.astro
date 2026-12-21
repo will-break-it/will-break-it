@@ -1,0 +1,61 @@
+---
+// /brief/: the written enquiry, for people who would rather write than call.
+// The form itself is the partial that used to be a section of the home page;
+// here its heading is the page's own.
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { type Lang, T, ORIGIN, PERSON_ID, PAGES, abs, home } from '../lib/site';
+import { localize } from '../lib/localize';
+import brief from '../partials/brief/brief.html?raw';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const de = lang === 'de';
+const paths = PAGES.brief;
+
+const TEXT = {
+    en: {
+        title: 'Send a project brief – Willi Wolff',
+        description: 'Describe your software project in a few fields and get one email back from Willi Wolff with fit, a rough scope, an estimate and the earliest start.',
+    },
+    de: {
+        title: 'Projekt anfragen – Willi Wolff, Software Engineer',
+        description: 'Schildern Sie Ihr Softwareprojekt in wenigen Feldern. Willi Wolff antwortet mit einer E-Mail: Passung, grober Umfang, Schätzung und frühester Start.',
+    },
+} as const;
+const text = TEXT[lang];
+
+// On this page the form's heading is the main heading.
+const form = localize(brief, lang).replace(/<h2 id="brief-title">([\s\S]*?)<\/h2>/, '<h1 id="brief-title">$1</h1>');
+if (!form.includes('<h1 id="brief-title">')) throw new Error('The brief partial has lost its heading');
+
+const page = abs(paths[lang]);
+const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Person', '@id': PERSON_ID, name: 'Willi Wolff', url: `${ORIGIN}/` },
+        { '@type': 'ContactPage', '@id': `${page}#page`, url: page, name: text.title, description: text.description, inLanguage: lang, about: { '@id': PERSON_ID } },
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Willi Wolff', item: abs(home(lang)) },
+                { '@type': 'ListItem', position: 2, name: t.sendBrief, item: page },
+            ],
+        },
+    ],
+};
+---
+<Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld}>
+    <main class="page" id="top">
+        <div class="content brief-page">
+            <nav class="article-crumb" aria-label={de ? 'Pfad' : 'Breadcrumb'}>
+                <a href={home(lang)}>{t.back}</a>
+                <span><a href={PAGES.book[lang]}>{t.bookCall}</a></span>
+            </nav>
+            <Fragment set:html={form} />
+            <Footer lang={lang} />
+        </div>
+    </main>
+    <script is:inline src="/js/brief.js"></script>
+</Base>
