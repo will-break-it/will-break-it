@@ -5,6 +5,8 @@ import hire from '../../public/hire.json';
 export type Lang = 'en' | 'de';
 export const LANGS: Lang[] = ['en', 'de'];
 export const ORIGIN = 'https://williwolff.com';
+/** Self-hosted Umami (team "Willi Wolff"); the host is also named in public/_headers. */
+export const STATS = { origin: 'https://stats.williwolff.com', websiteId: '20e3f978-8c25-4819-838e-7ec3ed807c1c' } as const;
 export const EMAIL = 'contact@williwolff.com';
 export const PERSON_ID = `${ORIGIN}/#willi`;
 export const RATE = hire.rate as { from: number; to: number; currency: string };

@@ -1016,7 +1016,8 @@ test('the content policy names every script written into a page', async () => {
     const policy = headers.match(/Content-Security-Policy: (.*)/)[1];
     for (const path of pages) {
         for (const [, attributes, body] of file(path).matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
-            if (/\bsrc=/.test(attributes)) { assert.match(attributes, /src="\/js\//, path + ' loads a script from elsewhere'); continue; }
+            // Scripts come from the site itself, or the one statistics script from the self-hosted Umami.
+            if (/\bsrc=/.test(attributes)) { assert.match(attributes, /src="(\/js\/|https:\/\/stats\.williwolff\.com\/script\.js")/, path + ' loads a script from elsewhere'); continue; }
             if (/application\/ld\+json/.test(attributes)) continue;
             const hash = "'sha256-" + createHash('sha256').update(body).digest('base64') + "'";
             assert.ok(policy.includes(hash), path + ' has an inline script the policy does not name: ' + hash);
@@ -1188,5 +1189,55 @@ test('the structured data is well formed: references resolve, dates parse, prope
         }
         if (node['@type'] === 'TechArticle') assert.ok(node.headline, `${path}: ${node.name} needs a headline`);
         if (node['@type'] === 'BreadcrumbList') node.itemListElement.forEach((item, index) => assert.equal(item.position, index + 1, path));
+    }
+});
+
+test('structured data uses well-formed values on every page', () => {
+    const DATE = /^\d{4}-\d{2}-\d{2}$/;
+    const DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
+    const URLISH = /(^url$|Url$|^sameAs$|^image$|^logo$|^@id$|^item$|^urlTemplate$|^target$|^contentUrl$)/;
+    const check = (node, path, trail) => {
+        if (Array.isArray(node)) return node.forEach((n, i) => check(n, path, trail + '[' + i + ']'));
+        if (!node || typeof node !== 'object') return;
+        if (Object.keys(node).some(k => !k.startsWith('@')) && !('@type' in node) && !('@id' in node && Object.keys(node).length === 1)) assert.fail(path + ' ' + trail + ' has no @type');
+        for (const [key, value] of Object.entries(node)) {
+            const where = path + ' ' + trail + '.' + key;
+            if (value === '' || value === null) assert.fail(where + ' is empty');
+            if (typeof value === 'object') { check(value, path, trail + '.' + key); continue; }
+            const v = String(value);
+            if (/^(date|datePublished|dateModified|dateCreated|uploadDate|validFrom|validThrough|startDate|endDate|foundingDate)$/.test(key)) assert.match(v, /T/.test(v) ? DATETIME : DATE, where + ' is not ISO 8601 (with time zone)');
+            if (/[cC]urrency$/.test(key)) assert.match(v, /^[A-Z]{3}$/, where + ' is not an ISO 4217 code');
+            if (/^(price|minPrice|maxPrice)$/.test(key)) assert.match(v, /^\d+(\.\d+)?$/, where + ' is not a plain number');
+            if (/^(availability|itemCondition|eventStatus|eventAttendanceMode|businessFunction|dayOfWeek)$/.test(key)) assert.match(v, /^https:\/\/schema\.org\/[A-Z]\w+$/, where + ' is not a schema.org enumeration URL');
+            if (key === 'inLanguage') assert.match(v, /^(en|de)(-[A-Z]{2})?$/, where + ' is not a language tag');
+            if (key === 'addressCountry') assert.match(v, /^[A-Z]{2}$/, where + ' is not an ISO 3166 country code');
+            if (key === 'unitCode') assert.match(v, /^[A-Z0-9]{3}$/, where + ' is not a UN/CEFACT unit code');
+            if (key === 'telephone') assert.match(v, /^\+[1-9]\d{6,14}$/, where + ' is not E.164');
+            if (URLISH.test(key) && !v.startsWith('#')) assert.match(v, /^https:\/\/[^\s]+$/, where + ' is not an absolute https URL');
+            if (key === '@context') assert.equal(v, 'https://schema.org', where);
+        }
+    };
+    let blocks = 0;
+    for (const path of pages) {
+        for (const [, body] of file(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+            blocks++;
+            check(JSON.parse(body), path, '');
+        }
+    }
+    assert.ok(blocks >= pages.length - 5, 'most pages carry structured data');
+});
+
+test('statistics: Umami on every page, without query strings, and booking events carry nothing the visitor typed', () => {
+    for (const path of pages) {
+        const tag = file(path).match(/<script[^>]*stats\.williwolff\.com\/script\.js[^>]*>/);
+        assert.ok(tag, path + ' has no Umami script');
+        for (const attr of ['data-website-id="', 'data-exclude-search="true"', 'data-exclude-hash="true"', 'data-domains="williwolff.com"']) assert.ok(tag[0].includes(attr), path + ' Umami tag lacks ' + attr);
+        assert.match(file(path), /<script defer src="\/js\/track\.js"><\/script>/, path + ' lacks js/track.js');
+    }
+    for (const name of ['book.js', 'brief.js', 'track.js']) {
+        const source = readFileSync(join(root, 'public', 'js', name), 'utf8');
+        for (const line of source.split('\n').filter(l => /track\(|wwTrack\(/.test(l))) {
+            assert.doesNotMatch(line, /email|bk-name|bk-topic|summary|\.value/, name + ' sends visitor input to statistics: ' + line.trim());
+        }
     }
 });

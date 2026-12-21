@@ -2,14 +2,16 @@
 # no page asks for camera, microphone or location. The content policy allows
 # what the site itself serves, the two small scripts written into every page
 # (named by their hashes: a test fails when a script changes without its hash),
-# and Cloudflare's own additions: the Web Analytics beacon and the email
-# decoder under /cdn-cgi/. Images may come from other sites over HTTPS because
-# two project logos still do.
+# the self-hosted Umami statistics at stats.williwolff.com, and Cloudflare's own
+# additions: the Web Analytics beacon and the email decoder under /cdn-cgi/.
+# Images may come from other sites over HTTPS because two project logos still do.
+# Cloudflare Pages adds X-Content-Type-Options: nosniff and
+# Referrer-Policy: strict-origin-when-cross-origin itself.
 /*
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-dJ57mwGyuFUGdLgP/7KFgguqShZ/2KGhwr+AT7d/ZN0=' 'sha256-8+jS8+15txhlkVVKYdfo+0QLtculjEfyNnb8WXchS00=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-dJ57mwGyuFUGdLgP/7KFgguqShZ/2KGhwr+AT7d/ZN0=' 'sha256-8+jS8+15txhlkVVKYdfo+0QLtculjEfyNnb8WXchS00=' https://static.cloudflareinsights.com https://stats.williwolff.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://stats.williwolff.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
 
 # Astro fingerprints everything it bundles, so those files never change.
 /_astro/*
