@@ -1,10 +1,11 @@
 ---
 slug: enterprise-software-geschaeftskritisch
 title: "Enterprise-Software für geschäftskritische Systeme"
-description: "Freelance Engineer und Architekt in Berlin für Enterprise-Systeme, die nicht ausfallen dürfen: Legacy-Migration, Umbau und verifizierte Software."
+seoTitle: "Freelancer: Mainframe-Ablösung & Legacy-Migration"
+description: "Freiberuflicher Architekt in Berlin für Mainframe-Ablösung, Legacy-Migration und den Umbau laufender Systeme, bei denen jeder Ausfall teuer ist."
 lead: "Für Systeme, von denen ein Unternehmen jeden Tag abhängt: Kernsysteme von Versicherern und Pensionsfonds, ein Wallet-Backend in Produktion, Software, die Fahrzeuge auf der Straße aktualisiert. Ich baue, migriere und modernisiere sie, mit dem Nachweis, dass sie weiterhin tun, was sie taten."
 order: 3
-updated: 2026-11-21
+updated: 2026-12-22
 brief: backend_architecture
 related: [deloitte, lace]
 facts:

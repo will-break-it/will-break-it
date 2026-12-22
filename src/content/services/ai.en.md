@@ -1,10 +1,11 @@
 ---
 slug: ai-agents-automation
 title: "AI agents and automation, built to be checked"
+seoTitle: "Freelance AI Agent & LLM Developer, Berlin"
 description: "Freelance engineer in Berlin for LLM pipelines that read documents and email, extract data and draft records, with human review before anything is saved."
 lead: "I build pipelines on large language models that read documents and email, extract what matters and draft the record. A person approves before anything is written to a system you rely on."
 order: 1
-updated: 2026-11-20
+updated: 2026-12-22
 brief: ai_automation
 related: [deal-sourcing]
 facts:

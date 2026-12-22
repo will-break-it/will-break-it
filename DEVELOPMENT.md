@@ -37,6 +37,9 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 
 1. Add `src/content/work/<key>.en.md` and `<key>.de.md` (or under `services/`) with the same
    front matter as an existing file. `slug` sets the URL and may differ per language.
+   `title` is the heading on the page; `seoTitle` is the title in search results, in the words
+   a client would type. `published` is the day a case study went online and stays as it is
+   when `updated` changes.
 2. Link to it from other content as `@work/<key>` or `@service/<key>`; the build turns that
    into the right URL for each language.
 3. `npm run previews` draws the page's link preview image.

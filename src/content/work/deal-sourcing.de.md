@@ -1,10 +1,12 @@
 ---
 slug: ki-deal-sourcing
 title: "Deal-Teaser aus dem Postfach ins CRM"
+seoTitle: "KI im Deal-Sourcing: PDF-Teaser nach HubSpot"
 description: "Fallstudie: eine LLM-Pipeline für ein M&A-Haus, die Deal-Teaser aus E-Mails liest, Kennzahlen aus PDFs extrahiert und HubSpot-Leads zur Prüfung anlegt."
 lead: "Ein M&A-Haus erhält Deal-Teaser von M&A-Beratern per E-Mail. Eine Pipeline liest sie jetzt, extrahiert die Kennzahlen und bereitet den Lead in HubSpot vor. Das Team prüft, bevor etwas gespeichert wird."
 order: 1
-updated: 2026-11-20
+published: 2026-11-21
+updated: 2026-12-22
 brief: ai_automation
 related: [ai]
 facts:

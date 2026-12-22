@@ -1,10 +1,11 @@
 ---
 slug: enterprise-mission-critical-software
 title: "Enterprise software for mission-critical systems"
-description: "Freelance engineer and architect in Berlin for enterprise systems that must not fail: legacy migrations, re-architecture and verified software."
+seoTitle: "Freelance Architect: Legacy & Mainframe Migration"
+description: "Freelance architect in Berlin for mainframe and legacy migration, re-architecture of running systems and verified software, where an outage is expensive."
 lead: "For systems a business depends on every day: core insurance and pension platforms, a wallet backend in production, software that updates vehicles on the road. I build, migrate and re-architect them, with proof that they still do what they did."
 order: 3
-updated: 2026-11-21
+updated: 2026-12-22
 brief: backend_architecture
 related: [deloitte, lace]
 facts:

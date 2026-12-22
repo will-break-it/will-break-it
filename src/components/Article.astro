@@ -39,7 +39,7 @@ const main = isWork
         inLanguage: lang,
         // Google's Rich Results Test wants a full datetime with a time zone here, as for ProfilePage.
         dateModified: `${entry.updated}T00:00:00Z`,
-        datePublished: `${entry.updated}T00:00:00Z`,
+        datePublished: `${entry.published}T00:00:00Z`,
         author: { '@id': PERSON_ID },
         publisher: { '@id': PERSON_ID },
         mainEntityOfPage: page,
@@ -81,11 +81,11 @@ const jsonld = {
     ],
 };
 // Search results cut a title at about 65 characters, so a long one drops the name.
-const withName = `${entry.title} – Willi Wolff`;
-const pageTitle = withName.length <= 65 ? withName : entry.title;
+const withName = `${entry.seoTitle} – Willi Wolff`;
+const pageTitle = withName.length <= 65 ? withName : entry.seoTitle;
 const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base lang={lang} title={pageTitle} description={entry.description} path={entry.path} paths={paths} jsonld={jsonld} ogType={isWork ? 'article' : 'website'} card={card} updated={entry.updated} markdownPath={entry.markdownPath}>
+<Base lang={lang} title={pageTitle} description={entry.description} path={entry.path} paths={paths} jsonld={jsonld} ogType={isWork ? 'article' : 'website'} card={card} published={entry.published} updated={entry.updated} markdownPath={entry.markdownPath}>
     <main class="page" id="top">
         <div class="content">
             <article class="article">
@@ -96,6 +96,8 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
                 <header class="article-head">
                     <h1>{entry.title}</h1>
                     <p class="article-lead">{entry.lead}</p>
+                    {/* Most visitors land here from a search, so the page says who is writing. */}
+                    <p class="article-by"><a href={PAGES.about[lang]}>Willi Wolff</a>, {t.byline}</p>
                     <div class="article-actions">
                         <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
                         <a class="btn btn-lg" href={briefHref}>{t.sendBrief}</a>

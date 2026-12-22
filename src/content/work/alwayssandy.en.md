@@ -4,7 +4,8 @@ title: "AlwaysSandy: one codebase for web, iOS and Android"
 description: "Case study: AlwaysSandy, a social network for beach volleyball players and coaches with over 170,000 player profiles, built as one React Native codebase."
 lead: "AlwaysSandy is my own product: a social network where beach volleyball players find coaches, sessions and each other. It runs on web, iOS and Android from one React Native codebase and holds over 170,000 player profiles."
 order: 5
-updated: 2026-11-20
+published: 2026-11-21
+updated: 2026-11-21
 brief: web_mobile
 related: [product]
 facts:

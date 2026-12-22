@@ -1,10 +1,11 @@
 ---
 slug: distributed-systems-blockchain
 title: "Distributed systems and blockchain engineering"
+seoTitle: "Freelance Blockchain & Distributed Systems Engineer"
 description: "Freelance architect in Berlin for protocol design, event-driven backends and chain indexing. Five years on Cardano at IOG, from wallets to consensus research."
 lead: "Protocol design, event-driven backends and chain indexing. Five years on Cardano at IOG, from wallet infrastructure to consensus research, and enterprise migrations before that."
 order: 2
-updated: 2026-11-20
+updated: 2026-12-22
 brief: blockchain_distributed
 related: [lace, leios, deloitte]
 facts:
