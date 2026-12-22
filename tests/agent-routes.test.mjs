@@ -1276,6 +1276,13 @@ test('the home intro: final headline in the HTML, script only on the home pages,
     assert.match(css, /\.intro:not\(\.intro-run\)[^{]*\{\s*animation: intro-failsafe/, 'the first screen has no fallback if js/hero.js never runs');
     const js = readFileSync(join(root, 'public/js/hero.js'), 'utf8');
     for (const listener of ['scroll', 'keydown', 'pointerdown']) assert.ok(js.includes("addEventListener('" + listener + "', skip"), 'the intro cannot be skipped by ' + listener);
+    // Only the headline and the grid behind it wait for the intro. Photo, name, role, buttons
+    // and text stand from the start (Will, December 2026), so the first paint says whose page it is.
+    const hidden = css.match(/([^{}]*)\{ opacity: 0; \}\s*\.intro:not\(\.intro-run\)/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.deepEqual(hidden.split(',').map(s => s.trim()), ['.intro .lead-title', '.intro .lead-heat']);
+    for (const [path, role] of [['/', 'Freelance software engineer and architect, Berlin'], ['/de/', 'Freelance-Softwareentwickler &amp; Architekt, Berlin']]) {
+        assert.ok(file(path).includes('<p class="lead-role">' + role + '</p>'), path + ' says the role under the name');
+    }
 });
 
 // From the review of 2026-12-22: visitors and assistants arrive on the inner pages first.
