@@ -31,7 +31,8 @@ export function findKey(dir = join(root, 'public')) {
     return key;
 }
 
-// URL -> sha256 of the built file Pages serves for it.
+// URL -> sha256 of the built file Pages serves for it. The names of styles and scripts
+// change with their content, on every page at once; a page is not new because of that.
 export function hashSitemap(dir = dist) {
     const sitemap = readFileSync(join(dir, 'sitemap.xml'), 'utf8');
     const hashes = {};
@@ -39,7 +40,9 @@ export function hashSitemap(dir = dist) {
         const url = loc.replace(/&amp;/g, '&');
         let file = join(dir, decodeURIComponent(new URL(url).pathname));
         if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-        hashes[url] = createHash('sha256').update(readFileSync(file)).digest('hex');
+        let content = readFileSync(file);
+        if (file.endsWith('.html')) content = content.toString('utf8').replace(/(\/(?:_astro|js)\/)[^"]+/g, '$1');
+        hashes[url] = createHash('sha256').update(content).digest('hex');
     }
     return hashes;
 }

@@ -4,7 +4,8 @@
 
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -1088,6 +1089,15 @@ test('IndexNow: the key file is served and only changed URLs are announced', () 
     const gone = { ...hashes, 'https://williwolff.com/old/': 'y' };
     assert.deepEqual(changedUrls(hashes, edited), ['https://williwolff.com/de/']);
     assert.deepEqual(changedUrls(gone, hashes), ['https://williwolff.com/old/']);
+
+    // A new style or script has a new name on every page. That is no news for a search engine.
+    const dir = mkdtempSync(join(tmpdir(), 'indexnow-'));
+    writeFileSync(join(dir, 'sitemap.xml'), '<loc>https://williwolff.com/</loc>');
+    const hashOf = html => { writeFileSync(join(dir, 'index.html'), html); return hashSitemap(dir)['https://williwolff.com/']; };
+    const page = '<link rel="stylesheet" href="/_astro/Footer.aaa.css"><script src="/js/home.js?v=1"></script><p>Text</p>';
+    assert.equal(hashOf(page.replace('aaa', 'bbb').replace('v=1', 'v=2')), hashOf(page));
+    assert.notEqual(hashOf(page.replace('Text', 'New text')), hashOf(page));
+    rmSync(dir, { recursive: true });
 });
 
 // What others say (December 2026): LinkedIn recommendations and Google reviews Will chose,
