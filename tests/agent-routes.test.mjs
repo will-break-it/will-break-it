@@ -1278,7 +1278,7 @@ test('statistics: Umami on every page, without query strings, and booking events
 });
 
 test('the home intro: final headline in the HTML, script only on the home pages, off for reduced motion and repeat visits', () => {
-    for (const [path, text] of [['/', 'I’ll bring the</span> <em>solution</em>.'], ['/de/', 'Ich bringe die</span> <em>Lösung</em>.']]) {
+    for (const [path, text] of [['/', 'I’ll build the</span> <em>solution</em>.'], ['/de/', 'Ich baue die</span> <em>Lösung</em>.']]) {
         const html = file(path);
         const h1 = html.match(/<h1 class="lead-title"[^>]*>([\s\S]*?)<\/h1>/);
         assert.ok(h1 && h1[1].includes(text), path + ' headline is not the final text');

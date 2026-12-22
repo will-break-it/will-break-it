@@ -25,18 +25,18 @@ const HOME_CARDS: Record<Lang, Card> = {
         lang: 'en',
         kind: 'home',
         kicker: '',
-        title: 'Bring the problem. I’ll bring the *solution*.',
+        title: 'Bring the problem. I’ll build the *solution*.',
         line: 'Freelance software engineer and architect, Berlin',
-        alt: 'Willi Wolff, freelance software engineer and architect in Berlin: Bring the problem. I’ll bring the solution.',
+        alt: 'Willi Wolff, freelance software engineer and architect in Berlin: Bring the problem. I’ll build the solution.',
     },
     de: {
         image: '/social-preview.de.png',
         lang: 'de',
         kind: 'home',
         kicker: '',
-        title: 'Sie bringen das Problem. Ich bringe die *Lösung*.',
+        title: 'Sie bringen das Problem. Ich baue die *Lösung*.',
         line: 'Freiberuflicher Softwareentwickler und Architekt, Berlin',
-        alt: 'Willi Wolff, freiberuflicher Softwareentwickler und Architekt in Berlin: Sie bringen das Problem. Ich bringe die Lösung.',
+        alt: 'Willi Wolff, freiberuflicher Softwareentwickler und Architekt in Berlin: Sie bringen das Problem. Ich baue die Lösung.',
     },
 };
 
