@@ -1,6 +1,6 @@
 // The first screen's intro, once per visit on the home page: "Bring the problem."
 // comes apart into pieces cut from its own letters, which arc round and land as
-// "I'll bring the solution." while the words around it change letter by letter.
+// "I'll build the solution." while the words around it change letter by letter.
 // Then the year of work fills in behind it. Everything else on the first screen
 // stands from the start and does not move.
 //
