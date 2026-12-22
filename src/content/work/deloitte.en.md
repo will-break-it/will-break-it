@@ -17,8 +17,8 @@ facts:
   stack: "Java, Cobol, parser and code generation toolchain, runtime emulation"
   result: "16M lines migrated, 6M EUR licence cost saved per year, two production go-lives"
 proof:
-  - label: "Deloitte systems delivery and modernization"
-    href: "https://www.deloitte.com/global/en/services/consulting/services/systems-delivery-modernization.html"
+  - label: "Deloitte's application modernization platform"
+    href: "https://www.deloitte.com/us/en/services/consulting/services/application-modernization-platform.html"
 ---
 
 ## The problem

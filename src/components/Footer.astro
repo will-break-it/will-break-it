@@ -5,7 +5,7 @@ const { lang, markdownPath } = Astro.props;
 const t = T[lang];
 ---
 <footer class="site-foot">
-    <nav class="foot-links" aria-label={t.nav.pages}>
+    <nav class="foot-links" aria-label={t.nav.footer}>
         <a href={PAGES.work[lang]}>{t.nav.work}</a>
         <a href={PAGES.services[lang]}>{t.nav.services}</a>
         <a href={PAGES.about[lang]}>{t.nav.about}</a>

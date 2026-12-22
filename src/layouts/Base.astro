@@ -106,6 +106,10 @@ const image = abs(card.image);
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>
 <body>
+    <!--email_off-->
+    {/* Cloudflare replaces every address with "[email protected]" and a script that puts it back,
+        so a reader without scripts, and an assistant reading the page, sees no address. The
+        comment above switches that off up to its closing twin at the end of the body. */}
     <Fragment set:html={sprite} />
     <Header lang={lang} altPath={paths[altLang]} path={path} onHome={onHome} />
     <slot />
@@ -137,5 +141,6 @@ const image = abs(card.image);
         show();
     })();
     </script>
+    <!--/email_off-->
 </body>
 </html>
