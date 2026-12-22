@@ -1002,7 +1002,7 @@ test('the home page is short, and everything that left it still has an address',
         // The main button books a call.
         assert.ok(html.includes(`<a href="${to.book}" class="btn btn-primary btn-lg">`), home + ' main button');
         // Links from other sites into the old long page are forwarded to where the section is now.
-        assert.match(html, /<script src="\/js\/moved\.js"><\/script>/, home);
+        assert.match(html, /<script src="\/js\/moved\.js\?v=[^"]*"><\/script>/, home);
         for (const [id, page] of [['cv', to.about], ['experience', to.about], ['technologies', to.about], ['publications', to.about], ['projects', to.work], ['now', to.work], ['brief', to.brief]]) {
             assert.ok(!html.includes(`id="${id}"`), `${home} still has #${id}`);
             assert.ok(file(page).includes(`id="${id}"`), `${page} has no #${id}`);
@@ -1261,13 +1261,27 @@ test('structured data uses well-formed values on every page', () => {
     assert.ok(blocks >= pages.length - 5, 'most pages carry structured data');
 });
 
+// Cloudflare lets browsers keep these files for four hours. Under a fixed address someone who
+// comes back after a release would run the old script on the new page.
+test('every script of the site is loaded under an address made from its content', async () => {
+    const { createHash } = await import('node:crypto');
+    const loaded = new Set();
+    for (const path of pages) {
+        for (const [, name, mark] of file(path).matchAll(/<script[^>]*\bsrc="\/js\/([^"?]*)(?:\?v=([^"]*))?"/g)) {
+            loaded.add(name);
+            assert.equal(mark, createHash('sha256').update(readFileSync(join(dist, 'js', name))).digest('hex').slice(0, 8), path + ' loads ' + name);
+        }
+    }
+    assert.deepEqual([...loaded].sort(), readdirSync(join(dist, 'js')).sort(), 'a script in public/js that no page loads');
+});
+
 test('statistics: Umami on every page, without query strings, and booking events carry nothing the visitor typed', () => {
     for (const path of pages) {
         const tag = file(path).match(/<script[^>]*stats\.williwolff\.com\/script\.js[^>]*>/);
         assert.ok(tag, path + ' has no Umami script');
         for (const attr of ['data-website-id="', 'data-exclude-search="true"', 'data-exclude-hash="true"', 'data-domains="williwolff.com"', 'data-before-send="wwBeforeSend"']) assert.ok(tag[0].includes(attr), path + ' Umami tag lacks ' + attr);
         const html = file(path);
-        assert.ok(html.indexOf('src="/js/track.js"') > -1 && html.indexOf('src="/js/track.js"') < html.indexOf(tag[0]), path + ' loads js/track.js after Umami');
+        assert.ok(html.indexOf('src="/js/track.js') > -1 && html.indexOf('src="/js/track.js') < html.indexOf(tag[0]), path + ' loads js/track.js after Umami');
     }
     for (const name of ['book.js', 'brief.js', 'track.js']) {
         const source = readFileSync(join(root, 'public', 'js', name), 'utf8');
@@ -1282,7 +1296,7 @@ test('the home intro: final headline in the HTML, script only on the home pages,
         const html = file(path);
         const h1 = html.match(/<h1 class="lead-title"[^>]*>([\s\S]*?)<\/h1>/);
         assert.ok(h1 && h1[1].includes(text), path + ' headline is not the final text');
-        assert.ok(html.includes('<script defer src="/js/hero.js"></script>'), path + ' does not load js/hero.js');
+        assert.match(html, /<script defer src="\/js\/hero\.js\?v=/, path + ' does not load js/hero.js');
         const head = html.match(/<script>document\.documentElement\.classList\.add\('js'\)[^<]*<\/script>/);
         assert.ok(head, path + ' lost its head script');
         for (const guard of ["sessionStorage.getItem('intro')", "prefers-reduced-motion: reduce", '!location.hash']) assert.ok(head[0].includes(guard), path + ' intro is not gated by ' + guard);
