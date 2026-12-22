@@ -1135,7 +1135,7 @@ test('the home page names who Will worked for and which clients he served, and h
     assert.match(file('/'), /<strong>Worked for<\/strong> Input Output Global \(IOG\), Deloitte and Mobility Data Lab\./);
     assert.match(file('/'), /<strong>Clients include<\/strong> Walmart, Target and Amazon \(all S&amp;P 500\), US state agencies/);
     assert.match(file('/de/'), /<strong>Gearbeitet für<\/strong> Input Output Global \(IOG\), Deloitte und Mobility Data Lab\./);
-    assert.match(file('/de/'), /<strong>Kunden, darunter<\/strong> Walmart, Target und Amazon \(alle im S&amp;P 500\), US-Behörden/);
+    assert.match(file('/de/'), /<strong>Zu den Kunden gehören<\/strong> Walmart, Target und Amazon \(alle im S&amp;P 500\), US-Behörden/);
     const hire = JSON.parse(file('/hire.json'));
     assert.deepEqual([hire.contact.book.en, hire.contact.book.de], ['https://williwolff.com/book/', 'https://williwolff.com/de/termin/']);
     assert.deepEqual([hire.contact.brief_form.en, hire.contact.brief_form.de], ['https://williwolff.com/brief/', 'https://williwolff.com/de/anfrage/']);
