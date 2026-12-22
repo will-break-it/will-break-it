@@ -12,9 +12,9 @@
 ## How to work with him
 
 - **What:** freelance software engineering and architecture: AI agents and automation,
-  blockchain and distributed systems, enterprise and mission-critical software (legacy
-  migrations, re-architecture), and websites, booking systems and mobile apps. Delivery is scaled with AI agents and
-  every result is reviewed by him before it ships.
+  blockchain and distributed systems, mainframe and legacy modernisation (assessment,
+  migration to Java, replacement in steps), and websites, booking systems and mobile apps.
+  Delivery is scaled with AI agents and every result is reviewed by him before it ships.
 - **Rate:** 75 to 110 EUR per hour, billed as a freelancer on a contract basis. Where a
   project lands in that range depends on scope and length; his quote names the number.
 - **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients include:** Walmart, Target and Amazon (all S&P 500), US state agencies for pensions and healthcare (public sector), and an M&A firm. EU business clients outside Germany are invoiced under the reverse-charge procedure.
@@ -141,7 +141,7 @@ Frameworks: React, React Native, Next.js, Astro, Tailwind CSS, Flutter, Node.js,
 By kind of work:
 - AI agents and automation: TypeScript, Claude API, OpenRouter, MCP, structured outputs, Zod, pgvector, Whisper, Microsoft Graph, HubSpot API.
 - Distributed systems and blockchain: TypeScript, Rust, Haskell, Agda, Cardano, Plutus, CQRS, event sourcing, PostgreSQL, Redis, gRPC, AWS (EC2).
-- Enterprise and mission-critical software: Java, Spring Boot, Vert.x, TypeScript, Node.js, NestJS, PostgreSQL, Redis, Docker, Terraform, AWS.
+- Mainframe and legacy modernisation: Java, Cobol, parsers and code generation, Spring Boot, Vert.x, TypeScript, Node.js, NestJS, PostgreSQL, Redis, Docker, Terraform, AWS.
 - Websites, booking systems and mobile apps: React, React Native, Next.js, TypeScript, JavaScript, Swift, SwiftUI, Kotlin, Jetpack Compose, Flutter, Astro, Tailwind CSS, Supabase, PostgreSQL, Cloudflare Workers.
 
 Focus areas: distributed ledger technology (DLT), Cardano and the eUTxO model, Plutus smart

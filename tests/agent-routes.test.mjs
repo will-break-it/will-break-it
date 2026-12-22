@@ -126,6 +126,24 @@ test('the old ?lang= links land on the page for that language', async () => {
     assert.equal(english.headers.get('location'), 'https://williwolff.com/?utm_source=x');
 });
 
+test('the enterprise page is the mainframe page now, and its old addresses still lead to it', async () => {
+    for (const [from, to] of [
+        ['/services/enterprise-mission-critical-software/', '/services/mainframe-legacy-modernisation/'],
+        ['/services/enterprise-mission-critical-software', '/services/mainframe-legacy-modernisation/'],
+        ['/services/enterprise-mission-critical-software.md', '/services/mainframe-legacy-modernisation.md'],
+        ['/de/leistungen/enterprise-software-geschaeftskritisch/', '/de/leistungen/mainframe-legacy-modernisierung/'],
+        ['/de/leistungen/enterprise-software-geschaeftskritisch', '/de/leistungen/mainframe-legacy-modernisierung/'],
+        ['/de/leistungen/enterprise-software-geschaeftskritisch.md', '/de/leistungen/mainframe-legacy-modernisierung.md'],
+    ]) {
+        const answer = await visit('https://williwolff.com' + from + '?utm_source=x');
+        assert.equal(answer.status, 301, from);
+        assert.equal(answer.headers.get('location'), 'https://williwolff.com' + to + '?utm_source=x');
+        assert.ok(existsSync(resolve(to)), to + ' is built');
+        assert.ok(!existsSync(resolve(from)), from + ' is no longer built');
+    }
+    assert.doesNotMatch(file('/sitemap.xml'), /enterprise-/, 'the sitemap lists the new address only');
+});
+
 test('the deal sourcing case study names the industry, and its old address still leads to it', async () => {
     for (const [from, to] of [
         ['/work/operando-deal-sourcing/', '/work/ai-deal-sourcing/'],

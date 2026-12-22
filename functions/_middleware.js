@@ -58,6 +58,12 @@ const MOVED = {
     '/de/projekte/operando-deal-sourcing/': '/de/projekte/ki-deal-sourcing/',
     '/de/projekte/operando-deal-sourcing': '/de/projekte/ki-deal-sourcing/',
     '/de/projekte/operando-deal-sourcing.md': '/de/projekte/ki-deal-sourcing.md',
+    '/services/enterprise-mission-critical-software/': '/services/mainframe-legacy-modernisation/',
+    '/services/enterprise-mission-critical-software': '/services/mainframe-legacy-modernisation/',
+    '/services/enterprise-mission-critical-software.md': '/services/mainframe-legacy-modernisation.md',
+    '/de/leistungen/enterprise-software-geschaeftskritisch/': '/de/leistungen/mainframe-legacy-modernisierung/',
+    '/de/leistungen/enterprise-software-geschaeftskritisch': '/de/leistungen/mainframe-legacy-modernisierung/',
+    '/de/leistungen/enterprise-software-geschaeftskritisch.md': '/de/leistungen/mainframe-legacy-modernisierung.md',
 };
 
 export async function onRequest({ request, next, env }) {
@@ -73,7 +79,8 @@ export async function onRequest({ request, next, env }) {
 
     if (request.method !== 'GET' && request.method !== 'HEAD') return next();
 
-    // Case studies that moved to a new address (2026-12-21: the client is named by its industry now).
+    // Pages that moved to a new address: 2026-12-21 a case study whose client is named by its
+    // industry now, 2026-12-22 the enterprise page, which is about mainframe and legacy work now.
     const moved = MOVED[url.pathname];
     if (moved) {
         url.pathname = moved;
