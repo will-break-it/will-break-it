@@ -1104,9 +1104,9 @@ h3.project-title-link::after { content: none; }
 }
 @media (max-width: 900px) { .lead-heat i:nth-child(-n + 147) { display: none; } }
 /* On a phone the text runs long, so the grid sits behind the buttons instead
-   (portrait, name and two lines of headline put their middle about 380px down). */
+   (portrait, name, role and two lines of headline put their middle about 405px down). */
 @media (max-width: 600px) {
-    .lead-heat { top: 380px; transform: translateY(-50%); }
+    .lead-heat { top: 405px; transform: translateY(-50%); }
     .lead-heat i:nth-child(-n + 259) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1132,6 +1132,7 @@ h3.project-title-link::after { content: none; }
     box-shadow: 0 0 0 1px var(--border);
 }
 .lead-name { margin-top: var(--s-4); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.lead-role { margin-top: 2px; font-size: clamp(0.88rem, 0.72rem + 0.6vw, 0.95rem); color: var(--muted); text-wrap: balance; }
 
 .lead-title {
     margin-top: var(--s-5);
@@ -1147,11 +1148,11 @@ h3.project-title-link::after { content: none; }
 
 /* --- home: the intro (js/hero.js) ---------------------------------- */
 /* The head script sets .intro on the home page once per session without reduced
-   motion. The first screen waits hidden for js/hero.js; if that never runs, a timer
-   in CSS shows it after 4.5 s. */
-.intro .lead-portrait, .intro .lead-name, .intro .lead-title, .intro .lead-sub,
-.intro .lead-actions > *, .intro .lead-now, .intro .lead-heat { opacity: 0; }
-.intro:not(.intro-run) .lead-inner > *, .intro:not(.intro-run) .lead-actions > * { animation: intro-failsafe 0s 4.5s forwards; }
+   motion. Only the headline plays: photo, name, role, buttons and text stand from
+   the start, so a visitor knows at once whose page this is. The headline waits
+   hidden for js/hero.js; if that never runs, a timer in CSS shows it after 4.5 s. */
+.intro .lead-title, .intro .lead-heat { opacity: 0; }
+.intro:not(.intro-run) .lead-title { animation: intro-failsafe 0s 4.5s forwards; }
 .intro:not(.intro-run) .lead-heat { animation: intro-failsafe-heat 0s 4.5s forwards; }
 @keyframes intro-failsafe { to { opacity: 1; } }
 @keyframes intro-failsafe-heat { to { opacity: 0.45; } }
@@ -1212,6 +1213,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     font-size: 0.92rem;
     color: var(--muted);
 }
+.lead-now-text { text-wrap: balance; }
 .lead-now-text a { font-weight: 600; }
 /* The dot sits in the text, so it never wraps onto a line of its own. */
 .lead-now-text .now-pulse { display: inline-block; margin-right: var(--s-2); vertical-align: 0.05em; }

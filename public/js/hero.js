@@ -1,7 +1,8 @@
 // The first screen's intro, once per visit on the home page: "Bring the problem."
 // comes apart into pieces cut from its own letters, which arc round and land as
 // "I'll bring the solution." while the words around it change letter by letter.
-// Then the year of work fills in behind it, the buttons rise, and the text follows.
+// Then the year of work fills in behind it. Everything else on the first screen
+// stands from the start and does not move.
 //
 // The page's HTML holds the final state; the head script adds the class `intro`
 // only on the home page, without reduced motion and once per browser session.
@@ -29,13 +30,8 @@
     const rnd = (a, b) => a + Math.random() * (b - a);
     const easing = 'cubic-bezier(0.45,0,0.25,1)';
     let layer = null, done = false;
-
+    let pre, P, dot; // the first sentence's parts, once play() has written it
     const chars = w => [...w].map(c => '<span>' + c + '</span>').join('');
-    h1.innerHTML = '<span class="intro-pre">' + chars(startPre) + '</span><em class="intro-problem">' + startNoun + '</em><span class="intro-dot">.</span>';
-    const pre = h1.querySelector('.intro-pre'), P = h1.querySelector('em'), dot = h1.querySelector('.intro-dot');
-
-    const staged = ['.lead-portrait', '.lead-name', '.lead-sub', '.lead-now'].map(s => document.querySelector(s)).filter(Boolean);
-    const buttons = [...document.querySelectorAll('.lead-actions > *')];
     const heat = document.querySelector('.lead-heat');
 
     // The end state, reached by the intro or by skipping it.
@@ -47,20 +43,10 @@
         if (layer) layer.remove();
         h1.getAnimations({ subtree: true }).forEach(a => a.cancel());
         h1.innerHTML = finalHTML;
-        h1.style.transform = ''; h1.style.transition = '';
-        const rise = (e, delay, y) => {
-            if (skipped) { e.style.opacity = ''; e.style.transform = ''; e.style.filter = ''; return; }
-            e.style.opacity = '0'; e.style.transform = 'translateY(' + y + 'px)'; e.style.filter = 'blur(4px)';
-            e.animate([{ opacity: 0, transform: 'translateY(' + y + 'px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-                { duration: 620, delay, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
-            e.style.opacity = ''; e.style.transform = ''; e.style.filter = '';
-        };
+        for (const property of ['transform', 'transition', 'minHeight', 'whiteSpace']) h1.style[property] = '';
         // Taking the class away starts the grid's own scattered reveal.
         html.classList.remove('intro', 'intro-run');
         if (heat && skipped) heat.querySelectorAll('i').forEach(i => { i.style.animationDelay = '0ms'; });
-        staged.slice(0, 2).forEach((e, i) => rise(e, 120 + i * 60, 6));
-        buttons.forEach((b, i) => rise(b, 450 + i * 70, 16));
-        staged.slice(2).forEach((e, i) => rise(e, 700 + i * 150, 10));
     }
     const skip = () => finish(true);
     addEventListener('scroll', skip, { passive: true }); addEventListener('wheel', skip, { passive: true });
@@ -108,6 +94,7 @@
         };
         ops.forEach(o => { if (o.k === 'keep') { flush(); plan.push(o); } else run.push(o); }); flush();
         const first = new Map(old.concat(glide).map(e => [e, e.getBoundingClientRect().left]));
+        const firstTop = new Map(glide.map(e => [e, e.getBoundingClientRect().top]));
         const boxLeft = box.getBoundingClientRect().left;
         const gone = plan.filter(o => o.k === 'del').map(o => old[o.x]);
         const born = [], swaps = [];
@@ -122,8 +109,10 @@
         const boxLeft2 = box.getBoundingClientRect().left;
         gone.forEach(e => { e.style.left = (first.get(e) - boxLeft2) + 'px'; });
         [...nextEls.filter(e => !born.includes(e)), ...glide].forEach(e => {
-            const dx = first.get(e) - e.getBoundingClientRect().left;
-            if (Math.abs(dx) > 0.5) e.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 480, delay: 80, easing: 'cubic-bezier(0.65,0,0.35,1)', fill: 'backwards' });
+            const now = e.getBoundingClientRect(), dx = first.get(e) - now.left;
+            // The full stop also changes lines where the coloured word moves to the next one.
+            const dy = firstTop.has(e) ? firstTop.get(e) - now.top : 0;
+            if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) e.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, delay: 80, easing: 'cubic-bezier(0.65,0,0.35,1)', fill: 'backwards' });
         });
         const fadeOut = [{ opacity: 1, filter: 'blur(0)', transform: 'none' }, { opacity: 0, filter: 'blur(4px)', transform: 'translateY(-0.18em)' }];
         const fadeIn = [{ opacity: 0, filter: 'blur(4px)', transform: 'translateY(0.18em)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }];
@@ -134,6 +123,16 @@
 
     function play() {
         if (done) return;
+        // The buttons and the text below are on the page already, so the headline keeps the
+        // room of its final lines and nothing moves. Where those are a single line, the first
+        // sentence stays on one line too, into the page's margins if need be. Where it does
+        // not fit even then, the page shows without the intro.
+        const room = h1.getBoundingClientRect().height;
+        h1.style.minHeight = room + 'px';
+        if (room < 1.5 * parseFloat(getComputedStyle(h1).lineHeight)) h1.style.whiteSpace = 'nowrap';
+        h1.innerHTML = '<span class="intro-pre">' + chars(startPre) + '</span><em class="intro-problem">' + startNoun + '</em><span class="intro-dot">.</span>';
+        if (h1.offsetHeight > room + 1 || h1.offsetWidth > html.clientWidth) { finish(true); return; }
+        pre = h1.querySelector('.intro-pre'); P = h1.querySelector('em'); dot = h1.querySelector('.intro-dot');
         h1.animate([{ opacity: 0, transform: 'translateY(12px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 480, easing: 'cubic-bezier(0.22,1,0.36,1)' });
         h1.style.opacity = '1';
         const fsz = parseFloat(getComputedStyle(P).fontSize), step = Math.max(4, Math.round(fsz / 7));
