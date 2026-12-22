@@ -11,7 +11,7 @@ brief: backend_architecture
 related: [enterprise]
 facts:
   client: "Deloitte, for a major German insurer, a US state pension fund and social security agency, Target and Walmart"
-  role: "Software Engineer, then Lead Engineer (employed)"
+  role: "Software Engineer, then Lead Engineer (employee, contractor from February 2019)"
   period: "September 2016 to November 2019"
   team: "Grew from 3 to 20 engineers, with offshore teams in India"
   stack: "Java, Cobol, parser and code generation toolchain, runtime emulation"
@@ -45,4 +45,4 @@ I then moved to Ulm, Germany, and was promoted to lead within 24 months. There I
 - 6 million EUR saved per year in licence costs for the insurer.
 - Two production go-lives on separate projects: the German insurer, and a US state pension fund and social security agency.
 
-This was work as an employee of Deloitte, in teams. I name it here because the same skills apply to contract work today: reading a large legacy system, changing it safely and proving that it still does what it did.
+This was work in teams at Deloitte, as an employee and from February 2019 as a contractor. I name it here because the same skills apply to contract work today: reading a large legacy system, changing it safely and proving that it still does what it did.
