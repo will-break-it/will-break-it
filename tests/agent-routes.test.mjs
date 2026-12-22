@@ -1145,6 +1145,16 @@ test('what others say is word for word, translated openly, and not marked up as 
             assert.equal(block.includes('<details class="review-original">'), review.lang !== lang, path + ' translation keeps the original');
         }
     }
+    // The booking page asks a stranger for money: a photo, the role and one quote stand in the frame of the calendar.
+    for (const [path, lang] of [['/book/', 'en'], ['/de/termin/', 'de']]) {
+        const frame = file(path).match(/<div class="bk-panes" id="bk-pick">[\s\S]*?<\/figure>/)[0];
+        assert.match(frame, /<p class="bk-host">\s*<img src="\/assets\/images\/will-160\.jpg"[\s\S]*?<strong>Willi Wolff<\/strong>/, path);
+        const shown = reviews.filter(review => (review.shownOn || []).includes('book'));
+        assert.deepEqual([...frame.slice(frame.indexOf('bk-quote')).matchAll(/<strong>([^<]+)<\/strong>/g)].map(m => m[1]), shown.map(review => review.name), path);
+        const original = frame.match(new RegExp(`<blockquote lang="${TAG[shown[0].lang]}" cite="[^"]+">([\\s\\S]*?)</blockquote>`))[1];
+        assert.deepEqual(paragraphs(original), shown[0].original, path + ' original');
+        assert.equal(frame.includes('<details class="review-original">'), shown[0].lang !== lang, path + ' translation keeps the original');
+    }
     assert.match(file('/work/lace-wallet-rearchitecture/'), /class="article-reviews"[\s\S]*Piotr Czeglik/);
     assert.match(file('/de/projekte/lace-wallet-neuarchitektur/'), /class="article-reviews"[\s\S]*aus dem Englischen übersetzt/);
 });

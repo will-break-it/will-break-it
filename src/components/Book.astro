@@ -8,6 +8,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { pageCard } from '../lib/previews';
+import { bookReview } from '../lib/reviews';
 import { CALLS, gross } from '../../lib/booking.js';
 import { type Lang, T, ORIGIN, PERSON_ID, EMAIL, PAGES, abs, home } from '../lib/site';
 
@@ -24,6 +25,7 @@ const TEXT = {
         description: 'Book a free 15 minute intro call, or a paid 60 minute working session, with Willi Wolff, software engineer and architect in Berlin, in German or English.',
         h1: 'Book a call',
         lead: 'A short intro call about a project is free. A working session on your question is paid when you book. In German or English, by video.',
+        role: 'Freelance software engineer and architect, Berlin',
         calls: {
             intro: { title: 'Intro call', meta: `${CALLS.intro.minutes} minutes, free`, text: 'For a possible project: you describe it, we see whether it fits and agree the next step. Advice on your question is the working session.' },
             short: { title: 'Consultation', meta: `${CALLS.short.minutes} minutes`, text: '' },
@@ -73,6 +75,7 @@ const TEXT = {
         description: 'Buchen Sie ein kostenloses Kennenlernen von 15 Minuten oder eine bezahlte Arbeitssitzung von 60 Minuten mit Willi Wolff, Software-Architekt in Berlin.',
         h1: 'Gespräch buchen',
         lead: 'Ein kurzes Kennenlernen zu einem Projekt ist kostenlos. Eine Arbeitssitzung zu Ihrer Frage bezahlen Sie bei der Buchung. Auf Deutsch oder Englisch, per Video.',
+        role: 'Freiberuflicher Softwareentwickler und Architekt, Berlin',
         calls: {
             intro: { title: 'Kennenlernen', meta: `${CALLS.intro.minutes} Minuten, kostenlos`, text: 'Für ein mögliches Projekt: Sie beschreiben es, wir klären, ob es passt, und den nächsten Schritt. Beratung zu Ihrer Frage ist die Arbeitssitzung.' },
             short: { title: 'Beratung', meta: `${CALLS.short.minutes} Minuten`, text: '' },
@@ -187,9 +190,14 @@ const jsonld = {
                         <p class="bk-done-foot" id="bk-done-foot"></p>
                     </section>
 
-                    <!-- Step 1: the call, the day, the time. Shown only when scripts run. -->
+                    <!-- Step 1: who the call is with, the call, the day, the time, and what someone
+                         who worked with him says. Shown only when scripts run. -->
                     <div class="bk-panes" id="bk-pick">
                         <aside class="bk-summary">
+                            <p class="bk-host">
+                                <img src="/assets/images/will-160.jpg" alt="" width="56" height="56">
+                                <span><strong>Willi Wolff</strong> {text.role}</span>
+                            </p>
                             <fieldset class="bk-calls">
                                 <legend class="sr-only">{de ? 'Art des Gesprächs' : 'Kind of call'}</legend>
                                 {keys.map((k, i) => (
@@ -219,6 +227,7 @@ const jsonld = {
                             <div class="bk-slots" id="bk-slots"></div>
                             <button type="button" class="btn btn-primary btn-lg bk-go" id="bk-continue" disabled>{text.cont}</button>
                         </div>
+                        <div class="bk-quote" set:html={bookReview(lang)} />
                     </div>
 
                     <!-- Step 2: who is coming. -->
