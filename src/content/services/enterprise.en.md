@@ -39,7 +39,7 @@ I start with the system as it is: the code, the data and the incidents. Then I w
 - **Cardano PubSub, IOG.** I led a team of four through formal verification of a peer-sampling protocol stack and built the prototype from the specification.
 - **Mobility Data Lab.** An over-the-air update pipeline for connected vehicles, with embedded Rust on the device and rollback, launched in a pilot with more than 20 vehicles.
 
-The Deloitte work was as an employee, in teams. I name it because the same skills apply to contract work today.
+The Deloitte work was in teams, as an employee and from February 2019 as a contractor. I name it because the same skills apply to contract work today.
 
 ## When I am a good fit
 

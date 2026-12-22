@@ -11,7 +11,7 @@ brief: backend_architecture
 related: [enterprise]
 facts:
   client: "Deloitte, für einen großen deutschen Versicherer, einen US-Pensionsfonds mit Sozialversicherungsbehörde, Target und Walmart"
-  role: "Software Engineer, dann Lead Engineer (angestellt)"
+  role: "Software Engineer, dann Lead Engineer (angestellt, ab Februar 2019 als externer Auftragnehmer)"
   period: "September 2016 bis November 2019"
   team: "Von 3 auf 20 Engineers gewachsen, mit Offshore-Teams in Indien"
   stack: "Java, Cobol, Toolchain aus Parser und Codegenerierung, Laufzeit-Emulation"
@@ -45,4 +45,4 @@ Danach bin ich nach Ulm gewechselt und wurde innerhalb von 24 Monaten zum Lead b
 - 6 Millionen EUR Lizenzkosten pro Jahr für den Versicherer gespart.
 - Zwei Go-Lives in getrennten Projekten: der deutsche Versicherer sowie ein US-Pensionsfonds mit Sozialversicherungsbehörde.
 
-Das war Arbeit als Angestellter bei Deloitte, im Team. Ich nenne sie hier, weil dieselben Fähigkeiten heute für Projektarbeit gelten: ein großes Legacy-System lesen, es sicher verändern und belegen, dass es weiterhin tut, was es tat.
+Das war Arbeit im Team bei Deloitte, erst als Angestellter, ab Februar 2019 als externer Auftragnehmer. Ich nenne sie hier, weil dieselben Fähigkeiten heute für Projektarbeit gelten: ein großes Legacy-System lesen, es sicher verändern und belegen, dass es weiterhin tut, was es tat.

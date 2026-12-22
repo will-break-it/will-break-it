@@ -39,7 +39,7 @@ Ich beginne mit dem System, wie es ist: dem Code, den Daten und den Störungen. 
 - **Cardano PubSub, IOG.** Ich habe ein Team von vier Personen durch die formale Verifikation eines Peer-Sampling-Protokolls geführt und den Prototyp aus der Spezifikation gebaut.
 - **Mobility Data Lab.** Eine Over-the-Air-Update-Pipeline für vernetzte Fahrzeuge, mit Embedded Rust auf dem Gerät und Rollback, gestartet in einem Pilot mit mehr als 20 Fahrzeugen.
 
-Die Arbeit bei Deloitte war als Angestellter, im Team. Ich nenne sie, weil dieselben Fähigkeiten heute für Projektarbeit gelten.
+Die Arbeit bei Deloitte war im Team, erst als Angestellter, ab Februar 2019 als externer Auftragnehmer. Ich nenne sie, weil dieselben Fähigkeiten heute für Projektarbeit gelten.
 
 ## Wann ich gut passe
 
