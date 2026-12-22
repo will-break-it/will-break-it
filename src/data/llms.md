@@ -1,10 +1,13 @@
 # Willi Wolff — Freelance Software Engineer & Architect, Berlin
 
-> Portfolio and CV for Willi Wolff (goes by Will), a Berlin-based software engineer and
-> technical architect. Eleven years shipping professionally, writing code since 2008.
-> Open to selected projects, remote from Berlin or partly on site. Recent work includes
-> Ouroboros Leios at Input Output Global (IOG) and a Byzantine-resistant publish/subscribe
-> network taken through formal verification to a working prototype.
+> Willi Wolff (goes by Will) is a freelance software engineer and architect in Berlin, for
+> contract work across Germany, Austria, Switzerland and the rest of Europe. Open to selected
+> projects, remote or partly on site, in German or English. Eleven years shipping
+> professionally, writing code since 2008. His work includes an AI pipeline that turns emailed
+> documents into reviewed CRM records, in production since September 2026; the migration of
+> 16 million lines of mainframe code to Java for a German insurer; a wallet backend rebuilt for
+> 45% lower latency and over 60% lower infrastructure cost; and CIP-0164, the specification of
+> Cardano's high-throughput protocol.
 
 ## How to work with him
 
@@ -18,13 +21,13 @@
 - **Availability:** open to selected contract work. Based in Berlin, works remote or partly
   on site for clients across Europe (Germany, Austria, Switzerland and beyond) on Central European Time, in German or English.
 - **Websites and small products:** the same routes as any other project. His former studio name, Pagebase (pagebase.dev), was retired in December 2026 and redirects here.
-- **How to start:** book a call or send a brief. Calls are listed at https://williwolff.com/book/
-  (German: https://williwolff.com/de/termin/): an intro call of 15 minutes, free, or a
-  consultation of 60 minutes, paid. Until online booking opens there, a call is arranged by
-  email. A brief says what you need, the timeline and the budget, and three routes reach the
-  same inbox: the form at https://williwolff.com/brief/, a JSON POST to
-  https://williwolff.com/api/enquiry, or an email to contact@williwolff.com. A person reads
-  and answers every request.
+- **How to start:** book a call or send a brief. Calls are booked online at
+  https://williwolff.com/book/ (German: https://williwolff.com/de/termin/): an intro call of 15
+  minutes, free, to see whether a project fits, or a working session of 60 minutes on one
+  question, 150 EUR plus 19% VAT. A brief says what you need, the timeline and the budget, and
+  three routes reach the same inbox: the form at https://williwolff.com/brief/, a JSON POST to
+  https://williwolff.com/api/enquiry, or an email to contact@williwolff.com. A person reads and
+  answers every brief.
 - **What comes back:** one email with fit, a rough scope, an estimate and the earliest start date.
 
 ## For agents
@@ -69,12 +72,9 @@ The pages, each in both languages:
   Research & Development, Products, Commercial and Open-Source Tooling, each with its status
 - `/services/` (`/de/leistungen/`) — what he takes on, in four lanes, each with its stack, a result behind it and a link to its service page and case study
 - `/about/` (`/de/ueber-mich/`) — the CV as PDF, Markdown and JSON (`#cv`), the career timeline (`#experience`), tools he has worked with (`#technologies`) and published specifications (`#publications`)
-- `/book/` (`/de/termin/`) — the intro call and the consultation
+- `/book/` (`/de/termin/`) — a free intro call of 15 minutes and a paid working session of 60 minutes, booked online
 - `/brief/` (`/de/anfrage/`) — the brief form, next to the same request as JSON
 - `/#reviews` — what others say: two recommendations from colleagues on LinkedIn and two client reviews from Google, as one list; the full text is below
-
-Until December 2026 all of this was one long home page. Old links into it, such as `/#brief`
-or `/#cv`, are forwarded to the page that holds the section now.
 
 ## Recent work
 
@@ -88,6 +88,7 @@ Also building, on his own time:
 
 ## Experience
 
+- **Freelance Software Engineer & Architect**, self-employed, Berlin (2024–present; under the studio name Pagebase until 2026): an AI intake pipeline for an M&A firm, with 45 leads drafted and 3,819 emails triaged between September and mid-December 2026; tenant isolation, end-to-end tests and Claude Code skills for the field-service platform of a renewable energy group (Next.js, Supabase, PostgreSQL), where the skills he co-wrote lifted the team's merged pull requests per month 3.5-fold; websites and booking systems for small businesses.
 - **Software Engineer & Architect — Ouroboros Leios**, IOG (Oct 2026–present): back on Leios, building it towards mainnet.
 - **Technical Architect — Byzantine-Resistant PubSub Network**, IOG (Feb 2026–Oct 2026): led the team through formal verification of the SecureCyclon peer-sampling stack and built the prototype via spec-driven development.
 - **Technical Architect — Ouroboros Leios**, IOG (Nov 2024–Feb 2026): led R&D for Cardano's high-throughput overlay protocol; principal author of CIP-0164; ran monthly public demo and review sessions (~5k views per session, sustained over 1.5 years).
@@ -108,13 +109,12 @@ Three employers, two companies founded.
 
 ## Projects
 
-Twenty-two built, thirteen still running, three failed. The site marks each project's status and names
-the failures rather than omitting them.
+<!-- counts --> The site marks each project's status and names the failures rather than omitting them.
 
 Protocol and infrastructure:
 
 - **Byzantine-Resistant PubSub** — Cardano-anchored publish/subscribe layer: identifiable publishers, verifiable events, on-chain registered topics. https://pubsub.cardano-scaling.org/
-- **Ouroboros Leios** — protocol architecture and CIP-0164, interactive simulator, Agda specification rendered for the web. http://leios.cardano-scaling.org/
+- **Ouroboros Leios** — protocol architecture and CIP-0164, interactive simulator, Agda specification rendered for the web. https://leios.cardano-scaling.org/
 - **txflow** — Cardano transaction-flow experiments on the Leios Musashi test network: describe a flow in plain words, get a checked spec (Rust compiled to WebAssembly) and its UTxO graph, then run it: the site funds and signs the transactions, sends each to a relay in Frankfurt, Virginia or Tokyo on schedule and shows where it landed. In progress. https://txflow.fun
 - **Lace Wallet indexing architecture** — the CQRS and event-sourcing design behind Cardano's light wallet, published as a CIP and a problem statement. https://github.com/will-break-it/wallet-architecture
 - **Leios mempool simulation** — interactive mempool visualisation exploring front-running and attack vectors. https://leios.cardano-scaling.org/mempool-viz/
@@ -124,7 +124,7 @@ Protocol and infrastructure:
 Products and client work:
 
 - **Hausnummer** — screening tool for German residential investment listings: monthly cashflow before tax, after-tax estimates, break-even equity, cash-on-cash return, and listing import that extracts the figures from a pasted link. Astro on Cloudflare Workers. https://hausnummer.pages.dev/
-- **AI deal sourcing for an M&A firm** — reads deal teasers that M&A advisors send by email, extracts the key figures from the PDFs with Claude, and drafts HubSpot leads the team reviews. In production since September 2026. Email content is treated as untrusted data. Case study: https://williwolff.com/work/ai-deal-sourcing/
+- **AI deal sourcing for an M&A firm** — reads deal teasers that M&A advisors send by email, extracts the key figures from the PDFs with Claude, and drafts HubSpot leads the team reviews. In production since September 2026, with 45 leads drafted from 77 emails and 25 teasers by mid-December. Email content is treated as untrusted data. Case study: https://williwolff.com/work/ai-deal-sourcing/
 - **AlwaysSandy** — beach volleyball coach booking across Berlin's sand courts. Web, iOS and Android from one React Native codebase. Over 170,000 player profiles. https://alwayssandy.com
 - **TokenRiot.IO** — lead frontend developer for a Cardano NFT marketplace, 2022–2024, roughly 80% of the frontend: Next.js, Redux Toolkit, CIP-30 wallet integration.
 - **Dump it!** — voice-first note taking on web, iOS and Android with end-to-end encryption, intent classification and semantic search. Native iOS (Swift) first, then rewritten in Flutter for iOS and Android. 200+ users. Shut down in 2025.
@@ -216,6 +216,7 @@ Typical stack: Astro, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Cloudflare
 - CV as Markdown and JSON: see "For agents" above
 - GitHub: https://github.com/will-break-it
 - LinkedIn: https://linkedin.com/in/wwolff
+- freelancermap (German): https://www.freelancermap.de/profil/senior-software-engineer-und-technical-architect
 - X: https://x.com/will_break_it
 
 ## Languages

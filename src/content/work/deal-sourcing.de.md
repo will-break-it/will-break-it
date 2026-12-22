@@ -39,4 +39,4 @@ Eine E-Mail ist Text von einem Fremden. Ein Teaser könnte einen Satz enthalten 
 
 ## Ergebnis
 
-Die Pipeline läuft seit September 2026 produktiv. Teaser kommen als vorbereitete Leads mit ausgefüllten Kennzahlen an, und das Team verbringt seine Zeit mit der Entscheidung statt mit Dateneingabe.
+Die Pipeline läuft seit September 2026 produktiv. Bis Mitte Dezember hat sie aus 77 E-Mails und 25 Teasern 45 Leads vorbereitet. Teaser kommen als vorbereitete Leads mit ausgefüllten Kennzahlen an, und das Team verbringt seine Zeit mit der Entscheidung statt mit Dateneingabe.

@@ -19,11 +19,11 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 | Path | What |
 | --- | --- |
 | `src/partials/<page>/*.html` | The sections of the home page (`home/`), the About page (`about/`), the project list on Work (`work/`), the lanes on Services (`services/`) and the brief form (`brief/`), one file per section. Both languages sit side by side as `<span lang="en">` and `<span lang="de">`; the build keeps one of them per page. |
-| `src/components/Home.astro`, `About.astro`, `Brief.astro`, `Book.astro` | The pages built from those sections. `Book.astro` holds the interim booking page. |
+| `src/components/Home.astro`, `About.astro`, `Brief.astro`, `Book.astro` | The pages built from those sections. `Book.astro` is the booking page. |
 | `src/content/services/`, `src/content/work/` | Service pages and case studies as Markdown, one file per language: `<key>.en.md` and `<key>.de.md`. The build fails if a translation is missing. |
 | `src/lib/site.ts` | Shared strings, URLs and the rate (read from `public/hire.json`). |
 | `src/data/reviews.json`, `src/lib/reviews.ts` | "What others say" on the home page. `original` is word for word and never edited; `translation` is the same quote in the other language, shown with a label and the original behind it. The order in the file is the order on the page. `shownOn` (e.g. `"work/lace"`) also puts a quote under that case study or service page. |
-| `src/data/llms.md` | The prose of `/llms.txt`. The list of pages is added at build time. |
+| `src/data/llms.md` | The prose of `/llms.txt`. The list of pages and the project counts are added at build time. |
 | `public/` | Files served as they are: images, CV files, `hire.json`, `openapi.json`, `_headers`. |
 | `src/components/Legal.astro` | Imprint and privacy notice, both languages. Update the privacy notice when the form, the mail route or the analytics change. |
 | `src/components/Overview.astro` | `/services/`, `/work/` and their German twins: the lanes or the case studies, and on Work every project. |
@@ -158,7 +158,7 @@ rules) or counters in a shared store.
 
 ## Booking a call
 
-`/book/` and `/de/termin/` book a free intro call or a paid consultation. Prices, lengths and
+`/book/` and `/de/termin/` book a free intro call or a paid working session. Prices, lengths and
 working hours are at the top of `lib/booking.js` (`CALLS`, `HOURS`); the page reads the same
 values. The flow is in `lib/booking-flow.js`, the endpoints under `functions/api/booking/`,
 the page script in `public/js/book.js`. Tests: `tests/booking.test.mjs`, with stand-ins for

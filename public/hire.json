@@ -44,7 +44,7 @@
     "book": {
       "en": "https://williwolff.com/book/",
       "de": "https://williwolff.com/de/termin/",
-      "calls": ["Intro call, 15 minutes, free", "Consultation, 60 minutes, paid"]
+      "calls": ["Intro call, 15 minutes, free", "Working session, 60 minutes, 150 EUR plus 19% VAT"]
     },
     "brief_form": {
       "en": "https://williwolff.com/brief/",
@@ -56,7 +56,7 @@
       "schema": "https://williwolff.com/openapi.json"
     },
     "mcp": "https://williwolff.com/mcp",
-    "answered_by": "A person reads and answers every request. Nothing is booked or quoted automatically."
+    "answered_by": "A person reads and answers every brief, and nothing is quoted automatically. Calls are booked online, straight into the calendar."
   },
   "cv": {
     "en": {
@@ -75,5 +75,5 @@
     "de": "https://williwolff.com/de/ueber-mich/"
   },
   "profile": "https://williwolff.com/llms.txt",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }

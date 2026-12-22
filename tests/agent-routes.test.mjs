@@ -1275,3 +1275,28 @@ test('service pages say in the search title that this is freelance work, and eve
         assert.ok(html.includes(`property="article:published_time" content="${article.datePublished}"`), path);
     }
 });
+
+test('the two calls have the same names and price wherever they are offered', async () => {
+    const { CALLS } = await import('../lib/booking.js');
+    const net = CALLS.hour.price / 100;
+    const [intro, session] = JSON.parse(file('/hire.json')).contact.book.calls;
+    assert.equal(intro, `Intro call, ${CALLS.intro.minutes} minutes, free`);
+    assert.equal(session, `Working session, ${CALLS.hour.minutes} minutes, ${net} EUR plus 19% VAT`);
+    assert.match(file('/llms.txt').replace(/\s+/g, ' '), new RegExp(`intro call of ${CALLS.intro.minutes} minutes, free, [^.]*working session of ${CALLS.hour.minutes} minutes [^.]*${net} EUR plus 19% VAT`));
+    for (const path of ['/', '/book/']) assert.ok(file(path).includes('Working session'), path);
+    for (const path of ['/de/', '/de/termin/']) assert.ok(file(path).includes('Arbeitssitzung'), path);
+    // The name the paid call had before online booking. It stays in the booking page's data
+    // for calls booked under it, so only the text a visitor reads is checked.
+    const read = path => file(path).replace(/<[^>]+>/g, ' ');
+    for (const path of ['/', '/book/', '/privacy/', '/llms.txt', '/hire.json']) assert.doesNotMatch(read(path), /consultation/i, path);
+    assert.doesNotMatch(read('/de/'), /Beratung/);
+});
+
+test('every project is described in both languages, and llms.txt counts what the Work page counts', () => {
+    const cards = readFileSync(join(root, 'src/partials/work/projects.html'), 'utf8').match(/<p class="project-description">[\s\S]*?<\/p>/g);
+    const { projects } = JSON.parse(file('/data/stats.json'));
+    assert.equal(cards.length, projects.length);
+    for (const card of cards) assert.match(card, /<span lang="en">[\s\S]+<span lang="de">/, card.slice(0, 120));
+    const count = status => projects.filter(project => project.status === status).length;
+    assert.ok(file('/llms.txt').includes(`${projects.length} projects are listed on the site: ${count('live')} still running, ${count('failed')} failed.`));
+});
