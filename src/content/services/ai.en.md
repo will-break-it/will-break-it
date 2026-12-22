@@ -13,8 +13,8 @@ facts:
 proof:
   - label: "txflow, a language model writing specs that Rust code verifies"
     href: "https://txflow.fun"
-  - label: "This site's own MCP server"
-    href: "https://williwolff.com/mcp"
+  - label: "This site's own MCP server, the source code"
+    href: "https://github.com/will-break-it/will-break-it/blob/main/functions/mcp.js"
 ---
 
 ## What I take on
@@ -37,7 +37,9 @@ I start with a rough version on your real documents. That shows where the risks 
 
 ## Where I have done this
 
-For an M&A firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026.
+For an M&A firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026; by mid-December it had triaged 3,819 emails and drafted 45 leads.
+
+For the field-service platform of a renewable energy group I co-wrote the Claude Code skills its developers work with. Merged pull requests per month rose 3.5-fold after the team adopted them.
 
 In Dump it!, my own note-taking app, a two-phase pipeline classified intent with Claude, searched notes with pgvector and transcribed speech with Whisper. For Hausnummer I built a listing import that extracts property figures from a pasted link into a structured model.
 

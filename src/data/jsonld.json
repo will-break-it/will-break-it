@@ -181,7 +181,8 @@
       "sameAs": [
         "https://github.com/will-break-it",
         "https://linkedin.com/in/wwolff",
-        "https://x.com/will_break_it"
+        "https://x.com/will_break_it",
+        "https://www.freelancermap.de/profil/senior-software-engineer-und-technical-architect"
       ],
       "subjectOf": [
         {
@@ -259,7 +260,10 @@
       "@type": "WebSite",
       "@id": "https://williwolff.com/#website",
       "name": "Willi Wolff",
-      "alternateName": "Will Wolff — Freelance Software Engineer & Architect",
+      "alternateName": [
+        "Will Wolff",
+        "williwolff.com"
+      ],
       "url": "https://williwolff.com/",
       "inLanguage": [
         "en",

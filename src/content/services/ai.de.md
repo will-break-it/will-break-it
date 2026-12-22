@@ -13,8 +13,8 @@ facts:
 proof:
   - label: "txflow: ein Sprachmodell schreibt Spezifikationen, Rust-Code prüft sie"
     href: "https://txflow.fun"
-  - label: "Der MCP-Server dieser Website"
-    href: "https://williwolff.com/mcp"
+  - label: "Der MCP-Server dieser Website, im Quellcode"
+    href: "https://github.com/will-break-it/will-break-it/blob/main/functions/mcp.js"
 ---
 
 ## Was ich übernehme
@@ -37,7 +37,9 @@ Ich beginne mit einer ersten Version auf Ihren echten Dokumenten. So zeigen sich
 
 ## Wo ich das gemacht habe
 
-Für ein M&A-Haus habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv.
+Für ein M&A-Haus habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv und hat bis Mitte Dezember 3.819 E-Mails verarbeitet und 45 Leads vorbereitet.
+
+Für die Field-Service-Plattform einer Unternehmensgruppe für erneuerbare Energien habe ich die Claude-Code-Skills mitentwickelt, mit denen das Team arbeitet. Danach stieg die Zahl der gemergten Pull Requests pro Monat auf das 3,5-Fache.
 
 In Dump it!, meiner eigenen Notiz-App, klassifizierte eine zweistufige Pipeline die Absicht mit Claude, durchsuchte Notizen mit pgvector und transkribierte Sprache mit Whisper. Für Hausnummer habe ich einen Import gebaut, der Kennzahlen einer Immobilienanzeige aus einem eingefügten Link in ein strukturiertes Modell überführt.
 
