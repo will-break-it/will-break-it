@@ -870,7 +870,7 @@ test('the design holds the rules of the November 2026 audit', () => {
     // A role in the career section opens with a real button, and is open when scripts do not run.
     for (const path of ['/about/', '/de/ueber-mich/']) {
         const toggles = file(path).match(/<button type="button" class="job-toggle" aria-expanded="false">/g) || [];
-        assert.equal(toggles.length, 9, path);
+        assert.equal(toggles.length, 10, path);
     }
     assert.match(css, /\.js \.job-content \{[^}]*visibility: hidden/);
 });
@@ -1066,6 +1066,10 @@ test('the retired studio is not offered as a live one, and running dates are wor
     assert.doesNotMatch(file('/about/'), /\{\{since:/);
     assert.match(file('/about/'), /\d+ yrs?(?: \d+ mo)? · Remote · Contract · Nov 2021 – Present/);
     assert.match(file('/de/ueber-mich/'), /\d+ Jahre?(?:, \d+ Monate?)? · Remote · Auf Vertragsbasis · Nov\. 2021 – heute/);
+    // The freelance work since 2024 opens the career list, as it does in the CV.
+    for (const [name, first] of [['/about/', 'Self-employed'], ['/de/ueber-mich/', 'Selbstständig']]) {
+        assert.equal(file(name).match(/<h3 class="company-name">([\s\S]*?)<\/h3>/)[1].replace(/<[^>]+>/g, '').trim(), first, name);
+    }
     // Role dates are in the page language.
     assert.doesNotMatch(file('/de/ueber-mich/'), /class="job-date">[^<]*(Present|Oct )/);
     assert.match(file('/de/ueber-mich/'), /class="job-date">Okt\. 2026 – heute</);
