@@ -9,6 +9,7 @@ import { type Lang, HOME, ORIGIN, home } from '../lib/site';
 import { localize } from '../lib/localize';
 import { reviewsSection } from '../lib/reviews';
 import { heatGrid } from '../lib/heat';
+import { script } from '../lib/scripts';
 import graph from '../data/jsonld.json';
 import hire from '../../public/hire.json';
 import { entries } from '../lib/content';
@@ -73,5 +74,5 @@ for (const node of jsonld['@graph']) {
         </div>
     </main>
     {/* Old links into the long home page (#brief, #cv, #experience …) go to the page that holds the section now. */}
-    <script is:inline src="/js/moved.js"></script>
+    <script is:inline src={script('moved')}></script>
 </Base>

@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { pageCard } from '../lib/previews';
 import { bookReview } from '../lib/reviews';
+import { script } from '../lib/scripts';
 import { CALLS, gross } from '../../lib/booking.js';
 import { type Lang, T, ORIGIN, PERSON_ID, EMAIL, PAGES, abs, home } from '../lib/site';
 
@@ -278,5 +279,5 @@ const jsonld = {
             <Footer lang={lang} />
         </div>
     </main>
-    <script is:inline src="/js/book.js"></script>
+    <script is:inline src={script('book')}></script>
 </Base>

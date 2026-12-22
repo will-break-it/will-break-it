@@ -9,6 +9,7 @@ import { type Lang, T, ORIGIN, PERSON_ID, PAGES, abs, home } from '../lib/site';
 import { localize } from '../lib/localize';
 import { pageCard } from '../lib/previews';
 import { since } from '../lib/since';
+import { script } from '../lib/scripts';
 import cvData from '../../public/cv.json';
 
 import cv from '../partials/about/cv.html?raw';
@@ -90,5 +91,5 @@ const jsonld = {
             <Footer lang={lang} />
         </div>
     </main>
-    <script is:inline src="/js/home.js"></script>
+    <script is:inline src={script('home')}></script>
 </Base>

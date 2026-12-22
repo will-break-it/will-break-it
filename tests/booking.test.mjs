@@ -276,7 +276,7 @@ test('the built booking pages carry the calendar and the email fallback', () => 
         if (!existsSync(path)) throw new Error(path + ' missing: run `npm run build` first.');
         const html = readFileSync(path, 'utf8');
         assert.match(html, /id="bk-grid"/);
-        assert.match(html, /src="\/js\/book\.js"/);
+        assert.match(html, /src="\/js\/book\.js\?v=/);
         assert.match(html, /mailto:contact@williwolff\.com/);
     }
     assert.match(readFileSync('dist/de/termin/index.html', 'utf8'), /Zahlungspflichtig buchen/);
