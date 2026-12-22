@@ -1467,7 +1467,8 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 /* Dropdown. Without scripts it is the browser's own select in the page's look. With
    scripts brief.js hides that select, which still holds the value, and puts a button
    and a list in its place; the list opens with the menu dropdown of transitions.dev. */
-.select { position: relative; }
+/* No wider than its column: a long option ends in dots instead of leaving a narrow screen. */
+.select { position: relative; min-width: 0; }
 .field select { -webkit-appearance: none; appearance: none; padding-right: 2.75rem; text-overflow: ellipsis; cursor: pointer; }
 .select-chevron {
     position: absolute;
