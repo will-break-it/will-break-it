@@ -1415,15 +1415,20 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 }
 .review figcaption strong { color: var(--ink); }
 
-/* Brief: the form and its machine-readable twin, side by side. */
-.brief {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
+/* Brief: the form, and beside it what comes back for filling it in. The same
+   request for machines stands below, on the same two columns. */
+.brief,
+.brief-agent {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
     gap: var(--s-7) var(--s-8);
 }
+@media (max-width: 900px) {
+    .brief, .brief-agent { grid-template-columns: minmax(0, 1fr); }
+}
 
-.brief-form { flex: 1.2 1 420px; min-width: 0; display: grid; gap: var(--s-5); }
+.brief-form { min-width: 0; display: grid; gap: var(--s-5); }
 
 /* Rows keep their own height, so a field does not grow when its neighbour shows a message. */
 .field { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
@@ -1549,9 +1554,9 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 /* It arrives with the panel reveal, over a short way. */
 .brief-status.t-panel-slide { --panel-translate-y: 8px; }
 
-.brief-agent { flex: 1 1 360px; min-width: 0; display: grid; gap: var(--s-3); }
+.brief-agent { row-gap: var(--s-4); margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--border); }
 .brief-agent h2 { font-size: 1.15rem; font-weight: 700; }
-.brief-agent-note { font-size: 0.9rem; color: var(--muted); }
+.brief-agent-note { max-width: 60ch; margin-top: var(--s-2); font-size: 0.9rem; color: var(--muted); }
 .brief-agent-note a { text-decoration: underline; text-underline-offset: 3px; }
 
 .code-block {
@@ -1651,35 +1656,16 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .sent-again:hover { text-decoration-color: currentColor; }
 
 .is-sent > .section-head,
-.is-sent > .brief { display: none; }
-.is-sent > .brief-after {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--s-7) var(--s-8);
-    padding: var(--s-5) 0 var(--s-6);
-}
-.is-sent .back { margin-top: 0; }
-.is-sent .back-list { grid-template-columns: 1fr; gap: 0; }
-.is-sent .back-list > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--border); }
-.is-sent .back-list > div:last-child { border-bottom: none; }
-.is-sent .back-list dd { margin-top: 0; }
-@media (max-width: 760px) {
-    .is-sent > .brief-after { grid-template-columns: 1fr; }
-}
+.is-sent .brief-form,
+.is-sent > .brief-agent { display: none; }
+.is-sent > .brief { padding: var(--s-5) 0 var(--s-6); }
 
-.back { margin-top: var(--s-7); }
+/* What you get back: one row per thing, beside the form and beside the confirmation. */
 .back h2 { font-size: 1.15rem; font-weight: 700; }
-.back-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: var(--s-4) var(--s-6);
-    margin-top: var(--s-4);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--border);
-}
+.back-list { margin-top: var(--s-4); border-top: 1px solid var(--border); }
+.back-list > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--border); }
 .back-list dt { font-weight: 700; color: var(--ink); }
-.back-list dd { margin-top: 2px; font-size: 0.92rem; color: var(--muted); }
+.back-list dd { font-size: 0.92rem; color: var(--muted); }
 
 /* CV formats: two rows of three plain links. */
 .cv-updated { color: var(--text); font-weight: 600; }

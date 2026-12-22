@@ -92,11 +92,57 @@
                         <p class="brief-status t-panel-slide" id="brief-status" data-open="false" role="status" aria-live="polite" hidden></p>
                     </form>
 
-                    <aside class="brief-agent" aria-labelledby="brief-agent-title">
+                    <!-- After a brief has gone out, brief.js hides the form and shows this in its
+                         place, beside "What you get back". Without scripts it is never shown. -->
+                    <div class="sent t-panel-slide" id="brief-sent" data-open="false" tabindex="-1" aria-labelledby="brief-sent-title" hidden>
+                        <span class="sent-tick t-success-check" id="brief-sent-tick" data-state="out" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                        <h2 class="sent-title" id="brief-sent-title"><span lang="en">Brief received.</span><span lang="de">Anfrage erhalten.</span></h2>
+                        <p class="sent-text">
+                            <span lang="en">I read every request myself and reply by email, to <b data-sent-email></b>.</span>
+                            <span lang="de">Ich lese jede Anfrage selbst und antworte per E-Mail an <b data-sent-email></b>.</span>
+                        </p>
+                        <p class="sent-ref" id="brief-sent-ref">
+                            <span class="sent-ref-label"><span lang="en">Reference</span><span lang="de">Referenz</span></span>
+                            <code id="brief-sent-code"></code>
+                            <button type="button" class="sent-copy" id="brief-sent-copy"><span class="t-text-swap" id="brief-sent-copy-label"><span lang="en">Copy</span><span lang="de">Kopieren</span></span></button>
+                        </p>
+                        <button type="button" class="sent-again" id="brief-again"><span lang="en">Send another brief</span><span lang="de">Weitere Anfrage senden</span></button>
+                    </div>
+
+                    <aside class="back" aria-labelledby="back-title">
+                        <h2 id="back-title"><span lang="en">What you get back</span><span lang="de">Was Sie zurückbekommen</span></h2>
+                        <dl class="back-list">
+                            <div>
+                                <dt><span lang="en">Fit</span><span lang="de">Passung</span></dt>
+                                <dd><span lang="en">Whether this is work I take on, and if not, why.</span><span lang="de">Ob ich das Projekt übernehme, und falls nicht, warum.</span></dd>
+                            </div>
+                            <div>
+                                <dt><span lang="en">Scope</span><span lang="de">Umfang</span></dt>
+                                <dd><span lang="en">Three lines on what I would build first.</span><span lang="de">Drei Zeilen dazu, was ich zuerst bauen würde.</span></dd>
+                            </div>
+                            <div>
+                                <dt><span lang="en">Estimate</span><span lang="de">Schätzung</span></dt>
+                                <dd><span lang="en">A range in days and in EUR.</span><span lang="de">Eine Spanne in Tagen und in EUR.</span></dd>
+                            </div>
+                            <div>
+                                <dt>Start</dt>
+                                <dd><span lang="en">The earliest date I can begin.</span><span lang="de">Der früheste Termin, an dem ich anfangen kann.</span></dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+
+                <aside class="brief-agent" aria-labelledby="brief-agent-title">
+                    <div>
                         <h2 id="brief-agent-title"><span lang="en">For agents: the same request as JSON</span><span lang="de">Für Agenten: dieselbe Anfrage als JSON</span></h2>
-                        <div class="code-block">
-                            <button type="button" class="code-copy" id="brief-copy"><span class="t-text-swap" id="brief-copy-label"><span lang="en">Copy</span><span lang="de">Kopieren</span></span></button>
-                            <pre id="brief-json" tabindex="0">POST https://williwolff.com/api/enquiry
+                        <p class="brief-agent-note">
+                            <span lang="en">It follows the form as you type. The contract is in <a href="/openapi.json">openapi.json</a>, the terms in <a href="/hire.json">hire.json</a>, and an MCP server answers at <code>/mcp</code>. A request sent by an agent is labelled as such and answered by a person.</span>
+                            <span lang="de">Es folgt dem Formular beim Tippen. Die Schnittstelle steht in <a href="/openapi.json">openapi.json</a>, die Konditionen in <a href="/hire.json">hire.json</a>, und unter <code>/mcp</code> antwortet ein MCP-Server. Eine Anfrage von einem Agenten wird als solche gekennzeichnet und von einem Menschen beantwortet.</span>
+                        </p>
+                    </div>
+                    <div class="code-block">
+                        <button type="button" class="code-copy" id="brief-copy"><span class="t-text-swap" id="brief-copy-label"><span lang="en">Copy</span><span lang="de">Kopieren</span></span></button>
+                        <pre id="brief-json" tabindex="0">POST https://williwolff.com/api/enquiry
 Content-Type: application/json
 
 {
@@ -107,51 +153,6 @@ Content-Type: application/json
   "budget_eur": "under 10000",
   "submitted_by": "agent"
 }</pre>
-                        </div>
-                        <p class="brief-agent-note">
-                            <span lang="en">It follows the form as you type. The contract is in <a href="/openapi.json">openapi.json</a>, the terms in <a href="/hire.json">hire.json</a>, and an MCP server answers at <code>/mcp</code>. A request sent by an agent is labelled as such and answered by a person.</span>
-                            <span lang="de">Es folgt dem Formular beim Tippen. Die Schnittstelle steht in <a href="/openapi.json">openapi.json</a>, die Konditionen in <a href="/hire.json">hire.json</a>, und unter <code>/mcp</code> antwortet ein MCP-Server. Eine Anfrage von einem Agenten wird als solche gekennzeichnet und von einem Menschen beantwortet.</span>
-                        </p>
-                    </aside>
-                </div>
-
-                <!-- After a brief has gone out, brief.js hides the form above and shows this in its
-                     place, beside "What you get back". Without scripts it is never shown. -->
-                <div class="brief-after">
-                <div class="sent t-panel-slide" id="brief-sent" data-open="false" tabindex="-1" aria-labelledby="brief-sent-title" hidden>
-                    <span class="sent-tick t-success-check" id="brief-sent-tick" data-state="out" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-                    <h2 class="sent-title" id="brief-sent-title"><span lang="en">Brief received.</span><span lang="de">Anfrage erhalten.</span></h2>
-                    <p class="sent-text">
-                        <span lang="en">I read every request myself and reply by email, to <b data-sent-email></b>.</span>
-                        <span lang="de">Ich lese jede Anfrage selbst und antworte per E-Mail an <b data-sent-email></b>.</span>
-                    </p>
-                    <p class="sent-ref" id="brief-sent-ref">
-                        <span class="sent-ref-label"><span lang="en">Reference</span><span lang="de">Referenz</span></span>
-                        <code id="brief-sent-code"></code>
-                        <button type="button" class="sent-copy" id="brief-sent-copy"><span class="t-text-swap" id="brief-sent-copy-label"><span lang="en">Copy</span><span lang="de">Kopieren</span></span></button>
-                    </p>
-                    <button type="button" class="sent-again" id="brief-again"><span lang="en">Send another brief</span><span lang="de">Weitere Anfrage senden</span></button>
-                </div>
-                <div class="back" aria-labelledby="back-title">
-                    <h2 id="back-title"><span lang="en">What you get back</span><span lang="de">Was Sie zurückbekommen</span></h2>
-                    <dl class="back-list">
-                        <div>
-                            <dt><span lang="en">Fit</span><span lang="de">Passung</span></dt>
-                            <dd><span lang="en">Whether this is work I take on, and if not, why.</span><span lang="de">Ob ich das Projekt übernehme, und falls nicht, warum.</span></dd>
-                        </div>
-                        <div>
-                            <dt><span lang="en">Scope</span><span lang="de">Umfang</span></dt>
-                            <dd><span lang="en">Three lines on what I would build first.</span><span lang="de">Drei Zeilen dazu, was ich zuerst bauen würde.</span></dd>
-                        </div>
-                        <div>
-                            <dt><span lang="en">Estimate</span><span lang="de">Schätzung</span></dt>
-                            <dd><span lang="en">A range in days and in EUR.</span><span lang="de">Eine Spanne in Tagen und in EUR.</span></dd>
-                        </div>
-                        <div>
-                            <dt>Start</dt>
-                            <dd><span lang="en">The earliest date I can begin.</span><span lang="de">Der früheste Termin, an dem ich anfangen kann.</span></dd>
-                        </div>
-                    </dl>
-                </div>
-                </div>
+                    </div>
+                </aside>
             </section>
