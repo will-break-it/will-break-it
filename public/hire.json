@@ -9,7 +9,7 @@
   },
   "rate": {
     "from": 75,
-    "to": 110,
+    "to": 85,
     "currency": "EUR",
     "unit": "hour",
     "note": {

@@ -15,7 +15,7 @@
   blockchain and distributed systems, mainframe and legacy modernisation (assessment,
   migration to Java, replacement in steps), and websites, booking systems and mobile apps.
   Delivery is scaled with AI agents and every result is reviewed by him before it ships.
-- **Rate:** 75 to 110 EUR per hour, billed as a freelancer on a contract basis. Where a
+- **Rate:** 75 to 85 EUR per hour, billed as a freelancer on a contract basis. Where a
   project lands in that range depends on scope and length; his quote names the number.
 - **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients include:** Walmart, Target and Amazon (all S&P 500), US state agencies for pensions and healthcare (public sector), and an M&A firm. EU business clients outside Germany are invoiced under the reverse-charge procedure.
 - **Availability:** open to selected contract work. Based in Berlin, works remote or partly
