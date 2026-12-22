@@ -13,8 +13,8 @@ facts:
 proof:
   - label: "Wallet-Indexing-Architektur, veröffentlicht als CIP und Problem Statement"
     href: "https://github.com/will-break-it/wallet-architecture"
-  - label: "Deloitte Systems Delivery and Modernization"
-    href: "https://www.deloitte.com/global/en/services/consulting/services/systems-delivery-modernization.html"
+  - label: "Deloittes Kompetenzzentrum für Anwendungsmodernisierung"
+    href: "https://www.deloitte.com/de/de/services/consulting/services/center-of-excellence-application-modernization.html"
   - label: "SecureCyclon, das Peer-Sampling-Protokoll, das mein Team formal verifiziert hat"
     href: "https://www.iog.io/papers/securecyclon-dependable-peer-sampling"
 ---

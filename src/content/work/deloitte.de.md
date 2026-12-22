@@ -17,8 +17,8 @@ facts:
   stack: "Java, Cobol, Toolchain aus Parser und Codegenerierung, Laufzeit-Emulation"
   result: "16 Mio. Zeilen migriert, 6 Mio. EUR Lizenzkosten pro Jahr gespart, zwei Go-Lives"
 proof:
-  - label: "Deloitte Systems Delivery and Modernization"
-    href: "https://www.deloitte.com/global/en/services/consulting/services/systems-delivery-modernization.html"
+  - label: "Deloittes Kompetenzzentrum für Anwendungsmodernisierung"
+    href: "https://www.deloitte.com/de/de/services/consulting/services/center-of-excellence-application-modernization.html"
 ---
 
 ## Das Problem

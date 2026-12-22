@@ -44,7 +44,7 @@ export const HOME = {
 // sections keep both languages side by side in src/partials.
 export const T = {
     en: {
-        nav: { work: 'Work', services: 'Services', about: 'About', cv: 'CV', menu: 'Menu', pages: 'Pages' },
+        nav: { work: 'Work', services: 'Services', about: 'About', cv: 'CV', menu: 'Menu', pages: 'Pages', footer: 'Footer' },
         sendBrief: 'Send a brief',
         bookCall: 'Book a call',
         bookShort: 'Book',
@@ -71,7 +71,7 @@ export const T = {
         notFound: { title: 'This page does not exist.', text: 'The address may be old or mistyped.', home: 'Home', cv: 'CV', md: 'The site as Markdown' },
     },
     de: {
-        nav: { work: 'Projekte', services: 'Leistungen', about: 'Über mich', cv: 'Lebenslauf', menu: 'Menü', pages: 'Seiten' },
+        nav: { work: 'Projekte', services: 'Leistungen', about: 'Über mich', cv: 'Lebenslauf', menu: 'Menü', pages: 'Seiten', footer: 'Fußzeile' },
         sendBrief: 'Projekt anfragen',
         bookCall: 'Gespräch buchen',
         bookShort: 'Buchen',

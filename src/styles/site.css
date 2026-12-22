@@ -1547,7 +1547,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .brief-status.t-panel-slide { --panel-translate-y: 8px; }
 
 .brief-agent { flex: 1 1 360px; min-width: 0; display: grid; gap: var(--s-3); }
-.brief-agent h3 { font-size: 1.15rem; font-weight: 700; }
+.brief-agent h2 { font-size: 1.15rem; font-weight: 700; }
 .brief-agent-note { font-size: 0.9rem; color: var(--muted); }
 .brief-agent-note a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1666,7 +1666,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 }
 
 .back { margin-top: var(--s-7); }
-.back h3 { font-size: 1.15rem; font-weight: 700; }
+.back h2 { font-size: 1.15rem; font-weight: 700; }
 .back-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));

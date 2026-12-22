@@ -1300,3 +1300,24 @@ test('every project is described in both languages, and llms.txt counts what the
     const count = status => projects.filter(project => project.status === status).length;
     assert.ok(file('/llms.txt').includes(`${projects.length} projects are listed on the site: ${count('live')} still running, ${count('failed')} failed.`));
 });
+
+test('a page works as it is served: addresses readable, nothing fetched from elsewhere, headings in order', () => {
+    const policy = readFileSync(join(dist, '_headers'), 'utf8').match(/Content-Security-Policy: (.*)/)[1];
+    assert.match(policy, /img-src 'self' data:;/);
+    for (const path of pages) {
+        const html = file(path);
+        // Cloudflare hides every email address behind a script unless these comments surround it.
+        const body = html.slice(html.indexOf('<body'));
+        assert.match(body, /^<body[^>]*>\s*<!--email_off-->[\s\S]*<!--\/email_off-->\s*<\/body>/, path);
+        assert.doesNotMatch(html, /<img[^>]*\ssrc="(?:https?:)?\/\//, path + ' shows an image from another site');
+        assert.doesNotMatch(html, /href="http:\/\//, path + ' has a link without https');
+        const markup = html.replace(/<script[\s\S]*?<\/script>/g, '');
+        let last = 0;
+        for (const [, level] of markup.matchAll(/<h([1-6])\b/g)) {
+            assert.ok(level <= last + 1, `${path} goes from h${last} to h${level}`);
+            last = Number(level);
+        }
+        const names = [...markup.matchAll(/<nav\b[^>]*aria-label="([^"]*)"/g)].map(match => match[1]);
+        assert.deepEqual(names, [...new Set(names)], path + ' has two navigations with one name');
+    }
+});
