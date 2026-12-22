@@ -10,7 +10,8 @@
 // - The order is the order on the page: closest to today's work first. Brett Witt's
 //   is from 2015 and about UX/UI work, so it comes last, with its year.
 // - `shownOn` puts a quote on case studies or service pages too, as "work/<key>" or
-//   "services/<key>" (Will, 2026-12-21: Piotr's on the Lace case study, which it is about).
+//   "services/<key>" (Will, 2026-12-21: Piotr's on the Lace case study, which it is about),
+//   or as "book" beside the calendar.
 // - A long quote shows its first paragraph; the rest is in the page, folded, and
 //   opens without a script.
 import type { Lang } from './site';
@@ -26,7 +27,7 @@ interface Review {
     lang: Lang;
     original: string[];
     translation: string[];
-    /** Pages besides the home page that show this quote, as "work/<key>" or "services/<key>". */
+    /** Pages besides the home page that show this quote, as "work/<key>", "services/<key>" or "book". */
     shownOn?: string[];
 }
 const reviews = data as Review[];
@@ -93,6 +94,10 @@ ${review.role ? `<span>${escape(review.role[lang])}</span>` : ''}
 </figcaption>
 </figure>`;
 }
+
+/** The quote beside the calendar on the booking page. */
+export const bookReview = (lang: Lang): string =>
+    reviews.filter(review => review.shownOn?.includes('book')).map(review => figure(review, lang)).join('\n');
 
 /** The quotes about one case study or service, under it; empty when there are none. */
 export function pageReviews(kind: 'work' | 'services', key: string, lang: Lang): string {
