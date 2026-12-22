@@ -1,10 +1,11 @@
 ---
 slug: verteilte-systeme-blockchain
 title: "Verteilte Systeme und Blockchain-Engineering"
+seoTitle: "Freelancer für Blockchain & verteilte Systeme"
 description: "Freiberuflicher Architekt in Berlin für Protokolldesign, event-getriebene Backends und Chain-Indexing. Fünf Jahre Cardano bei IOG, von Wallets bis Konsens."
 lead: "Protokolldesign, event-getriebene Backends und Chain-Indexing. Fünf Jahre Cardano bei IOG, von Wallet-Infrastruktur bis Konsensforschung, davor Enterprise-Migrationen."
 order: 2
-updated: 2026-11-20
+updated: 2026-12-22
 brief: blockchain_distributed
 related: [lace, leios, deloitte]
 facts:

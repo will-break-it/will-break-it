@@ -1,10 +1,11 @@
 ---
 slug: web-mobile-products
 title: "Websites, booking systems and mobile apps"
+seoTitle: "Freelance Web & App Developer, Berlin"
 description: "Freelance engineer in Berlin for websites, booking systems and mobile apps: React Native, native iOS and Android, Supabase, PostgreSQL. Prototype to release."
 lead: "From a business website with online booking to an app in the app store: React Native, native iOS and Android, and backends on Supabase and PostgreSQL. One person who can take a product from idea to release."
 order: 4
-updated: 2026-12-15
+updated: 2026-12-22
 brief: web_mobile
 related: [alwayssandy]
 facts:

@@ -1259,3 +1259,19 @@ test('the home intro: final headline in the HTML, script only on the home pages,
     const js = readFileSync(join(root, 'public/js/hero.js'), 'utf8');
     for (const listener of ['scroll', 'keydown', 'pointerdown']) assert.ok(js.includes("addEventListener('" + listener + "', skip"), 'the intro cannot be skipped by ' + listener);
 });
+
+// From the review of 2026-12-22: visitors and assistants arrive on the inner pages first.
+test('service pages say in the search title that this is freelance work, and every entry says who writes', () => {
+    for (const path of subpages) {
+        const html = file(path);
+        const german = path.startsWith('/de/');
+        assert.match(html, new RegExp(`<p class="article-by"><a href="${german ? '/de/ueber-mich/' : '/about/'}">Willi Wolff</a>, [^<]*Berlin</p>`), path + ' has no byline');
+        const title = html.match(/<title>([^<]*)<\/title>/)[1];
+        if (/\/(services|leistungen)\//.test(path)) { assert.match(title, /Freelanc/, path + ' is titled ' + title); continue; }
+        // A case study keeps the day it went online when it is edited later.
+        const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(node => node['@type'] === 'Article');
+        assert.equal(article.datePublished, '2026-11-21T00:00:00Z', path);
+        assert.ok(article.dateModified >= article.datePublished, path + ' was changed before it was published');
+        assert.ok(html.includes(`property="article:published_time" content="${article.datePublished}"`), path);
+    }
+});

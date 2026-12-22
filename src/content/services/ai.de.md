@@ -1,10 +1,11 @@
 ---
 slug: ki-agenten-automatisierung
 title: "KI-Agenten und Automatisierung, die sich prüfen lassen"
+seoTitle: "KI-Agenten entwickeln lassen: Freelancer in Berlin"
 description: "Freelancer in Berlin für LLM-Pipelines, die Dokumente und E-Mails lesen, Daten extrahieren und Datensätze vorbereiten. Ein Mensch prüft, bevor gespeichert wird."
 lead: "Ich baue Pipelines auf Basis großer Sprachmodelle, die Dokumente und E-Mails lesen, das Wesentliche extrahieren und den Datensatz vorbereiten. Ein Mensch gibt frei, bevor etwas in ein System geschrieben wird, auf das Sie sich verlassen."
 order: 1
-updated: 2026-11-20
+updated: 2026-12-22
 brief: ai_automation
 related: [deal-sourcing]
 facts:

@@ -14,9 +14,13 @@ export interface Entry {
     lang: Lang;
     slug: string;
     title: string;
+    /** The search title, in the words a client searches for. The page's heading stays `title`. */
+    seoTitle: string;
     description: string;
     lead: string;
     order: number;
+    /** First day online, for case studies; `updated` if the file does not say. */
+    published: string;
     updated: string;
     /** project_type preselected in the brief form */
     brief: string;
@@ -53,9 +57,11 @@ function read(file: string, raw: string): Entry {
         kind, key, lang,
         slug: meta.slug,
         title: meta.title,
+        seoTitle: meta.seoTitle ?? meta.title,
         description: meta.description,
         lead: meta.lead,
         order: meta.order ?? 99,
+        published: String(meta.published ?? meta.updated),
         updated: String(meta.updated),
         brief: meta.brief ?? 'other',
         facts: meta.facts ?? {},
