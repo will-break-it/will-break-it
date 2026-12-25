@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-24T22:59:23Z",
+  "generated": "2026-12-25T06:11:05Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 19432,
+    "total": 19475,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,16 +54,16 @@
       },
       {
         "month": "2026-12",
-        "total": 3493
+        "total": 3536
       }
     ]
   },
-  "streakDays": 35,
+  "streakDays": 36,
   "totals": {
-    "contributions": 24679,
+    "contributions": 24722,
     "private": 85,
-    "commits": 19214,
-    "pullRequests": 4437,
+    "commits": 19250,
+    "pullRequests": 4443,
     "reviews": 161,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 19318,
+      "total": 19361,
       "private": 0,
-      "commits": 14249,
-      "prs": 4232,
+      "commits": 14285,
+      "prs": 4238,
       "reviews": 129
     }
   ],
@@ -522,16 +522,11 @@
     },
     {
       "month": "2026-12",
-      "total": 3493,
-      "commits": 2502
+      "total": 3536,
+      "commits": 2538
     }
   ],
   "days": [
-    {
-      "date": "2025-11-24",
-      "total": 19,
-      "commits": 18
-    },
     {
       "date": "2025-11-25",
       "total": 27,
@@ -2149,14 +2144,19 @@
     },
     {
       "date": "2026-12-24",
-      "total": 161,
-      "commits": 135
+      "total": 196,
+      "commits": 165
+    },
+    {
+      "date": "2026-12-25",
+      "total": 8,
+      "commits": 6
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "share": 69.8
+      "share": 69.9
     },
     {
       "name": "PLpgSQL",
@@ -2164,7 +2164,7 @@
     },
     {
       "name": "HTML",
-      "share": 8.6
+      "share": 8.5
     },
     {
       "name": "JavaScript",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-24T22:30:50Z",
+    "at": "2026-12-25T05:06:56Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-24T14:01:23Z",
+      "pushedAt": "2026-12-24T23:01:08Z",
       "language": "JavaScript"
     },
     {
