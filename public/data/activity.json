@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-25T22:59:19Z",
+  "generated": "2026-12-26T05:59:32Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 19492,
-    "activeWeeks": 52,
+    "total": 19503,
+    "activeWeeks": 51,
     "weeksInWindow": 52,
     "months": [
       {
@@ -54,16 +54,16 @@
       },
       {
         "month": "2026-12",
-        "total": 3553
+        "total": 3568
       }
     ]
   },
-  "streakDays": 36,
+  "streakDays": 37,
   "totals": {
-    "contributions": 24739,
+    "contributions": 24754,
     "private": 85,
-    "commits": 19256,
-    "pullRequests": 4450,
+    "commits": 19270,
+    "pullRequests": 4451,
     "reviews": 161,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 19378,
+      "total": 19393,
       "private": 0,
-      "commits": 14291,
-      "prs": 4245,
+      "commits": 14305,
+      "prs": 4246,
       "reviews": 129
     }
   ],
@@ -522,16 +522,11 @@
     },
     {
       "month": "2026-12",
-      "total": 3553,
-      "commits": 2544
+      "total": 3568,
+      "commits": 2558
     }
   ],
   "days": [
-    {
-      "date": "2025-11-25",
-      "total": 27,
-      "commits": 26
-    },
     {
       "date": "2025-11-26",
       "total": 12,
@@ -2149,8 +2144,13 @@
     },
     {
       "date": "2026-12-25",
-      "total": 25,
-      "commits": 12
+      "total": 39,
+      "commits": 26
+    },
+    {
+      "date": "2026-12-26",
+      "total": 1,
+      "commits": 0
     }
   ],
   "languages": [
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-25T22:56:28Z",
+    "at": "2026-12-26T00:42:42Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-25T13:57:14Z",
+      "pushedAt": "2026-12-25T23:01:04Z",
       "language": "JavaScript"
     },
     {
