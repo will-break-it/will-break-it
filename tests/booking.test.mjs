@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 import { CALLS, candidates, freeSlots, zonedToUtc, verifyStripe, manageToken, readToken, forgetGoogleToken } from '../lib/booking.js';
 import { book, paymentDone, paymentExpired, change, slots, describe, forgetBookingCounts } from '../lib/booking-flow.js';
+import { onRequest as bookingEndpoint } from '../functions/api/booking/index.js';
 import { onRequest as webhook } from '../functions/api/booking/stripe.js';
 
 const H = 3600 * 1000;
@@ -156,6 +157,18 @@ test('a free intro call is booked at once and Google invites the guest', async (
     const shown = await describe(env, result.body.manage, 'en', NOW);
     assert.equal(shown.body.state, 'confirmed');
     assert.equal(shown.body.call, 'intro');
+});
+
+test('booking discovery advertises only calls that accept new bookings', async () => {
+    const request = new Request('https://williwolff.com/api/booking');
+    const response = await bookingEndpoint({ request, env });
+    assert.equal(response.status, 200);
+    assert.deepEqual((await response.json()).call, {
+        intro: { minutes: 15, price_eur: 0 },
+        hour: { minutes: 60, price_eur: 150 },
+    });
+    assert.equal((await slots(env, 'short', NOW)).status, 400);
+    assert.equal(calls.length, 0);
 });
 
 test('a retired call is not bookable any more', async () => {

@@ -14,7 +14,9 @@ export async function onRequest({ request, env }) {
             endpoint: 'POST https://williwolff.com/api/booking',
             required: ['call', 'start', 'email'],
             optional: ['name', 'topic', 'locale', 'waiver'],
-            call: Object.fromEntries(Object.entries(CALLS).map(([k, v]) => [k, { minutes: v.minutes, price_eur: v.price / 100 }])),
+            call: Object.fromEntries(Object.entries(CALLS)
+                .filter(([, call]) => !call.retired)
+                .map(([k, v]) => [k, { minutes: v.minutes, price_eur: v.price / 100 }])),
             slots: 'GET https://williwolff.com/api/booking/slots?call=<call>',
             paid_calls: 'Answer with checkout_url; the booking holds only once a person has paid there.',
         });
