@@ -9,7 +9,7 @@ published: 2026-11-21
 updated: 2026-12-28
 brief: migration_assessment
 cta: "Bestandsaufnahme anfragen"
-related: [enterprise]
+related: [enterprise, subcontracting]
 facts:
   client: "Deloitte, für einen großen deutschen Versicherer, einen US-Pensionsfonds mit Sozialversicherungsbehörde, Target und Walmart"
   role: "Software Engineer, dann Lead Engineer (angestellt, ab Februar 2019 als externer Auftragnehmer)"

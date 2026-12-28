@@ -29,13 +29,13 @@ export const PAGES = {
 
 export const HOME = {
     en: {
-        title: 'Willi Wolff – Freelance AI Automation, Web & App Developer',
-        description: 'Freelance software engineer in Berlin for AI automation, custom web and mobile apps and SaaS security reviews. Book a free intro or request an estimate.',
+        title: 'Willi Wolff – Freelance Software Engineer & Architect, Berlin',
+        description: 'I build web and mobile apps, automate workflows with AI and lead engineering teams. Hire me for development, architecture or security reviews from Berlin.',
         ogLocale: 'en_US',
     },
     de: {
-        title: 'Willi Wolff – Freelancer für KI, Web- und App-Entwicklung',
-        description: 'Freiberuflicher Softwareentwickler in Berlin für KI-Automatisierung, Webanwendungen, mobile Apps und IT-Sicherheit. Kostenloses Erstgespräch buchen.',
+        title: 'Willi Wolff – Freier Softwareentwickler & Architekt in Berlin',
+        description: 'Softwareentwicklung und technische Leitung aus Berlin. Ich entwickle Webanwendungen und Apps, automatisiere Abläufe mit KI und prüfe Architektur und Sicherheit.',
         ogLocale: 'de_DE',
     },
 } as const;

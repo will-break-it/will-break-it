@@ -25,7 +25,7 @@ I turn that sequence into an interface description, sample records and repeatabl
 
 I’m based in Berlin. We can walk through a handover on site with caseworkers and engineers. For a statement of work I can specify the records exchanged, who handles exceptions and what demonstrates acceptance. If reporting is the bottleneck, I can [build a repeatable export from a case system](@service/publicdata).
 
-If you already hold a public contract and the project allows subcontracting, I can deliver a defined part of the integration. A public scope, dates and the required evidence are enough to check fit.
+If you already hold a public contract and the project allows subcontracting, I can [take on a defined part of the integration](@service/subcontracting). A public scope, dates and the required evidence are enough to check fit.
 
 For education providers, see [course registration and waiting lists](@service/education).
 

@@ -3,9 +3,11 @@
 > Willi Wolff (goes by Will) is a freelance software engineer and architect in Berlin, for
 > contract work across Germany, Austria, Switzerland and the rest of Europe. Open to selected
 > projects, remote or partly on site, in German or English. Eleven years shipping
-> professionally, writing code since 2008. He built an AI tool that turns questions into repeatable
-> network tests. He automated data entry from deal teasers for an M&A team
-> and built AlwaysSandy for the web, iOS and Android from a shared codebase.
+> professionally, writing code since 2008. He joins teams as a developer or technical
+> lead. He has led teams at Deloitte and IOG, run workshops for Amazon engineers,
+> built AI tools for researchers and launched his own web and mobile products.
+> He also delivers API integrations, migrations and acceptance tests as a
+> subcontractor for agencies and IT consultancies.
 
 ## How to work with him
 

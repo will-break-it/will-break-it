@@ -9,7 +9,7 @@ published: 2026-11-21
 updated: 2026-12-28
 brief: migration_assessment
 cta: "Request an assessment"
-related: [enterprise]
+related: [enterprise, subcontracting]
 facts:
   client: "Deloitte, for a major German insurer, a US state pension fund and social security agency, Target and Walmart"
   role: "Software Engineer, then Lead Engineer (employee, contractor from February 2019)"
