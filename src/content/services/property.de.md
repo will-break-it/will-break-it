@@ -26,3 +26,5 @@ Gehören einem Absender mehrere Wohnungen oder fehlt die Hausnummer, landet die 
 Zum Start reichen anonymisierte Schadensmeldungen und ein Export der Objektkennungen. Wir vergleichen die Vorschläge mit den Entscheidungen Ihres Teams, zählen übersehene Dubletten und messen die Zeit bis zum vollständigen Vorgang. Fehlt eine schreibende Schnittstelle, kann eine geprüfte Importdatei genügen.
 
 Für Hausnummer habe ich den Import von Immobilienangeboten entwickelt, für ein M&A-Team die [Übernahme von E-Mails ins CRM](@work/deal-sourcing). Dauert vor allem das Einholen von Angeboten zu lange, ist ein [Handwerkerportal](@service/procurement) sinnvoll.
+
+Vermieten Sie Lagerräume, verbinde ich die [Buchung mit Zahlung und Zutritt](@service/storage).

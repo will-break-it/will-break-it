@@ -30,3 +30,5 @@ I measure correct fields, records needing correction and review time against the
 For [an M&A team](@work/deal-sourcing), I connected Microsoft Graph, Claude and HubSpot. The system had drafted 45 leads for review by mid-December 2026. For other workflows, see [AI agents and integrations](@service/ai).
 
 If dispatch runs on emailed orders, see [how I handle amendments in a transport management system](@service/logistics).
+
+For other inboxes, see how I [assign requests in Planner](@service/planner) or [route e-invoices to an ERP](@service/invoices).

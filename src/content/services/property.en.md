@@ -26,3 +26,5 @@ If a resident manages several units or the address is incomplete, the message go
 We start with redacted maintenance enquiries and an export of property identifiers. We compare the proposed assignments with your team’s decisions, count missed duplicates and measure the time until a ticket is ready. If the software has no write API, a reviewed import file may be enough.
 
 I’ve built property listing imports for Hausnummer and [email-to-CRM automation](@work/deal-sourcing). If the delay is in collecting contractor quotes, I can also build a [supplier portal](@service/procurement).
+
+If you rent out storage units, I can [connect your booking system to payments and door access](@service/storage).

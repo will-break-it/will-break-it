@@ -7,7 +7,8 @@ const { lang, compact } = Astro.props;
 const de = lang === 'de';
 const examples = list('services', lang).filter(entry => entry.market);
 const groups = [
-    { title: de ? 'Immobilien, Energie und Logistik' : 'Property, energy and logistics', keys: ['property','procurement','solar','utility','logistics'] },
+    { title: de ? 'Immobilien, Energie und Logistik' : 'Property, energy and logistics', keys: ['property','storage','procurement','solar','utility','logistics'] },
+    { title: de ? 'Büro und Buchhaltung' : 'Office and finance teams', keys: ['planner','invoices'] },
     { title: de ? 'Öffentliche Hand und Bildung' : 'Public services and education', keys: ['publicsector','publicdata','education'] },
     { title: de ? 'Praxen, Wartelisten und Pflege' : 'Practices, waiting lists and care', keys: ['waitlist','ergo','dental','physio','osteo','psychotherapy','care'] },
     { title: de ? 'Sport, Musik und Kultur' : 'Sports, music and culture', keys: ['sports','tournaments','coaching','festivals','workshopsart'] },
