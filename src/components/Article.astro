@@ -2,7 +2,7 @@
 // A service page or a case study, rendered from one Markdown file.
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
-import { type Entry, find, list } from '../lib/content';
+import { type Entry, find, list, topicKey } from '../lib/content';
 import { type Lang, T, ORIGIN, PERSON_ID, RATE, PAGES, abs, home } from '../lib/site';
 import { entryCard } from '../lib/previews';
 import { pageReviews } from '../lib/reviews';
@@ -17,8 +17,12 @@ const paths = { en: find(entry.kind, entry.key, 'en').path, de: find(entry.kind,
 const card = entryCard(entry);
 const relatedKind = isWork ? 'services' : 'work';
 const related = entry.related.map(key => find(relatedKind, key, lang));
-const siblings = list(entry.kind, lang).filter(e => e.key !== entry.key);
-const briefHref = `${PAGES.brief[lang]}?type=${entry.brief}`;
+const siblings = list(entry.kind, lang).filter(e => e.key !== entry.key && (!e.market || e.brief === entry.brief))
+    .sort((a, b) => Number(b.brief === entry.brief) - Number(a.brief === entry.brief))
+    .slice(0, 5);
+const focus = topicKey(entry);
+const briefHref = `${PAGES.brief[lang]}?type=${entry.brief}&focus=${focus}`;
+const bookHref = PAGES.book[lang] + '?focus=' + focus;
 const facts = Object.entries(entry.facts) as [keyof typeof t.facts, string][];
 
 const page = abs(entry.path);
@@ -59,7 +63,7 @@ const main = isWork
             { '@type': 'Place', name: 'Europe' },
         ],
         // schema.org has no language on a Service itself; it sits on the channel it is ordered through.
-        availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(PAGES.brief[lang]), availableLanguage: ['de', 'en'] },
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(briefHref), availableLanguage: ['de', 'en'] },
         offers: {
             '@type': 'Offer',
             priceSpecification: {
@@ -86,7 +90,7 @@ const pageTitle = withName.length <= 65 ? withName : entry.seoTitle;
 const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base lang={lang} title={pageTitle} description={entry.description} path={entry.path} paths={paths} jsonld={jsonld} ogType={isWork ? 'article' : 'website'} card={card} published={entry.published} updated={entry.updated} markdownPath={entry.markdownPath}>
-    <main class="page" id="top">
+    <main class="page" id="top" data-sector={focus} data-type={entry.brief}>
         <div class="content">
             <article class="article">
                 <nav class="article-crumb" aria-label={lang === 'de' ? 'Pfad' : 'Breadcrumb'}>
@@ -99,8 +103,8 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
                     {/* Most visitors land here from a search, so the page says who is writing. */}
                     <p class="article-by"><a href={PAGES.about[lang]}>Willi Wolff</a>, {t.byline}</p>
                     <div class="article-actions">
-                        <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
-                        <a class="btn btn-lg" href={briefHref}>{t.sendBrief}</a>
+                        <a class="btn btn-primary btn-lg" href={bookHref}>{t.bookCall}</a>
+                        <a class="btn btn-lg" href={briefHref}>{entry.cta ?? t.sendBrief}</a>
                         <a class="text-link" href={entry.markdownPath}>{t.markdown}</a>
                     </div>
                 </header>
@@ -134,10 +138,11 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
 
                 <section class="article-cta" aria-labelledby="cta-title">
                     <h2 id="cta-title">{t.similar}</h2>
+                    {entry.prompt && <p>{entry.prompt}</p>}
                     <p>{t.similarText}</p>
                     <div class="article-actions">
-                        <a class="btn btn-primary btn-lg" href={PAGES.book[lang]}>{t.bookCall}</a>
-                        <a class="btn btn-lg" href={briefHref}>{t.sendBrief}</a>
+                        <a class="btn btn-primary btn-lg" href={bookHref}>{t.bookCall}</a>
+                        <a class="btn btn-lg" href={briefHref}>{entry.cta ?? t.sendBrief}</a>
                         <a class="text-link" href={`/willi-wolff-cv-${lang}.pdf`} download>CV (PDF)</a>
                     </div>
                 </section>
@@ -145,6 +150,7 @@ const updated = new Date(entry.updated + 'T00:00:00Z').toLocaleDateString(lang =
                 <div class="side-list" style="margin-top: var(--s-7)">
                     <h2 class="list-head">{isWork ? (lang === 'de' ? 'Weitere Fallstudien' : 'More case studies') : t.moreServices}</h2>
                     <ul>{siblings.map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
+                    <a class="jump-link" href={PAGES.services[lang] + '#industries'}>{lang === 'de' ? 'Alle Branchen und Anwendungen' : 'All industries and use cases'}</a>
                 </div>
                 <p class="article-meta">{t.updated}: <time datetime={entry.updated}>{updated}</time></p>
             </article>

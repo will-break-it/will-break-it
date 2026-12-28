@@ -1,13 +1,13 @@
 ---
 slug: ai-agents-automation
 title: "AI agents and automation, built to be checked"
-seoTitle: "Freelance AI Agent & LLM Developer, Berlin"
-description: "Freelance engineer in Berlin for LLM pipelines that read documents and email, extract data and draft records, with human review before anything is saved."
-lead: "I build pipelines on large language models that read documents and email, extract what matters and draft the record. A person approves before anything is written to a system you rely on."
+seoTitle: "Freelance AI Automation and AI Agent Developer, Berlin"
+description: "I integrate AI agents with your APIs, testing tools and business systems. See how teams use language models to run experiments and process documents."
+lead: "I connect AI agents to the tools your team uses. A question becomes a repeatable test. An email becomes a CRM draft. Your team can inspect what happens in between."
 order: 1
-updated: 2026-12-22
+updated: 2026-12-28
 brief: ai_automation
-related: [deal-sourcing]
+related: [experiments, deal-sourcing]
 facts:
   stack: "TypeScript, Claude API, OpenRouter, MCP, structured outputs, Zod, pgvector, Whisper, Microsoft Graph, HubSpot API"
 proof:
@@ -16,6 +16,12 @@ proof:
   - label: "This site's own MCP server, the source code"
     href: "https://github.com/will-break-it/will-break-it/blob/main/functions/mcp.js"
 ---
+
+## Getting people to use it
+
+At IOG I built a [tool for repeatable network tests](@work/experiments). Researchers could write their own experiments. What mattered was giving them a specification they could check, edit and run again on the next release.
+
+I use a similar approach in [document automation](@service/documents). The team can see the source and decide whether to accept the proposed record.
 
 ## What I take on
 
@@ -46,3 +52,5 @@ In Dump it!, my own note-taking app, a two-phase pipeline classified intent with
 ## What it is not
 
 I do not sell a platform or a chatbot product. You get code in your repository, running on your infrastructure, that your team can read and change.
+
+For a shared inbox, see how I would [group duplicate repair requests for a property manager](@service/property) or [reconcile delivery notes and invoices in a care home](@service/care).

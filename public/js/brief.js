@@ -115,6 +115,7 @@
         const l = lang();
         form.querySelectorAll('option[data-en]').forEach(o => { o.textContent = o.getAttribute('data-' + l); });
         form.querySelectorAll('[data-placeholder-en]').forEach(el => { el.placeholder = el.getAttribute('data-placeholder-' + l); });
+        if (window.wwFocus?.prompt && form.elements.project_type.value === window.wwFocus.type) form.elements.summary.placeholder = window.wwFocus.prompt;
         copyLabel.textContent = T[l].copy;
     }
 
@@ -227,6 +228,7 @@
         section.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     }
     function hideSent() {
+        started = false;
         section.classList.remove('is-sent');
         sentBox.hidden = true;
         sentBox.setAttribute('data-open', 'false');
@@ -304,6 +306,14 @@
         }
     });
 
+    let started = false;
+    function startBrief(event) {
+        if (started || !event.target.matches('[name="summary"], [name="email"], [name="project_type"], [name="timeline"], [name="budget_eur"]')) return;
+        started = true;
+        if (window.wwTrack) window.wwTrack('brief-start', { lang: document.documentElement.lang });
+    }
+    form.addEventListener('input', startBrief);
+    form.addEventListener('change', startBrief);
     form.addEventListener('input', preview);
     form.addEventListener('change', preview);
 
@@ -326,11 +336,19 @@
     });
 
     // Service pages and case studies link here with ?type=<kind of project>.
-    const wanted = new URLSearchParams(location.search).get('type');
+    const wanted = new URLSearchParams(location.search).get('type') || window.wwFocus?.type;
     const kind = form.elements.project_type;
     if (wanted && kind && Array.from(kind.options).some(o => o.value === wanted)) kind.value = wanted;
+    const toggle = document.getElementById('lang-toggle');
+    const syncType = () => {
+        if (toggle) toggle.search = '?type=' + encodeURIComponent(kind.value) + (window.wwFocus?.query || '');
+        localise();
+    };
+    if (wanted) syncType();
+    else localise();
+    form.addEventListener('reset', () => setTimeout(syncType, 0));
+    kind.addEventListener('change', syncType);
 
-    localise();
     preview();
 
     // --- dropdowns ---------------------------------------------------------

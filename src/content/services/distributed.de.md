@@ -4,8 +4,8 @@ title: "Verteilte Systeme und Blockchain-Engineering"
 seoTitle: "Freelancer für Blockchain & verteilte Systeme"
 description: "Freiberuflicher Architekt in Berlin für Protokolldesign, event-getriebene Backends und Chain-Indexing. Fünf Jahre Cardano bei IOG, von Wallets bis Konsens."
 lead: "Protokolldesign, event-getriebene Backends und Chain-Indexing. Fünf Jahre Cardano bei IOG, von Wallet-Infrastruktur bis Konsensforschung, davor Enterprise-Migrationen."
-order: 2
-updated: 2026-12-22
+order: 4
+updated: 2026-12-28
 brief: blockchain_distributed
 related: [lace, leios, deloitte]
 facts:
@@ -36,7 +36,7 @@ Ich schreibe das Design zuerst auf, in einer Form, über die sich streiten läss
 - **Lace Wallet, IOG.** Ich habe die Neuarchitektur vom Polling- zum event-getriebenen Backend geleitet: 45 % weniger Latenz und über 60 % geringere Infrastrukturkosten. Der eigene Chain-Indexer verarbeitet mehr als 2.000 Transaktionen pro Sekunde.
 - **Ouroboros Leios, IOG.** Ich habe Forschung und Entwicklung mit einem achtköpfigen Team geleitet und bin Hauptautor von CIP-0164, der Spezifikation für Cardanos Hochdurchsatz-Protokoll.
 - **Cardano PubSub, IOG.** Ich habe ein vierköpfiges Team durch die formale Verifikation eines Peer-Sampling-Protokolls geführt und den Prototyp gebaut.
-- **Amazon, über IOG.** Workshops für mehr als 100 Engineers zum eUTxO-Modell und Unterstützung beim Deployment-Konzept für Cardano- und Midnight-Nodes.
+- **Amazon, über IOG.** [Workshops](@service/workshops) für über 100 Entwickler und Führungskräfte zum eUTxO-Modell und Unterstützung beim Deployment-Konzept für Cardano- und Midnight-Nodes.
 - **Mobility Data Lab.** Eine Over-the-Air-Update-Pipeline für vernetzte Fahrzeuge, mit Embedded Rust auf dem Gerät und Rollback.
 
 ## Wann ich gut passe

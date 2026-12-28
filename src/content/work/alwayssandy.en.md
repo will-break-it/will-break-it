@@ -5,9 +5,9 @@ description: "Case study: AlwaysSandy, a social network for beach volleyball pla
 lead: "AlwaysSandy is my own product: a social network where beach volleyball players find coaches, sessions and each other. It runs on web, iOS and Android from one React Native codebase and holds over 170,000 player profiles."
 order: 5
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-28
 brief: web_mobile
-related: [product]
+related: [tournaments, coaching, product]
 facts:
   client: "Own product"
   role: "Founder and engineer"
@@ -30,6 +30,16 @@ A social network for the sport, started on Berlin's sand courts.
 - **Profiles for players.** Over 170,000 player profiles, so that people can find each other.
 - **Coaches and sessions.** Players find coaches and their sessions and book them.
 - **One codebase, three platforms.** The web app, the iOS app and the Android app are built from a single React Native codebase. A feature ships once and reaches every user.
+
+## From the tournament calendar to the court
+
+I integrate tournament organisers and bring together data from regional associations across countries. Players can use the [tournament calendar and partner search](@service/tournaments) to find an event and someone to play with that weekend.
+
+Coaches schedule sessions, players sign up and the coach records who actually attended. [Scheduling and attendance](@service/coaching) work on the web and in the mobile apps.
+
+## Where the same ideas travel
+
+I integrated a European beachwear store. A beach camp integration is a possibility for the future. For a [music festival](@service/festivals) I would adapt the calendar and shop experience to programme changes and merchandise. An [art studio](@service/workshopsart) could extend session booking to cover equipment as well.
 
 ## Why one codebase
 

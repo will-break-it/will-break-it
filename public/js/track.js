@@ -3,7 +3,7 @@
 // matter: clicks on "Book a call", "Send a brief" and the CV (as data-umami-event
 // attributes, which Umami sends before the browser leaves the page), and
 // window.wwTrack for book.js and brief.js. Events carry no name, email or text the
-// visitor typed: only the kind of call, the language and where a click came from.
+// visitor typed. A sector is a public page key, validated on forms by focus.js.
 (function () {
     // Addresses go to the statistics without query or hash, the referrer too:
     // a link that manages a booking carries its token in the query.
@@ -13,6 +13,7 @@
         return payload;
     };
 
+    var sector = document.querySelector('main[data-sector]')?.dataset;
     var queue = [];
     var send = function (name, data) {
         try { if (window.umami && typeof window.umami.track === 'function') return window.umami.track(name, data) || true; } catch (e) {}
@@ -21,6 +22,7 @@
     // Returns a promise that settles once the event is on its way (or after a short wait),
     // so a caller about to leave the page can wait for it.
     window.wwTrack = function (name, data) {
+        if (sector) data = Object.assign({}, data, { focus: sector.sector });
         var sent = send(name, data);
         if (sent) return Promise.resolve(sent).catch(function () {});
         queue.push([name, data]);
@@ -48,7 +50,13 @@
             if (path === '/book/' || path === '/de/termin/') name = 'book-call-click';
             else if (path === '/brief/' || path === '/de/anfrage/') name = 'brief-click';
             else if (/^\/willi-wolff-cv-(en|de)\.pdf$/.test(path)) name = 'cv-download';
-            if (!name) return;
+            if (!name || link.id === 'lang-toggle') return;
+            if (sector && name !== 'cv-download') {
+                if (name === 'brief-click' && !url.searchParams.has('type')) url.searchParams.set('type', sector.type);
+                url.searchParams.set('focus', sector.sector);
+                link.setAttribute('href', url.pathname + url.search + url.hash);
+                link.setAttribute('data-umami-event-focus', sector.sector);
+            }
             link.setAttribute('data-umami-event', name);
             link.setAttribute('data-umami-event-from', from);
             link.setAttribute('data-umami-event-lang', name === 'cv-download' ? (path.indexOf('-de.pdf') > 0 ? 'de' : 'en') : lang);

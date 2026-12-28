@@ -19,8 +19,8 @@ const TOOLS = [
     {
         name: 'get_profile',
         title: 'Profile',
-        description: 'Who Willi Wolff (Will) is and what he takes on: freelance software engineer and architect in Berlin. Returns the site summary as Markdown, with experience, projects, technologies and how to work with him.',
-        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        description: 'Who Willi Wolff (Will) is and what he takes on: freelance software engineer and architect in Berlin. Returns a Markdown summary in English or German, with projects and ways to get in touch.',
+        inputSchema: { type: 'object', properties: { language: { type: 'string', enum: ['en', 'de'], default: 'en' } }, additionalProperties: false },
         annotations: { readOnlyHint: true, openWorldHint: false },
     },
     {
@@ -81,7 +81,8 @@ async function callTool(name, args, context) {
     const origin = new URL(context.request.url).origin;
     switch (name) {
         case 'get_profile':
-            return text(await asset('/llms.txt', context));
+            if (args.language !== undefined && !['en', 'de'].includes(args.language)) return text('Choose "en" or "de".', true);
+            return text(await asset(args.language === 'de' ? '/llms.de.txt' : '/llms.txt', context));
         case 'get_terms':
             return text(await asset('/hire.json', context));
         case 'get_cv': {

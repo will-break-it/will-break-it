@@ -10,7 +10,7 @@
 // 3. Every page has a second form for agents. The HTML carries navigation,
 //    icons and scripts, which is noise to a model. An agent gets the same
 //    facts as Markdown instead, when it asks for Markdown or announces itself
-//    as an assistant fetching a page for a user: the text of /llms.txt for the
+//    as an assistant fetching a page for a user: the localised profile for the
 //    home page, and the page's own `.md` twin for service pages and case
 //    studies.
 //
@@ -38,9 +38,8 @@ function wantsMarkdown(request, url) {
 // Where the Markdown for a page lives, or null when the page has none.
 function markdownSource(pathname) {
     const path = pathname.replace(/index\.html$/, '');
-    // llms.txt exists in English only, so the German home page answers with
-    // the English text and names the English page as its original.
-    if (path === '/' || path === '/de/') return { source: '/llms.txt', canonical: '/', language: 'en' };
+    if (path === '/') return { source: '/llms.txt', canonical: '/', language: 'en' };
+    if (path === '/de/') return { source: '/llms.de.txt', canonical: '/de/', language: 'de' };
     // The about pages hold the CV, which exists as Markdown in both languages.
     if (path === '/about/') return { source: '/cv.md', canonical: '/about/' };
     if (path === '/de/ueber-mich/') return { source: '/cv.de.md', canonical: '/de/ueber-mich/' };

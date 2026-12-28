@@ -6,9 +6,9 @@ description: "Fallstudie: event-getriebene Neuarchitektur des Cardano-Wallets La
 lead: "Lace ist das Light Wallet von IOG für Cardano. Das Backend fragte die Chain für jedes Wallet per Polling ab. Ich habe den Umbau zu einem event-getriebenen Design geleitet: 45 % weniger Latenz und über 60 % geringere Infrastrukturkosten."
 order: 2
 published: 2026-11-21
-updated: 2026-12-22
+updated: 2026-12-28
 brief: blockchain_distributed
-related: [distributed]
+related: [performance, distributed, architecture]
 facts:
   client: "Input Output Global (IOG)"
   role: "Technical Architect"

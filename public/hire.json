@@ -27,9 +27,18 @@
   "clients": ["Walmart", "Target", "Amazon", "US state agencies for pensions and healthcare", "an M&A firm"],
   "takes_on": [
     "AI agents and automation",
+    "Websites, booking systems and mobile apps",
+    "Multi-tenant SaaS and procurement portals",
+    "Application security remediation",
+    "Architecture review",
+    "SaaS security review",
+    "Technical workshop",
+    "Performance and cloud costs",
+    "Document automation",
+    "Software takeover",
+    "Migration assessment",
     "Blockchain and distributed systems",
-    "Mainframe and legacy modernisation",
-    "Websites, booking systems and mobile apps"
+    "Mainframe and legacy modernisation"
   ],
   "skills": {
     "languages": ["TypeScript", "JavaScript", "Rust", "Swift", "Kotlin", "Java", "Python", "Haskell", "Agda"],
@@ -75,5 +84,6 @@
     "de": "https://williwolff.com/de/ueber-mich/"
   },
   "profile": "https://williwolff.com/llms.txt",
-  "updated": "2026-12-22"
+  "profile_de": "https://williwolff.com/llms.de.txt",
+  "updated": "2026-12-28"
 }

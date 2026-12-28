@@ -3,6 +3,7 @@
 // shows the four lanes with their stacks and results; Work lists the case
 // studies and, below them, every project with its figures. Both were sections
 // of the home page until December 2026.
+import IndustryLinks from './IndustryLinks.astro';
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { type Kind, list } from '../lib/content';
@@ -25,28 +26,28 @@ const TEXT = {
         en: {
             title: 'Freelance software engineering services – Willi Wolff',
             h1: 'What I take on',
-            description: 'Four kinds of contract work by a freelance software engineer and architect in Berlin: AI agents, distributed systems, legacy modernisation, web and mobile.',
-            lead: 'Four kinds of contract work, each with a project behind it. Every page says what I take on, how I build it and where I have done it before.',
+            description: 'Software development and consulting in Berlin and across Europe. Explore AI automation, custom web and mobile apps, booking systems and security reviews.',
+            lead: 'Show me where you still copy data by hand or where your customers get stuck. I build AI workflows, web platforms and mobile apps with your team.',
         },
         de: {
             title: 'Leistungen als freiberuflicher Softwareentwickler – Willi Wolff',
             h1: 'Was ich übernehme',
-            description: 'Vier Arten von Projektarbeit eines freiberuflichen Softwareentwicklers in Berlin: KI-Agenten, verteilte Systeme, Legacy-Modernisierung, Web, Mobile.',
-            lead: 'Vier Arten von Projektarbeit, jeweils mit einem Projekt dahinter. Jede Seite sagt, was ich übernehme, wie ich es baue und wo ich es schon gemacht habe.',
+            description: 'Softwareentwicklung und Beratung aus Berlin für DACH und Europa. KI-Automatisierung, Web- und App-Entwicklung, Buchungssysteme und IT-Sicherheit.',
+            lead: 'Zeigen Sie mir, wo Sie noch Daten abtippen oder Ihre Kunden hängen bleiben. Mit Ihrem Team entwickle ich KI-Automatisierungen, Webplattformen und mobile Apps.',
         },
     },
     work: {
         en: {
             title: 'Case studies: client and product work – Willi Wolff',
             h1: 'Case studies',
-            description: 'Five case studies by Willi Wolff: an LLM pipeline in production, a wallet re-architecture, a protocol specification, a mainframe migration and a mobile app.',
-            lead: 'Five projects written up around the problem, what I built and what came of it. Below them, everything else I have worked on.',
+            description: 'Six software projects by Willi Wolff, from AI-assisted network tests and a mainframe migration to a wallet backend and an app for three platforms.',
+            lead: 'Six projects written up around the problem, what I built and what came of it. Below them, everything else I have worked on.',
         },
         de: {
             title: 'Fallstudien: Kunden- und Produktarbeit – Willi Wolff',
             h1: 'Fallstudien',
-            description: 'Fünf Fallstudien von Willi Wolff: eine LLM-Pipeline in Produktion, eine Wallet-Neuarchitektur, eine Protokollspezifikation, eine Migration und eine App.',
-            lead: 'Fünf Projekte, aufgeschrieben entlang des Problems, dessen, was ich gebaut habe, und dessen, was daraus wurde. Darunter alles Weitere, woran ich gearbeitet habe.',
+            description: 'Sechs Softwareprojekte von Willi Wolff, von KI-gestützten Netzwerktests und Mainframe-Migration bis zum Wallet-Backend und einer App für drei Plattformen.',
+            lead: 'Sechs Projekte, aufgeschrieben entlang des Problems, dessen, was ich gebaut habe, und dessen, was daraus wurde. Darunter alles Weitere, woran ich gearbeitet habe.',
         },
     },
 } as const;
@@ -102,6 +103,7 @@ const jsonld = {
                     </ul>
                 )}
             </article>
+            {!isWork && <IndustryLinks lang={lang} />}
             {isWork
                 ? <Fragment set:html={localize(now, lang) + localize(projects, lang)} />
                 : <Fragment set:html={localize(lanes, lang)} />}
@@ -117,7 +119,7 @@ const jsonld = {
                 </section>
                 <div class="side-list" style="margin-top: var(--s-7)">
                     <h2 class="list-head">{isWork ? t.allServices : t.allWork}</h2>
-                    <ul>{list(isWork ? 'services' : 'work', lang).map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
+                    <ul>{list(isWork ? 'services' : 'work', lang).filter(item => !item.market).map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
                 </div>
             </div>
             <Footer lang={lang} />

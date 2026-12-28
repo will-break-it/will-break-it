@@ -4,8 +4,8 @@ title: "Websites, Buchungssysteme und Mobile-Apps"
 seoTitle: "Freelance-Webentwickler & App-Entwickler, Berlin"
 description: "Freelancer in Berlin für Websites, Buchungssysteme und Mobile-Apps: React Native, natives iOS und Android, Supabase, PostgreSQL. Vom Prototyp bis zum Release."
 lead: "Von der Unternehmenswebsite mit Online-Buchung bis zur App im App Store: React Native, natives iOS und Android, Backends mit Supabase und PostgreSQL. Eine Person, die ein Produkt von der Idee bis zum Release bringt."
-order: 4
-updated: 2026-12-22
+order: 2
+updated: 2026-12-28
 brief: web_mobile
 related: [alwayssandy]
 facts:
@@ -42,3 +42,7 @@ Ich baue früh eine erste lauffähige Version und gebe sie Nutzern in die Hand. 
 ## Wann ich gut passe
 
 Sie brauchen eine Website, ein Buchungssystem oder eine App von jemandem, der App, Backend und Release abdeckt und früh sagt, wenn ein Feature mehr kostet, als es wert ist.
+
+Eine [Monteur-App für Solarteure](@service/solar) muss einen Tag ohne Empfang überstehen. Bei der [Platzbuchung im Sportverein](@service/sports) können zwei Leute gleichzeitig den letzten Platz buchen wollen. Genau solche Fälle teste ich zuerst.
+
+Für Praxen verbinde ich [digitale Wartelisten](@service/waitlist) mit dem Kalender. Für Veranstalter entwickle ich [Festival-Apps](@service/festivals), die Programmänderungen bis in die persönlichen Favoriten übernehmen.

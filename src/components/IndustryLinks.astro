@@ -1,0 +1,50 @@
+---
+import { list } from '../lib/content';
+import type { Lang } from '../lib/site';
+
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact } = Astro.props;
+const de = lang === 'de';
+const examples = list('services', lang).filter(entry => entry.market);
+const groups = [
+    { title: de ? 'Immobilien, Energie und Logistik' : 'Property, energy and logistics', keys: ['property','procurement','solar','utility','logistics'] },
+    { title: de ? 'Öffentliche Hand und Bildung' : 'Public services and education', keys: ['publicsector','publicdata','education'] },
+    { title: de ? 'Praxen, Wartelisten und Pflege' : 'Practices, waiting lists and care', keys: ['waitlist','ergo','dental','physio','osteo','psychotherapy','care'] },
+    { title: de ? 'Sport, Musik und Kultur' : 'Sports, music and culture', keys: ['sports','tournaments','coaching','festivals','workshopsart'] },
+    { title: de ? 'Plattformen und IT-Sicherheit' : 'Platforms and security', keys: ['tenants','cybersecurity','ugc'] },
+];
+const grouped = groups.flatMap(group => group.keys);
+if (new Set(grouped).size !== grouped.length || examples.length !== grouped.length || examples.some(e => !grouped.includes(e.key))) {
+    throw new Error('Each example needs exactly one industry group');
+}
+---
+<nav id="industries" aria-labelledby="industries-title">
+    <div class="section-head">
+        <h2 id="industries-title">{de ? 'Branchen und Anwendungen' : 'Industries and use cases'}</h2>
+        <p>{de ? 'Was ich für Sie entwickeln kann und wie ich anfangen würde.' : 'What I can build for you and where I’d start.'}</p>
+    </div>
+    {groups.map(group => (
+        <details open={!compact}>
+            <summary>{group.title}</summary>
+            <ul>
+                {group.keys.map(key => examples.find(entry => entry.key === key)!).map(entry => (
+                    <li><a href={entry.path}>{entry.title}<span aria-hidden="true">→</span></a></li>
+                ))}
+            </ul>
+        </details>
+    ))}
+</nav>
+<style>
+    nav { padding-top: var(--s-7); }
+    details { border-top: 1px solid var(--border); }
+    summary { cursor: pointer; display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) 0; color: var(--ink); font-size: 1.125rem; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--brand-strong); }
+    details[open] summary::after { content: '−'; }
+    summary:hover, summary:focus-visible { color: var(--brand-strong); }
+    ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-6); list-style: none; padding: 0; }
+    li { min-width: 0; }
+    a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: var(--s-3) 0; font-weight: 600; color: var(--ink); }
+    a:hover, a:focus-visible, span { color: var(--brand-strong); }
+    @media (max-width: 48rem) { ul { grid-template-columns: 1fr; } }
+</style>

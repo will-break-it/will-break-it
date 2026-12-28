@@ -6,8 +6,9 @@ description: "Case study: programmatic Cobol and mainframe-to-Java migrations at
 lead: "At Deloitte I worked on programmatic migrations that move mainframe applications to Java without rewriting them by hand. As lead engineer I ran the migration of 16 million lines of code for a German insurer, which saves the client 6 million EUR a year in licence costs."
 order: 4
 published: 2026-11-21
-updated: 2026-12-22
-brief: backend_architecture
+updated: 2026-12-28
+brief: migration_assessment
+cta: "Request an assessment"
 related: [enterprise]
 facts:
   client: "Deloitte, for a major German insurer, a US state pension fund and social security agency, Target and Walmart"
@@ -46,3 +47,9 @@ I then moved to Ulm, Germany, and was promoted to lead within 24 months. There I
 - Two production go-lives on separate projects: the German insurer, and a US state pension fund and social security agency.
 
 This was work in teams at Deloitte, as an employee and from February 2019 as a contractor. I name it here because the same skills apply to contract work today: reading a large legacy system, changing it safely and proving that it still does what it did.
+
+## Getting a second team up to speed
+
+I ran a design workshop that brought an engineering team in India into the project. We started with the parser for a proprietary language. Its output gave both teams a shared way to discuss what a program meant before generating Java.
+
+If you face the same choice, I can [assess which parts to migrate, replace or keep](@service/enterprise).

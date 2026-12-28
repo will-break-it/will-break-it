@@ -5,9 +5,9 @@ description: "Fallstudie: Leitung von Forschung und Entwicklung für Ouroboros L
 lead: "Ouroboros Leios ist das Protokoll, das Cardanos Durchsatz erhöht. Ich habe Forschung und Entwicklung bei IOG mit einem achtköpfigen Team geleitet und bin Hauptautor von CIP-0164, der Spezifikation, nach der die Teams implementieren."
 order: 3
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-28
 brief: blockchain_distributed
-related: [distributed]
+related: [distributed, workshops]
 facts:
   client: "Input Output Global (IOG)"
   role: "Technical Architect. Seit Oktober 2026 wieder als Engineer und Architekt bei Leios"

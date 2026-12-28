@@ -31,6 +31,7 @@
     "/hire.json": {
       "get": { "operationId": "getTerms", "summary": "Availability, rate, engagement, location, languages and contact routes", "responses": { "200": { "description": "Terms as JSON." } } }
     },
+    "/llms.de.txt": { "get": { "operationId": "getProfileDe", "summary": "Profil, Leistungen und Fallstudien auf Deutsch", "responses": { "200": { "description": "Profil als Markdown." } } } },
     "/llms.txt": {
       "get": { "operationId": "getProfile", "summary": "The whole site as Markdown", "responses": { "200": { "description": "Profile, experience, projects and how to work with him." } } }
     },
@@ -52,7 +53,7 @@
           "summary": { "type": "string", "minLength": 10, "maxLength": 6000, "description": "The problem, what exists today, what done looks like." },
           "name": { "type": "string", "maxLength": 120 },
           "company": { "type": "string", "maxLength": 160 },
-          "project_type": { "type": "string", "enum": ["ai_automation", "backend_architecture", "blockchain_distributed", "web_mobile", "other"], "default": "other" },
+          "project_type": { "type": "string", "enum": ["ai_automation", "backend_architecture", "architecture_review", "security_review", "technical_workshop", "backend_performance", "document_automation", "software_takeover", "migration_assessment", "blockchain_distributed", "web_mobile", "other"], "default": "other" },
           "timeline": { "type": "string", "maxLength": 300, "examples": ["start in January, about 8 weeks"] },
           "budget_eur": { "type": "string", "maxLength": 80, "examples": ["10000-40000"] },
           "engagement": { "type": "string", "enum": ["hourly", "fixed_price", "unsure"], "default": "unsure" },

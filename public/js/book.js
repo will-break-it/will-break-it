@@ -17,6 +17,7 @@
         if (window.wwTrack) return go();
         return new Promise(resolve => document.addEventListener('DOMContentLoaded', () => resolve(go()), { once: true }));
     };
+    if (window.wwFocus?.prompt) $('bk-topic').placeholder = window.wwFocus.prompt;
     const pick = $('bk-pick');
     const form = $('bk-form');
     const status = $('bk-status');
@@ -53,16 +54,26 @@
     }
 
     // --- step 1 ---------------------------------------------------------------
+    let latestLoad = 0;
     async function load() {
+        const request = ++latestLoad;
+        const sooner = $('bk-sooner');
+        sooner.hidden = true;
+        dayHead.textContent = '';
+        $('bk-prev').disabled = $('bk-next').disabled = true;
         grid.textContent = '';
         slotBox.textContent = '';
         month.textContent = T.loading;
         state.time = '';
         go.disabled = true;
-        const { status: code, data } = await api('/api/booking/slots?call=' + encodeURIComponent(state.call));
-        if (code !== 200 || !data.ok) {
+        const { status: code, data } = await api('/api/booking/slots?call=' + encodeURIComponent(state.call))
+            .catch(() => ({ status: 0, data: {} }));
+        if (request !== latestLoad) return;
+        if (code !== 200 || !data?.ok || !Array.isArray(data.slots)) {
+            sooner.hidden = state.mode !== 'book';
+            if (state.mode === 'book') track('booking-availability-error', { call: state.call, status: code });
             month.textContent = '';
-            say(data.error || T.noTimes, true);
+            say(data?.error || T.calendarUnavailable, true);
             return;
         }
         state.byDay = new Map();
@@ -73,6 +84,11 @@
             state.byDay.get(k).push(d);
         }
         const first = data.slots.length ? new Date(data.slots[0]) : new Date();
+        if (state.mode === 'book') {
+            const wait = data.slots.length ? Math.max(0, Math.floor((first.getTime() - Date.now()) / 86400000)) : null;
+            sooner.hidden = wait !== null && wait < 3;
+            track('booking-availability', { call: state.call, wait_days: wait ?? 'none' });
+        }
         state.year = first.getFullYear();
         state.month = first.getMonth();
         state.day = data.slots.length ? keyOf(first) : '';
@@ -159,10 +175,18 @@
     $('bk-prev').addEventListener('click', () => shiftMonth(-1));
     $('bk-next').addEventListener('click', () => shiftMonth(1));
 
+    function selectCall(call) {
+        state.call = call;
+        root.querySelectorAll('input[name="bk-call"]').forEach(input => { input.checked = input.value === call; });
+        root.querySelectorAll('.bk-call-text[data-call]').forEach(p => { p.hidden = p.dataset.call !== call; });
+        const toggle = $('lang-toggle');
+        if (toggle) toggle.search = '?call=' + call + (window.wwFocus?.query || '');
+    }
+
     root.querySelectorAll('input[name="bk-call"]').forEach(input => input.addEventListener('change', () => {
-        state.call = input.value;
+        selectCall(input.value);
         track('booking-call-type', { call: state.call });
-        root.querySelectorAll('.bk-call-text[data-call]').forEach(p => { p.hidden = p.getAttribute('data-call') !== state.call; });
+        say('');
         load();
     }));
 
@@ -286,12 +310,17 @@
     }
 
     // Back from Stripe the webhook may not have confirmed yet: ask again for a while.
-    async function show(token, mark) {
+    async function show(token, mark, paymentReturn = false) {
         state.token = token;
         pick.hidden = true;
         for (let tries = 0; ; tries++) {
-            const { data } = await describe();
+            const { data } = await describe().catch(() => ({ data: null }));
+            if (!data) { say(T.statusUnavailable, true); return; }
             if (!data.ok) { say(data.error, true); pick.hidden = false; load(); return; }
+            if (paymentReturn && data.state === 'confirmed' && data.paid) {
+                track('booking-paid', { call: data.call });
+                history.replaceState(null, '', location.pathname + '?manage=' + encodeURIComponent(token));
+            }
             render(data, mark);
             if (data.state !== 'hold' || tries >= 15) break;
             await new Promise(resolve => setTimeout(resolve, 2000));
@@ -335,7 +364,8 @@
 
     const params = new URLSearchParams(location.search);
     if (params.get('manage')) { show(params.get('manage'), 'cal'); return; }
-    if (params.get('paid')) { track('booking-paid', {}); show(params.get('paid'), 'ok'); return; }
+    if (params.get('paid')) { show(params.get('paid'), 'ok', true); return; }
+    selectCall(params.get('call') === 'hour' || params.get('unpaid') ? 'hour' : 'intro');
     if (params.get('unpaid')) { track('booking-payment-abandoned', {}); say(T.unpaid, true); }
     load();
 })();

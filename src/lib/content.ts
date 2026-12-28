@@ -24,6 +24,9 @@ export interface Entry {
     updated: string;
     /** project_type preselected in the brief form */
     brief: string;
+    cta?: string;
+    market?: string;
+    prompt?: string;
     facts: Record<string, string>;
     proof: { label: string; href: string }[];
     /** keys of related entries of the other kind */
@@ -51,6 +54,7 @@ function read(file: string, raw: string): Entry {
     for (const field of ['slug', 'title', 'description', 'lead', 'updated']) {
         if (!meta[field]) throw new Error(`${file} is missing "${field}"`);
     }
+    if (meta.market && !meta.prompt) throw new Error(`${file} needs a localized project question`);
     const body = parts[2].trim();
     const path = `${BASE[kind][lang]}${meta.slug}/`;
     return {
@@ -64,6 +68,9 @@ function read(file: string, raw: string): Entry {
         published: String(meta.published ?? meta.updated),
         updated: String(meta.updated),
         brief: meta.brief ?? 'other',
+        cta: meta.cta,
+        market: meta.market,
+        prompt: meta.prompt,
         facts: meta.facts ?? {},
         proof: meta.proof ?? [],
         related: meta.related ?? [],
@@ -79,6 +86,12 @@ export const entries: Entry[] = Object.entries(files)
     .sort((a, b) => a.order - b.order || a.key.localeCompare(b.key));
 
 export const list = (kind: Kind, lang: Lang) => entries.filter(e => e.kind === kind && e.lang === lang);
+
+// Only these public keys may follow a visitor into the booking or brief form.
+export const topicKey = (entry: Entry) => entry.kind === 'work' ? 'case-' + entry.key : entry.key;
+export const topics = (lang: Lang) => Object.fromEntries(
+    entries.filter(e => e.lang === lang).map(e => [topicKey(e), { prompt: e.prompt, type: e.brief }])
+);
 
 export function find(kind: Kind, key: string, lang: Lang): Entry {
     const entry = entries.find(e => e.kind === kind && e.key === key && e.lang === lang);
@@ -116,6 +129,7 @@ export function toMarkdown(entry: Entry, labels: { facts: Record<string, string>
         lines.push('');
     }
     lines.push(entry.body, '');
+    if (entry.cta) lines.push(`[${entry.cta}](${abs(PAGES.brief[entry.lang])}?type=${entry.brief}&focus=${topicKey(entry)})`, '');
     if (entry.proof.length) {
         lines.push(`## ${labels.proof}`, '');
         for (const link of entry.proof) lines.push(`- [${link.label}](${link.href})`);

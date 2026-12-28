@@ -1,13 +1,13 @@
 ---
 slug: ki-agenten-automatisierung
 title: "KI-Agenten und Automatisierung, die sich prüfen lassen"
-seoTitle: "KI-Agenten entwickeln lassen: Freelancer in Berlin"
-description: "Freelancer in Berlin für LLM-Pipelines, die Dokumente und E-Mails lesen, Daten extrahieren und Datensätze vorbereiten. Ein Mensch prüft, bevor gespeichert wird."
-lead: "Ich baue Pipelines auf Basis großer Sprachmodelle, die Dokumente und E-Mails lesen, das Wesentliche extrahieren und den Datensatz vorbereiten. Ein Mensch gibt frei, bevor etwas in ein System geschrieben wird, auf das Sie sich verlassen."
+seoTitle: "KI-Automatisierung und KI-Agenten | Freelancer Berlin"
+description: "KI-Agenten und Integrationen für Entwicklungsteams und Fachabteilungen. Ich verbinde Sprachmodelle mit Ihren APIs, Testsystemen und Daten."
+lead: "Ich verbinde KI-Agenten mit Ihren Werkzeugen. Aus einer Frage wird ein ausführbarer Test, aus einer E-Mail ein Entwurf im CRM. Ihr Team kann jeden Schritt prüfen."
 order: 1
-updated: 2026-12-22
+updated: 2026-12-28
 brief: ai_automation
-related: [deal-sourcing]
+related: [experiments, deal-sourcing]
 facts:
   stack: "TypeScript, Claude API, OpenRouter, MCP, Structured Outputs, Zod, pgvector, Whisper, Microsoft Graph, HubSpot API"
 proof:
@@ -16,6 +16,12 @@ proof:
   - label: "Der MCP-Server dieser Website, im Quellcode"
     href: "https://github.com/will-break-it/will-break-it/blob/main/functions/mcp.js"
 ---
+
+## Vom Prototyp in den Alltag
+
+Bei IOG habe ich ein [Werkzeug für wiederholbare Netzwerktests](@work/experiments) gebaut. Forscher konnten selbst Experimente formulieren. Der entscheidende Schritt war, ihnen eine Testspezifikation zu geben, die sie prüfen, bearbeiten und für die nächste Version wiederverwenden konnten.
+
+Bei der [Dokumentenautomatisierung](@service/documents) gilt ein ähnliches Prinzip. Das Team sieht die Quelle und entscheidet, ob es die vorgeschlagenen Daten übernimmt.
 
 ## Was ich übernehme
 
@@ -46,3 +52,5 @@ In Dump it!, meiner eigenen Notiz-App, klassifizierte eine zweistufige Pipeline 
 ## Was es nicht ist
 
 Ich verkaufe keine Plattform und kein Chatbot-Produkt. Sie bekommen Code in Ihrem Repository, der auf Ihrer Infrastruktur läuft und den Ihr Team lesen und ändern kann.
+
+Wie das bei der Erfassung von Dokumenten aussieht, zeigen zwei Beispiele aus der [WEG-Verwaltung](@service/property) und der [Pflegeheimverwaltung](@service/care).

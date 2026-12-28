@@ -3,6 +3,7 @@
 // to start. Its sections are HTML partials that hold both languages side by
 // side; localize() keeps one of them for this page. Career, technologies, CV,
 // projects and the brief form live on their own pages (About, Work, Brief).
+import IndustryLinks from './IndustryLinks.astro';
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { type Lang, HOME, ORIGIN, home } from '../lib/site';
@@ -55,7 +56,7 @@ for (const node of jsonld['@graph']) {
     }
 }
 ---
-<Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths} jsonld={jsonld} markdownPath="/llms.txt" onHome>
+<Base lang={lang} title={meta.title} description={meta.description} path={paths[lang]} paths={paths} jsonld={jsonld} markdownPath={lang === 'de' ? '/llms.de.txt' : '/llms.txt'} onHome>
     <Fragment slot="head">
         <link rel="alternate" type="application/pdf" hreflang="en" href={`${ORIGIN}/willi-wolff-cv-en.pdf`} title="CV (English, PDF)">
         <link rel="alternate" type="application/pdf" hreflang="de" href={`${ORIGIN}/willi-wolff-cv-de.pdf`} title="Lebenslauf (Deutsch, PDF)">
@@ -67,6 +68,7 @@ for (const node of jsonld['@graph']) {
     <main class="page" id="top">
         <Fragment set:html={localize(lead, lang).replace('<!-- heat -->', heatGrid())} />
         <div class="content">
+            <IndustryLinks lang={lang} compact />
             <Fragment set:html={localize(problems, lang)} />
             <Fragment set:html={reviewsSection(lang)} />
             <Fragment set:html={localize(start, lang)} />
