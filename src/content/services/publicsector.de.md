@@ -25,7 +25,7 @@ Daraus erstelle ich eine Schnittstellenbeschreibung, Beispieldaten und wiederhol
 
 Ich arbeite in Berlin und kann eine Übergabe vor Ort mit Sachbearbeitung und Entwicklung durchspielen. Für eine Leistungsbeschreibung formuliere ich mit Ihnen, welche Daten übergeben werden, wer Fehler bearbeitet und wie Sie die Abnahme prüfen. Liegt der Schwerpunkt auf Auswertungen, kann ich [Daten aus einem Fachverfahren für das Berichtswesen aufbereiten](@service/publicdata).
 
-Für einen Auftragnehmer mit bestehendem Vertrag kann ich ein abgegrenztes Arbeitspaket als Unterauftrag übernehmen, sofern das im Projekt vorgesehen ist. Zur ersten Abstimmung reichen die öffentliche Leistungsbeschreibung, der Zeitraum und die benötigten Nachweise.
+Für einen Auftragnehmer mit bestehendem Vertrag kann ich ein abgegrenztes Arbeitspaket [als Subunternehmer übernehmen](@service/subcontracting), sofern das im Projekt vorgesehen ist. Zur ersten Abstimmung reichen die öffentliche Leistungsbeschreibung, der Zeitraum und die benötigten Nachweise.
 
 Ein weiteres Beispiel für Einrichtungen mit Publikumsverkehr ist die [Kursanmeldung mit Warteliste](@service/education).
 

@@ -1410,6 +1410,18 @@ test('service pages say in the search title that this is freelance work, and eve
     }
 });
 
+test('agencies can reach the subcontracting brief from the home page and the public sector example', () => {
+    for (const [home, sector, agency, brief, profile] of [
+        ['/', '/services/public-sector-software/', '/services/software-subcontractor/', '/brief/', '/llms.txt'],
+        ['/de/', '/de/leistungen/softwareentwicklung-oeffentliche-hand/', '/de/leistungen/softwareentwicklung-subunternehmer/', '/de/anfrage/', '/llms.de.txt'],
+    ]) {
+        for (const source of [home, sector]) assert.ok(file(source).includes(`href="${agency}"`), source);
+        assert.ok(file(agency).includes(`href="${sector}"`));
+        assert.ok(file(agency).replaceAll('&amp;', '&').includes(`${brief}?type=backend_architecture&focus=subcontracting`));
+        assert.ok(file(profile).includes(agency));
+    }
+});
+
 test('the two calls have the same names and price wherever they are offered', async () => {
     const { CALLS } = await import('../lib/booking.js');
     const net = CALLS.hour.price / 100;

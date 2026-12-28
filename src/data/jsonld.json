@@ -12,7 +12,7 @@
       "givenName": "Willi",
       "familyName": "Wolff",
       "jobTitle": "Software Engineer & Architect",
-      "description": "Freelance software engineer and architect in Berlin: AI, blockchain, web and mobile, from research to production. Writing code since 2008, shipping professionally since 2015.",
+      "description": "Berlin-based freelance software engineer and architect. Leads engineering teams and builds AI tools, web and mobile apps and distributed systems. Writing code since 2008, shipping professionally since 2015.",
       "url": "https://williwolff.com/",
       "image": "https://williwolff.com/assets/images/will.jpg",
       "email": "mailto:contact@williwolff.com",
@@ -34,6 +34,7 @@
         }
       ],
       "knowsAbout": [
+        "Technical leadership",
         "AI agents",
         "Tenant isolation",
         "Software architecture reviews",
@@ -141,7 +142,7 @@
             "@type": "Service",
             "name": "Freelance software engineering and architecture",
             "serviceType": "Software engineering",
-            "description": "AI automation, web and mobile app development, booking and procurement platforms, multi-tenant SaaS, security reviews and implementation, technical workshops and backend performance. Remote from Berlin for clients across Europe, in German or English.",
+            "description": "Technical leadership, software subcontracting, AI automation, web and mobile app development, booking and procurement platforms, multi-tenant SaaS, security reviews and implementation, technical workshops and backend performance. Remote from Berlin for clients across Europe, in German or English.",
             "provider": {
               "@id": "https://williwolff.com/#willi"
             },

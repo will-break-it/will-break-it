@@ -12,7 +12,7 @@ const groups = [
     { title: de ? 'Öffentliche Hand und Bildung' : 'Public services and education', keys: ['publicsector','publicdata','education'] },
     { title: de ? 'Praxen, Wartelisten und Pflege' : 'Practices, waiting lists and care', keys: ['waitlist','ergo','dental','physio','osteo','psychotherapy','care'] },
     { title: de ? 'Sport, Musik und Kultur' : 'Sports, music and culture', keys: ['sports','tournaments','coaching','festivals','workshopsart'] },
-    { title: de ? 'Plattformen und IT-Sicherheit' : 'Platforms and security', keys: ['tenants','cybersecurity','ugc'] },
+    { title: de ? 'Agenturen, Plattformen und IT-Sicherheit' : 'Agencies, platforms and security', keys: ['subcontracting','tenants','cybersecurity','ugc'] },
 ];
 const grouped = groups.flatMap(group => group.keys);
 if (new Set(grouped).size !== grouped.length || examples.length !== grouped.length || examples.some(e => !grouped.includes(e.key))) {
