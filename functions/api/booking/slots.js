@@ -1,4 +1,4 @@
-// GET /api/booking/slots?call=intro|short|hour: the free start times, as UTC ISO strings.
+// GET /api/booking/slots?call=intro|hour: the free start times, as UTC ISO strings.
 import { slots } from '../../../lib/booking-flow.js';
 
 export async function onRequest({ request, env }) {

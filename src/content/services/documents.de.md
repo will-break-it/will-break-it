@@ -30,3 +30,5 @@ Ich messe, welche Felder stimmen, wie viele Entwürfe eine Korrektur brauchen un
 Für [ein M&A-Team](@work/deal-sourcing) habe ich Microsoft Graph, Claude und HubSpot verbunden. Bis Mitte Dezember 2026 hatte die Anwendung 45 Leads zur Prüfung vorbereitet. Weitere Beispiele finden Sie unter [KI-Agenten und Integrationen](@service/ai).
 
 Für Speditionen zeige ich, wie ich [Auftragsänderungen aus E-Mails ins TMS übernehme](@service/logistics).
+
+Für andere Postfächer zeige ich, wie ich [Anfragen in Planner zuweise](@service/planner) oder [E-Rechnungen ins ERP übernehme](@service/invoices).
