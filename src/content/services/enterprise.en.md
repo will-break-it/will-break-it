@@ -4,9 +4,10 @@ title: "Mainframe and legacy modernisation"
 seoTitle: "Freelance Architect: Legacy & Mainframe Migration"
 description: "Freelance architect in Berlin for mainframe and legacy migration. Led the move of 16 million lines of mainframe code to Java for a German insurer."
 lead: "Core systems on a mainframe or in a language nobody learns any more, moved to a current platform step by step. As lead engineer I ran the migration of 16 million lines of mainframe code to Java for a German insurer. It saves the insurer 6 million EUR a year in licence costs."
-order: 3
-updated: 2026-12-22
-brief: backend_architecture
+order: 25
+updated: 2026-12-28
+brief: migration_assessment
+cta: "Request an assessment"
 related: [deloitte, lace]
 facts:
   stack: "Java, Cobol, parsers and code generation, Spring Boot, Vert.x, TypeScript, Node.js, NestJS, PostgreSQL, Redis, Docker, Terraform, AWS"
@@ -16,6 +17,22 @@ proof:
   - label: "Wallet indexing architecture, published as a CIP and a problem statement"
     href: "https://github.com/will-break-it/wallet-architecture"
 ---
+
+## What does a mainframe migration cost?
+
+Lines of code tell me little about the cost. I look at the interfaces other teams depend on, the overnight jobs, the test data we can compare and how long both systems must run in parallel. I separate the cost of the assessment, the implementation and the years of operation that follow.
+
+For example, if we agree on 40 hours to assess one subsystem, my published rate gives a budget of **€3,000–€3,400 for that assessment alone**. The implementation estimate comes after we have tested the hardest assumption. The €6 million in the [insurance project](@work/deloitte) was an annual saving on licences.
+
+## How long will it take?
+
+I start with a single business process. We run the old and new implementations against the same inputs, count the differences and record the effort to resolve them. That gives us a basis for estimating comparable work. The release calendar and the time needed to validate a full business cycle can matter more than the speed of translation.
+
+## What stays and what moves?
+
+Consider a hypothetical insurance system. I would keep a stable external interface, translate a well-tested premium calculation to Java and replace an obsolete input screen. For the pilot I would choose the calculation and compare the results down to the cent. A rewrite makes more sense where the business rules themselves are changing.
+
+To start, tell me the platform, the decision deadline and what would make a switch too risky. I’ll outline a first assessment and the evidence you would need to proceed.
 
 ## What I take on
 

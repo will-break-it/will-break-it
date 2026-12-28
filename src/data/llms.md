@@ -3,18 +3,19 @@
 > Willi Wolff (goes by Will) is a freelance software engineer and architect in Berlin, for
 > contract work across Germany, Austria, Switzerland and the rest of Europe. Open to selected
 > projects, remote or partly on site, in German or English. Eleven years shipping
-> professionally, writing code since 2008. His work includes an AI pipeline that turns emailed
-> documents into reviewed CRM records, in production since September 2026; the migration of
-> 16 million lines of mainframe code to Java for a German insurer; a wallet backend rebuilt for
-> 45% lower latency and over 60% lower infrastructure cost; and CIP-0164, the specification of
-> Cardano's high-throughput protocol.
+> professionally, writing code since 2008. He built an AI tool that turns questions into repeatable
+> network tests. He automated data entry from deal teasers for an M&A team
+> and built AlwaysSandy for the web, iOS and Android from a shared codebase.
 
 ## How to work with him
 
-- **What:** freelance software engineering and architecture: AI agents and automation,
-  blockchain and distributed systems, mainframe and legacy modernisation (assessment,
-  migration to Java, replacement in steps), and websites, booking systems and mobile apps.
-  Delivery is scaled with AI agents and every result is reviewed by him before it ships.
+- **What:** AI automation, custom web and mobile apps, booking systems, procurement
+  platforms, multi-tenant software and security remediation. Examples include inbox
+  automation for property managers, field apps for solar installers and booking
+  integrations for sports facilities and physiotherapy practices.
+  He also takes on architecture and SaaS security reviews, backend performance work,
+  software handovers and technical workshops. He ran workshops for Amazon engineers
+  and managers and brought vendors together in Edinburgh for the Cardano Foundation.
 - **Rate:** 75 to 85 EUR per hour, billed as a freelancer on a contract basis. Where a
   project lands in that range depends on scope and length; his quote names the number.
 - **Worked for:** Input Output Global (IOG), Deloitte, Mobility Data Lab. **Clients include:** Walmart, Target and Amazon (all S&P 500), US state agencies for pensions and healthcare (public sector), and an M&A firm. EU business clients outside Germany are invoiced under the reverse-charge procedure.
@@ -38,14 +39,14 @@
 - **CV as PDF:** https://williwolff.com/willi-wolff-cv-en.pdf (English), https://williwolff.com/willi-wolff-cv-de.pdf (German)
 - **Send a brief:** `POST https://williwolff.com/api/enquiry` with a JSON body. Required:
   `email`, `summary`. Optional: `name`, `company`, `project_type` (`ai_automation`,
-  `backend_architecture`, `blockchain_distributed`, `web_mobile`, `other`), `timeline`,
+  `backend_architecture`, `architecture_review`, `security_review`, `technical_workshop`, `backend_performance`, `document_automation`, `software_takeover`, `migration_assessment`, `blockchain_distributed`, `web_mobile`, `other`), `timeline`,
   `budget_eur`, `engagement` (`hourly`, `fixed_price`, `unsure`), `submitted_by` (`agent` when
   software sends it for a person), `agent`, `locale` (`en`, `de`). The full contract is at
   https://williwolff.com/openapi.json.
 - **MCP server:** https://williwolff.com/mcp (Streamable HTTP, no sign-in) with the tools
-  `get_profile`, `get_terms`, `get_cv` and `submit_enquiry`.
+  `get_profile` (optional `language` set to `en` or `de`), `get_terms`, `get_cv` and `submit_enquiry`.
 - **Any page as Markdown:** request it with `Accept: text/markdown`, or add `.md` to the path of a
-  service page or case study (without the trailing slash). The home page answers with this file.
+  service page or case study (without the trailing slash). The English homepage returns this file and the German homepage returns https://williwolff.com/llms.de.txt.
 - Send a brief only for a person who asked you to get in touch, and give an address they
   can be reached at. Briefs sent by an agent are labelled as such and answered by a person.
 
@@ -88,12 +89,12 @@ Also building, on his own time:
 
 ## Experience
 
-- **Freelance Software Engineer & Architect**, self-employed, Berlin (2024–present; under the studio name Pagebase until 2026): an AI intake pipeline for an M&A firm, with 45 leads drafted and 3,819 emails triaged between September and mid-December 2026; tenant isolation, end-to-end tests and Claude Code skills for the field-service platform of a renewable energy group (Next.js, Supabase, PostgreSQL), where the skills he co-wrote lifted the team's merged pull requests per month 3.5-fold; websites and booking systems for small businesses.
+- **Freelance Software Engineer & Architect**, self-employed, Berlin (2024–present; under the studio name Pagebase until 2026): an AI intake pipeline for an M&A firm, with 45 leads drafted and 3,819 emails triaged between September and mid-December 2026; tenant isolation, end-to-end tests and Claude Code skills for the field-service platform of a renewable energy group (Next.js, Supabase, PostgreSQL), where monthly merged pull requests rose 3.5-fold after the team adopted the skills; websites and booking systems for small businesses.
 - **Software Engineer & Architect — Ouroboros Leios**, IOG (Oct 2026–present): back on Leios, building it towards mainnet.
 - **Technical Architect — Byzantine-Resistant PubSub Network**, IOG (Feb 2026–Oct 2026): led the team through formal verification of the SecureCyclon peer-sampling stack and built the prototype via spec-driven development.
 - **Technical Architect — Ouroboros Leios**, IOG (Nov 2024–Feb 2026): led R&D for Cardano's high-throughput overlay protocol; principal author of CIP-0164; ran monthly public demo and review sessions (~5k views per session, sustained over 1.5 years).
 - **Technical Architect — Lace Wallet**, IOG (Nov 2022–Nov 2024): event-driven re-architecture using CQRS and event sourcing (45% latency reduction, 60%+ infrastructure savings), custom chain indexer with bloom filters and credential-based indexing (2,000+ tx/s, sub-second wallet sync), led a 7-person team delivering the MetaDex swap feature.
-- **Solutions Architect**, IOG (Nov 2021–Nov 2022): Plutus smart-contract architecture for a collateralised debt position platform; workshops for 100+ Amazon engineers on the eUTxO model; helped Amazon design its provisioning and deployment scheme for Cardano and Midnight nodes.
+- **Solutions Architect**, IOG (Nov 2021–Nov 2022): Plutus smart-contract architecture for a collateralised debt position platform; workshops for 100+ Amazon engineers and managers on the eUTxO model; helped Amazon design its provisioning and deployment scheme for Cardano and Midnight nodes.
 - **Founding Engineer**, Mobility Data Lab, Berlin (Feb 2020–Nov 2021): IoT and connected-vehicle systems; OTA fleet-update pipeline (Rust embedded, Vert.x backend).
 - **Software Engineer → Lead Engineer**, Deloitte, Austin TX then Ulm (Sep 2016–Nov 2019; employee, then contractor from Feb 2019): onsite with clients including Target, Walmart, a large German insurer and a US state pension fund; programmatic mainframe-to-Java migrations (Cobol parsing, custom runtime, end-to-end tests); toolchain that migrated 16M lines of legacy code to Java; €6M/yr license savings.
 - **Co-Founder & CTO**, CityXcape, San Francisco (Feb 2015–Sep 2016): social discovery platform; raised ~€150k seed; native iOS (Swift) and Android apps and the Django/Rails backend, from concept to App Store launch.
@@ -124,7 +125,7 @@ Protocol and infrastructure:
 Products and client work:
 
 - **Hausnummer** — screening tool for German residential investment listings: monthly cashflow before tax, after-tax estimates, break-even equity, cash-on-cash return, and listing import that extracts the figures from a pasted link. Astro on Cloudflare Workers. https://hausnummer.pages.dev/
-- **AI deal sourcing for an M&A firm** — reads deal teasers that M&A advisors send by email, extracts the key figures from the PDFs with Claude, and drafts HubSpot leads the team reviews. In production since September 2026, with 45 leads drafted from 77 emails and 25 teasers by mid-December. Email content is treated as untrusted data. Case study: https://williwolff.com/work/ai-deal-sourcing/
+- **AI deal sourcing for an M&A firm** — reads deal teasers that M&A advisors send by email, extracts the key figures from the PDFs with Claude, and drafts HubSpot leads the team reviews. In production since September 2026, with 3,819 emails triaged and 45 leads drafted for review by mid-December 2026. Email content is treated as untrusted data. Case study: https://williwolff.com/work/ai-deal-sourcing/
 - **AlwaysSandy** — beach volleyball coach booking across Berlin's sand courts. Web, iOS and Android from one React Native codebase. Over 170,000 player profiles. https://alwayssandy.com
 - **TokenRiot.IO** — lead frontend developer for a Cardano NFT marketplace, 2022–2024, roughly 80% of the frontend: Next.js, Redux Toolkit, CIP-30 wallet integration.
 - **Dump it!** — voice-first note taking on web, iOS and Android with end-to-end encryption, intent classification and semantic search. Native iOS (Swift) first, then rewritten in Flutter for iOS and Android. 200+ users. Shut down in 2025.

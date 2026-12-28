@@ -1231,6 +1231,10 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     padding: var(--s-5) 0;
     color: inherit;
 }
+.problem-service { margin: 0 0 var(--s-4); font-size: 0.9rem; }
+.problems li:has(.problem-service) > a { padding-bottom: var(--s-2); }
+.problem-service a, .lane-services a, .lead-sub a { text-decoration: underline; text-underline-offset: 0.2em; }
+.lane-services { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: 0.92rem; }
 .problems li > a:hover { text-decoration: none; }
 .problem-q {
     font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.6rem);
@@ -1716,7 +1720,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 @media (max-width: 640px) {
     .lead-inner { padding-top: var(--s-6); padding-bottom: var(--s-6); }
     .lead-actions .btn-lg { flex: 1 1 auto; justify-content: center; }
-    .lead-more { margin-left: 0; }
+    .lead-more { flex-basis: 100%; margin-left: 0; text-align: center; }
 }
 
 /* --- print: a plain CV -------------------------------------------- */

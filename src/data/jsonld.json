@@ -35,6 +35,9 @@
       ],
       "knowsAbout": [
         "AI agents",
+        "Tenant isolation",
+        "Software architecture reviews",
+        "Backend performance optimisation",
         "Distributed systems",
         "Distributed ledger technology",
         "Consensus protocols",
@@ -138,7 +141,7 @@
             "@type": "Service",
             "name": "Freelance software engineering and architecture",
             "serviceType": "Software engineering",
-            "description": "Contract work on AI agents and automation, blockchain and distributed systems, mainframe and legacy modernisation, and websites, booking systems and mobile apps. Remote from Berlin for clients across Europe, in German or English.",
+            "description": "AI automation, web and mobile app development, booking and procurement platforms, multi-tenant SaaS, security reviews and implementation, technical workshops and backend performance. Remote from Berlin for clients across Europe, in German or English.",
             "provider": {
               "@id": "https://williwolff.com/#willi"
             },

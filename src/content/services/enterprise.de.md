@@ -4,9 +4,10 @@ title: "Mainframe- und Legacy-Modernisierung"
 seoTitle: "Freelancer: Mainframe-Ablösung & Legacy-Migration"
 description: "Freiberuflicher Architekt in Berlin für Mainframe-Ablösung und Legacy-Migration. Als Lead Engineer 16 Mio. Zeilen für einen Versicherer nach Java migriert."
 lead: "Kernsysteme auf dem Mainframe oder in einer Sprache, die niemand mehr lernt, Schritt für Schritt auf eine aktuelle Plattform gebracht. Als Lead Engineer habe ich für einen deutschen Versicherer die Migration von 16 Millionen Zeilen Mainframe-Code nach Java geleitet. Sie spart ihm 6 Millionen EUR Lizenzkosten pro Jahr."
-order: 3
-updated: 2026-12-22
-brief: backend_architecture
+order: 25
+updated: 2026-12-28
+brief: migration_assessment
+cta: "Bestandsaufnahme anfragen"
 related: [deloitte, lace]
 facts:
   stack: "Java, Cobol, Parser und Codegenerierung, Spring Boot, Vert.x, TypeScript, Node.js, NestJS, PostgreSQL, Redis, Docker, Terraform, AWS"
@@ -16,6 +17,22 @@ proof:
   - label: "Wallet-Indexing-Architektur, veröffentlicht als CIP und Problem Statement"
     href: "https://github.com/will-break-it/wallet-architecture"
 ---
+
+## Was kostet eine Mainframe-Ablösung?
+
+Die Zahl der Codezeilen allein sagt wenig über die Kosten aus. Ich schaue auf Schnittstellen, nächtliche Batch-Jobs, verfügbare Testdaten und die Dauer des Parallelbetriebs. Die Kosten der Bestandsaufnahme, der Umsetzung und des späteren Betriebs rechne ich getrennt.
+
+Vereinbaren wir beispielsweise 40 Stunden für die Prüfung eines Teilsystems, ergeben sich bei meinem Stundensatz **3.000 bis 3.400 Euro allein für die Bestandsaufnahme**. Die Umsetzung schätze ich, sobald wir die größte Unsicherheit geprüft haben. Die sechs Millionen Euro im [Versicherungsprojekt](@work/deloitte) waren die jährliche Ersparnis bei den Lizenzen.
+
+## Wie lange dauert eine Migration?
+
+Ich beginne mit einem Geschäftsprozess. Wir geben beiden Systemen dieselben Daten, zählen die Abweichungen und messen den Aufwand für die Korrekturen. Damit können wir ähnliche Arbeitspakete einschätzen. Oft bestimmen der Freigabekalender und ein vollständiger Abrechnungszyklus den Termin für die Umstellung.
+
+## Was bleibt, was zieht um?
+
+Bei einem fiktiven Versicherer würde ich eine stabile externe Schnittstelle beibehalten, eine gut getestete Beitragsberechnung nach Java übertragen und eine veraltete Eingabemaske ersetzen. Für den Piloten würde ich die Berechnung wählen und die Ergebnisse auf den Cent vergleichen. Ändern sich die fachlichen Regeln grundlegend, kann eine Neuentwicklung sinnvoller sein.
+
+Für eine erste Einschätzung reichen mir die Plattform, der anstehende Entscheidungstermin und das Risiko, das Ihnen am meisten Sorge macht.
 
 ## Was ich übernehme
 

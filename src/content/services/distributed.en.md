@@ -4,8 +4,8 @@ title: "Distributed systems and blockchain engineering"
 seoTitle: "Freelance Blockchain & Distributed Systems Engineer"
 description: "Freelance architect in Berlin for protocol design, event-driven backends and chain indexing. Five years on Cardano at IOG, from wallets to consensus research."
 lead: "Protocol design, event-driven backends and chain indexing. Five years on Cardano at IOG, from wallet infrastructure to consensus research, and enterprise migrations before that."
-order: 2
-updated: 2026-12-22
+order: 4
+updated: 2026-12-28
 brief: blockchain_distributed
 related: [lace, leios, deloitte]
 facts:
@@ -36,7 +36,7 @@ I write the design down first, in a form others can argue with: a problem statem
 - **Lace wallet, IOG.** I led the re-architecture from a poll-based to an event-driven backend: 45% lower latency and over 60% lower infrastructure cost. The custom chain indexer ingests more than 2,000 transactions per second.
 - **Ouroboros Leios, IOG.** I led research and development with a team of eight and am the principal author of CIP-0164, the specification for Cardano's high-throughput protocol.
 - **Cardano PubSub, IOG.** I led a team of four through formal verification of a peer-sampling protocol stack and built the prototype.
-- **Amazon, through IOG.** Workshops for more than 100 engineers on the eUTxO model, and help designing their deployment scheme for Cardano and Midnight nodes.
+- **Amazon, through IOG.** [Workshops](@service/workshops) for more than 100 engineers and managers on the eUTxO model, and help designing their deployment scheme for Cardano and Midnight nodes.
 - **Mobility Data Lab.** An over-the-air update pipeline for connected vehicles, with embedded Rust on the device and rollback.
 
 ## When I am a good fit

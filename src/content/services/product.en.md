@@ -4,8 +4,8 @@ title: "Websites, booking systems and mobile apps"
 seoTitle: "Freelance Web & App Developer, Berlin"
 description: "Freelance engineer in Berlin for websites, booking systems and mobile apps: React Native, native iOS and Android, Supabase, PostgreSQL. Prototype to release."
 lead: "From a business website with online booking to an app in the app store: React Native, native iOS and Android, and backends on Supabase and PostgreSQL. One person who can take a product from idea to release."
-order: 4
-updated: 2026-12-22
+order: 2
+updated: 2026-12-28
 brief: web_mobile
 related: [alwayssandy]
 facts:
@@ -42,3 +42,7 @@ I build a rough working version early and put it in front of users. What they do
 ## When I am a good fit
 
 You need a website, a booking system or an app shipped by someone who covers the app, the backend and the release, and who tells you early when a feature costs more than it is worth.
+
+A [solar installer’s field app](@service/solar) has to survive a day without a signal. A [court booking system](@service/sports) has to handle two people claiming the last slot at once. These are the situations I test first.
+
+For practices I connect [waiting lists](@service/waitlist) to the calendar. For organisers I build [festival apps](@service/festivals) that carry schedule changes through to saved favourites.

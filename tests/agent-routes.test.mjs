@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { onRequest as middleware } from '../functions/_middleware.js';
 import { onRequest as enquiry } from '../functions/api/enquiry.js';
 import { onRequest as mcp } from '../functions/mcp.js';
-import { forgetBriefCounts, overLimit, SITE_ADDRESS } from '../lib/enquiry.js';
+import { PROJECT_TYPES, forgetBriefCounts, overLimit, SITE_ADDRESS } from '../lib/enquiry.js';
 import { cardHash } from '../scripts/preview-card.mjs';
 import { changedUrls, findKey, hashSitemap } from '../scripts/indexnow.mjs';
 
@@ -210,11 +210,18 @@ test('a service page or case study answers an agent with its Markdown twin', asy
     }
 });
 
-test('the German home page answers an agent in English and says so', async () => {
+test('the German homepage and its Markdown version share language, canonical and commercial links', async () => {
     const response = await visit('https://williwolff.com/de/', { accept: 'text/markdown' });
     assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
-    assert.equal(response.headers.get('content-language'), 'en');
-    assert.equal(response.headers.get('link'), '<https://williwolff.com/>; rel="canonical"');
+    assert.equal(response.headers.get('content-language'), 'de');
+    assert.equal(response.headers.get('link'), '<https://williwolff.com/de/>; rel="canonical"');
+    const text = await response.text();
+    assert.equal(text, file('/llms.de.txt'));
+    assert.match(text, /Projekt anfragen/);
+    for (const path of subpages.filter(p => p.startsWith('/de/'))) assert.ok(text.includes(path), path);
+    const html = await visit('https://williwolff.com/de/', { accept: 'text/html' });
+    assert.equal(html.headers.get('x-robots-tag'), null);
+    assert.ok((await html.text()).includes('/llms.de.txt'));
 });
 
 // --- pages, languages and links -------------------------------------------------
@@ -463,6 +470,64 @@ test('the form works without its script and states nothing the visitor did not c
     }
 });
 
+test('the forms, service links and agent tools agree on the available contracts', async () => {
+    const schema = JSON.parse(file('/openapi.json')).components.schemas.Enquiry;
+    assert.deepEqual(schema.properties.project_type.enum, PROJECT_TYPES);
+    const tools = (await rpc('tools/list')).body.result.tools;
+    assert.deepEqual(tools.find(t => t.name === 'submit_enquiry').inputSchema.properties.project_type.enum, PROJECT_TYPES);
+    for (const [prefix, form, booking] of [['/', '/brief/', '/book/'], ['/de/', '/de/anfrage/', '/de/termin/']]) {
+        const options = file(form).match(/<select id="brief-type"[^>]*>([\s\S]*?)<\/select>/)[1];
+        assert.deepEqual([...options.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]), PROJECT_TYPES);
+        for (const call of ['intro', 'hour']) assert.ok(file(prefix).includes('href="' + booking + '?call=' + call + '"'));
+    }
+    for (const path of subpages) {
+        const form = path.startsWith('/de/') ? '/de/anfrage/' : '/brief/';
+        const topic = file(path).match(/data-sector="([a-z0-9-]+)"/)?.[1];
+        const links = [...file(path).replaceAll('&amp;', '&').matchAll(/href="([^"]+\?type=([a-z_]+)&focus=[a-z0-9-]+)"/g)];
+        assert.equal(links.length, 2, path);
+        for (const [, href, type] of links) {
+            assert.ok(PROJECT_TYPES.includes(type), path);
+            assert.equal(href, form + '?type=' + type + '&focus=' + topic);
+            assert.ok(file('/llms.txt').includes(type), type);
+        }
+    }
+});
+
+test('industry examples have matching discovery links, localized prompts and project types', () => {
+    const keys = [];
+    for (const [prefix, overview, book, brief, profile] of [
+        ['/', '/services/', '/book/', '/brief/', '/llms.txt'],
+        ['/de/', '/de/leistungen/', '/de/termin/', '/de/anfrage/', '/llms.de.txt'],
+    ]) {
+        const topics = path => JSON.parse(file(path).match(/data-topics="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+        const allowed = topics(book);
+        assert.deepEqual(allowed, topics(brief));
+        const articles = subpages.filter(p => p.startsWith('/de/') === (prefix === '/de/'));
+        assert.equal(articles.length, Object.keys(allowed).length);
+        const examples = articles.filter(p => p.startsWith(overview) && file(prefix).includes('href="' + p + '"') &&
+            allowed[file(p).match(/data-sector="([a-z0-9-]+)"/)[1]]?.prompt);
+        assert.ok(examples.length >= 23);
+        assert.equal(examples.length, Object.values(allowed).filter(topic => topic.prompt).length);
+        for (const path of examples) {
+            const key = file(path).match(/data-sector="([a-z0-9-]+)"/)[1];
+            assert.ok(allowed[key]?.prompt.length > 30, key);
+            assert.ok(PROJECT_TYPES.includes(allowed[key].type));
+            assert.ok(file(path).includes('data-type="' + allowed[key].type + '"'));
+            for (const hub of [prefix, overview]) assert.ok(file(hub).includes('href="' + path + '"'), path);
+            assert.ok(file(profile).includes(path));
+            assert.ok(file(path.slice(0, -1) + '.md').includes('&focus=' + key));
+        }
+        keys.push(Object.keys(allowed).sort());
+    }
+    assert.deepEqual(keys[0], keys[1]);
+});
+
+test('security review briefs reach the inbox with the public service label', async () => {
+    const result = await enquiry({ request: from('192.0.2.9', { ...brief, project_type: 'security_review' }), env });
+    assert.equal(result.status, 200);
+    assert.match(sent[0].body.htmlContent, />SaaS security review</);
+});
+
 test('a brief that is too long is refused, not cut', async () => {
     const response = await enquiry({ request: post('https://williwolff.com/api/enquiry', { ...brief, summary: 'x'.repeat(6001) }), env });
     const body = await response.json();
@@ -619,7 +684,9 @@ test('MCP read tools return the published files', async () => {
     const pdf = await rpc('tools/call', { name: 'get_cv', arguments: { format: 'pdf' } });
     assert.equal(pdf.body.result.content[0].text, 'https://williwolff.com/willi-wolff-cv-en.pdf');
     const profile = await rpc('tools/call', { name: 'get_profile', arguments: {} });
-    assert.match(profile.body.result.content[0].text, /^# Willi Wolff/);
+    assert.equal(profile.body.result.content[0].text, file('/llms.txt'));
+    const de = await rpc('tools/call', { name: 'get_profile', arguments: { language: 'de' } });
+    assert.equal(de.body.result.content[0].text, file('/llms.de.txt'));
 });
 
 test('MCP submit_enquiry sends a brief marked as from an agent', async () => {
@@ -744,7 +811,8 @@ test('the technologies recruiters search for are named where they look', () => {
 
     // Every service page carries a Stack line, in the page and in its Markdown twin.
     const services = readdirSync(join(dist, 'services')).filter(name => name !== 'index.html');
-    assert.equal(services.filter(name => !name.endsWith('.md')).length, 4);
+    assert.equal(services.filter(name => !name.endsWith('.md')).length,
+        readdirSync(join(root, 'src/content/services')).filter(name => name.endsWith('.en.md')).length);
     for (const name of services) {
         const file = name.endsWith('.md') ? join(dist, 'services', name) : join(dist, 'services', name, 'index.html');
         assert.match(readFileSync(file, 'utf8'), name.endsWith('.md') ? /\*\*Stack:\*\* \w/ : /<dt>Stack<\/dt><dd>\w/, name);
@@ -755,7 +823,7 @@ test('every page has its own title, description and link preview image', () => {
     const pages = (function walk(dir) {
         return readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(join(dir, item.name)) : [join(dir, item.name)]);
     })(dist).filter(file => file.endsWith('index.html'));
-    assert.equal(pages.length, 34);
+    assert.equal(pages.length, 16 + sources.length);
     const cards = JSON.parse(readFileSync(join(dist, 'og', 'cards.json'), 'utf8'));
     const lock = JSON.parse(readFileSync(join(root, 'scripts', 'previews.lock.json'), 'utf8'));
     const plain = text => text.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
@@ -805,7 +873,7 @@ test('every page has its own title, description and link preview image', () => {
 
     // Each image exists at 1200 x 630, stays light enough for messengers, and was
     // drawn from what the page says today. Run `npm run previews` when this fails.
-    assert.equal(cards.length, 26);
+    assert.equal(cards.length, 8 + sources.length);
     assert.deepEqual(Object.keys(lock).sort(), cards.map(card => card.image).sort());
     for (const card of cards) {
         const png = readFileSync(join(dist, card.image));
@@ -814,7 +882,7 @@ test('every page has its own title, description and link preview image', () => {
         assert.ok(png.length < 300 * 1024, card.image + ' is ' + Math.round(png.length / 1024) + ' KB');
         assert.equal(lock[card.image], cardHash(card), card.image + ' is out of date: run `npm run previews`');
     }
-    assert.deepEqual(readdirSync(join(dist, 'og')).filter(file => file.endsWith('.png')).length, 24);
+    assert.deepEqual(readdirSync(join(dist, 'og')).filter(file => file.endsWith('.png')).length, cards.length - 2);
 });
 
 // Will went through the audit's before and after pictures on 2026-11-21 and chose per
@@ -1335,7 +1403,8 @@ test('service pages say in the search title that this is freelance work, and eve
         if (/\/(services|leistungen)\//.test(path)) { assert.match(title, /Freelanc/, path + ' is titled ' + title); continue; }
         // A case study keeps the day it went online when it is edited later.
         const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(node => node['@type'] === 'Article');
-        assert.equal(article.datePublished, '2026-11-21T00:00:00Z', path);
+        const firstDay = /\/(ai-network-testing|ki-netzwerktests)\/$/.test(path) ? '2026-12-28' : '2026-11-21';
+        assert.equal(article.datePublished, firstDay + 'T00:00:00Z', path);
         assert.ok(article.dateModified >= article.datePublished, path + ' was changed before it was published');
         assert.ok(html.includes(`property="article:published_time" content="${article.datePublished}"`), path);
     }

@@ -23,7 +23,7 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
 | `src/content/services/`, `src/content/work/` | Service pages and case studies as Markdown, one file per language: `<key>.en.md` and `<key>.de.md`. The build fails if a translation is missing. |
 | `src/lib/site.ts` | Shared strings, URLs and the rate (read from `public/hire.json`). |
 | `src/data/reviews.json`, `src/lib/reviews.ts` | "What others say" on the home page. `original` is word for word and never edited; `translation` is the same quote in the other language, shown with a label and the original behind it. The order in the file is the order on the page. `shownOn` (e.g. `"work/lace"`) also puts a quote under that case study or service page. |
-| `src/data/llms.md` | The prose of `/llms.txt`. The list of pages and the project counts are added at build time. |
+| `src/data/llms.md` | The prose of `/llms.txt`. The list of pages and the project counts are added at build time. The German summary is built in `src/pages/llms.de.txt.ts`. |
 | `public/` | Files served as they are: images, CV files, `hire.json`, `openapi.json`, `_headers`. |
 | `src/components/Legal.astro` | Imprint and privacy notice, both languages. Update the privacy notice when the form, the mail route or the analytics change. |
 | `src/components/Overview.astro` | `/services/`, `/work/` and their German twins: the lanes or the case studies, and on Work every project. |
@@ -40,6 +40,11 @@ To run the Pages Functions (`/api/enquiry`, `/mcp`, the Markdown answers) locall
    `title` is the heading on the page; `seoTitle` is the title in search results, in the words
    a client would type. `published` is the day a case study went online and stays as it is
    when `updated` changes.
+   For an industry example, set localized `market` and `prompt` fields and add the key to one group in
+   `src/components/IndustryLinks.astro`. The build checks group membership.
+   An optional `cta` labels the project brief link. Set `brief` to an accepted project type.
+   For a new type, update `lib/enquiry.js`, `lib/brief-mail.js`, the form, `public/openapi.json`
+   and `src/data/llms.md`. The MCP tool uses the allowed values from the endpoint.
 2. Link to it from other content as `@work/<key>` or `@service/<key>`; the build turns that
    into the right URL for each language.
 3. `npm run previews` draws the page's link preview image.

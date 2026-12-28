@@ -6,8 +6,9 @@ description: "Fallstudie: Cobol- und Mainframe-Migrationen nach Java bei Deloitt
 lead: "Bei Deloitte habe ich an programmatischen Migrationen gearbeitet, die Mainframe-Anwendungen nach Java überführen, ohne sie von Hand neu zu schreiben. Als Lead Engineer habe ich die Migration von 16 Millionen Zeilen Code für einen deutschen Versicherer geleitet. Sie spart dem Kunden 6 Millionen EUR Lizenzkosten pro Jahr."
 order: 4
 published: 2026-11-21
-updated: 2026-12-22
-brief: backend_architecture
+updated: 2026-12-28
+brief: migration_assessment
+cta: "Bestandsaufnahme anfragen"
 related: [enterprise]
 facts:
   client: "Deloitte, für einen großen deutschen Versicherer, einen US-Pensionsfonds mit Sozialversicherungsbehörde, Target und Walmart"
@@ -46,3 +47,9 @@ Danach bin ich nach Ulm gewechselt und wurde innerhalb von 24 Monaten zum Lead b
 - Zwei Go-Lives in getrennten Projekten: der deutsche Versicherer sowie ein US-Pensionsfonds mit Sozialversicherungsbehörde.
 
 Das war Arbeit im Team bei Deloitte, erst als Angestellter, ab Februar 2019 als externer Auftragnehmer. Ich nenne sie hier, weil dieselben Fähigkeiten heute für Projektarbeit gelten: ein großes Legacy-System lesen, es sicher verändern und belegen, dass es weiterhin tut, was es tat.
+
+## Ein zweites Team einbinden
+
+Über einen Architekturworkshop habe ich ein Entwicklungsteam in Indien ins Projekt geholt. Wir begannen mit dem Parser für eine proprietäre Sprache. Anhand seiner Ausgabe konnten beide Teams die Bedeutung eines Programms vergleichen, bevor wir Java-Code erzeugten.
+
+Stehen Sie vor einer ähnlichen Entscheidung? Ich [prüfe, welche Teile bleiben, umziehen oder neu entstehen sollten](@service/enterprise).

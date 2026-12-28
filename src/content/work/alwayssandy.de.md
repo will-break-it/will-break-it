@@ -5,9 +5,9 @@ description: "Fallstudie: AlwaysSandy, ein soziales Netzwerk für Beachvolleybal
 lead: "AlwaysSandy ist mein eigenes Produkt: ein soziales Netzwerk, in dem Beachvolleyball-Spieler Trainer, Trainings und einander finden. Es läuft im Web, auf iOS und Android aus einer React-Native-Codebasis und umfasst über 170.000 Spielerprofile."
 order: 5
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-28
 brief: web_mobile
-related: [product]
+related: [tournaments, coaching, product]
 facts:
   client: "Eigenes Produkt"
   role: "Gründer und Engineer"
@@ -30,6 +30,16 @@ Ein soziales Netzwerk für den Sport, gestartet auf Berlins Sandplätzen.
 - **Profile für Spieler.** Über 170.000 Spielerprofile, damit Menschen einander finden.
 - **Trainer und Trainings.** Spieler finden Trainer und ihre Einheiten und buchen sie.
 - **Eine Codebasis, drei Plattformen.** Web-App, iOS-App und Android-App entstehen aus einer einzigen React-Native-Codebasis. Ein Feature wird einmal gebaut und erreicht alle Nutzer.
+
+## Vom Turnierkalender auf den Platz
+
+Für den [Turnierkalender und die Partnerbörse](@service/tournaments) führe ich Daten von Veranstaltern und Landesverbänden aus mehreren Ländern zusammen. Spieler finden ein passendes Turnier und können gezielt jemanden für dieses Wochenende suchen.
+
+Trainer planen ihre Einsätze. Die Gruppe meldet sich an und am Platz lässt sich festhalten, wer tatsächlich da war. Die [Trainingsplanung mit Anwesenheit](@service/coaching) funktioniert im Web und in den mobilen Apps.
+
+## Was sich übertragen lässt
+
+Ich habe einen europäischen Beachwear-Shop eingebunden. Eine Anbindung von Beachcamps ist eine Idee für den nächsten Schritt. Für ein [Musikfestival](@service/festivals) würde ich den gleichen Ansatz auf Programmänderungen und den Merchandising-Shop übertragen. In einem [Atelier](@service/workshopsart) könnte die Kursbuchung zusätzlich die verfügbaren Geräte berücksichtigen.
 
 ## Warum eine Codebasis
 

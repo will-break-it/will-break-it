@@ -5,6 +5,7 @@
 // /api/booking; without scripts the page falls back to booking by email.
 // The same page answers the links in the invitation (?manage=…) and the way
 // back from Stripe (?paid=… or ?unpaid=1).
+import { topics } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import Footer from './Footer.astro';
 import { pageCard } from '../lib/previews';
@@ -131,6 +132,8 @@ const config = JSON.stringify({
     lang,
     calls: Object.fromEntries(all.map(k => [k, { minutes: CALLS[k].minutes, price: gross(CALLS[k].price) / 100, label: `${text.calls[k].title}, ${text.calls[k].meta}`, title: text.calls[k].title }])),
     t: {
+        statusUnavailable: de ? 'Buchungsstatus nicht verfügbar. Bitte laden Sie die Seite erneut.' : 'Booking status unavailable. Please reload this page.',
+        calendarUnavailable: de ? 'Der Kalender ist gerade nicht erreichbar.' : 'The calendar is temporarily unavailable.',
         noTimes: text.noTimes, loading: text.loading, bookFree: text.bookFree, bookPaid: text.bookPaid, unpaid: text.unpaid, zone: text.zone, move: text.move,
         manage: text.manage, seeYou: text.seeYou, confirming: text.confirming, cancelled: text.cancelled, minutes: text.minutes, free: text.free, paidSum: text.paidSum,
         join: text.join, icsTitle: text.icsTitle, cancel: text.cancel, cancelSure: text.cancelSure, footPaid: text.footPaid, footFree: text.footFree, footLocked: text.footLocked,
@@ -154,7 +157,7 @@ const jsonld = {
 };
 ---
 <Base lang={lang} title={text.title} description={text.description} path={paths[lang]} paths={paths} jsonld={jsonld} card={pageCard('book', lang)}>
-    <main class="page" id="top">
+    <main class="page" id="top" data-topics={JSON.stringify(topics(lang))}>
         <div class="content">
             <article class="article">
                 <nav class="article-crumb" aria-label={de ? 'Pfad' : 'Breadcrumb'}>
@@ -213,6 +216,9 @@ const jsonld = {
                             <p class="bk-call-text">{text.video}</p>
                         </aside>
                         <div class="bk-cal">
+                            <p class="bk-note" id="bk-sooner" hidden>
+                                {lang === 'de' ? 'Kein passender Termin?' : 'No suitable time?'} <a href={PAGES.brief[lang]}>{lang === 'de' ? 'Projekt schriftlich anfragen' : 'Get an estimate by email'}</a>
+                            </p>
                             <div class="bk-cal-head">
                                 <h2 id="bk-month" aria-live="polite"></h2>
                                 <span>
@@ -279,5 +285,6 @@ const jsonld = {
             <Footer lang={lang} />
         </div>
     </main>
+    <script is:inline src={script('focus')}></script>
     <script is:inline src={script('book')}></script>
 </Base>
