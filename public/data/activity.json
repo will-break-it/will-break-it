@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-27T22:20:59Z",
+  "generated": "2026-12-28T06:45:29Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 19746,
+    "total": 19706,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,16 +54,16 @@
       },
       {
         "month": "2026-12",
-        "total": 3811
+        "total": 3871
       }
     ]
   },
-  "streakDays": 38,
+  "streakDays": 39,
   "totals": {
-    "contributions": 24997,
+    "contributions": 25057,
     "private": 85,
-    "commits": 19467,
-    "pullRequests": 4482,
+    "commits": 19511,
+    "pullRequests": 4492,
     "reviews": 161,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 19636,
+      "total": 19696,
       "private": 0,
-      "commits": 14502,
-      "prs": 4277,
+      "commits": 14546,
+      "prs": 4287,
       "reviews": 129
     }
   ],
@@ -522,16 +522,11 @@
     },
     {
       "month": "2026-12",
-      "total": 3811,
-      "commits": 2755
+      "total": 3871,
+      "commits": 2799
     }
   ],
   "days": [
-    {
-      "date": "2025-11-27",
-      "total": 35,
-      "commits": 35
-    },
     {
       "date": "2025-11-28",
       "total": 41,
@@ -2149,8 +2144,13 @@
     },
     {
       "date": "2026-12-27",
-      "total": 123,
-      "commits": 77
+      "total": 150,
+      "commits": 98
+    },
+    {
+      "date": "2026-12-28",
+      "total": 33,
+      "commits": 23
     }
   ],
   "languages": [
@@ -2172,7 +2172,7 @@
     },
     {
       "name": "Astro",
-      "share": 1.6
+      "share": 1.5
     },
     {
       "name": "CSS",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-27T21:56:46Z",
+    "at": "2026-12-28T05:27:46Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-27T13:28:16Z",
+      "pushedAt": "2026-12-27T22:22:40Z",
       "language": "JavaScript"
     },
     {
