@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-28T06:45:29Z",
+  "generated": "2026-12-28T22:33:10Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 19706,
+    "total": 19756,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,16 +54,16 @@
       },
       {
         "month": "2026-12",
-        "total": 3871
+        "total": 3921
       }
     ]
   },
   "streakDays": 39,
   "totals": {
-    "contributions": 25057,
+    "contributions": 25107,
     "private": 85,
-    "commits": 19511,
-    "pullRequests": 4492,
+    "commits": 19544,
+    "pullRequests": 4509,
     "reviews": 161,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 19696,
+      "total": 19746,
       "private": 0,
-      "commits": 14546,
-      "prs": 4287,
+      "commits": 14579,
+      "prs": 4304,
       "reviews": 129
     }
   ],
@@ -522,8 +522,8 @@
     },
     {
       "month": "2026-12",
-      "total": 3871,
-      "commits": 2799
+      "total": 3921,
+      "commits": 2832
     }
   ],
   "days": [
@@ -2114,7 +2114,7 @@
     },
     {
       "date": "2026-12-21",
-      "total": 151,
+      "total": 150,
       "commits": 99
     },
     {
@@ -2149,8 +2149,8 @@
     },
     {
       "date": "2026-12-28",
-      "total": 33,
-      "commits": 23
+      "total": 84,
+      "commits": 56
     }
   ],
   "languages": [
@@ -2172,7 +2172,7 @@
     },
     {
       "name": "Astro",
-      "share": 1.5
+      "share": 1.6
     },
     {
       "name": "CSS",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-28T05:27:46Z",
+    "at": "2026-12-28T22:23:24Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-27T22:22:40Z",
+      "pushedAt": "2026-12-28T19:47:02Z",
       "language": "JavaScript"
     },
     {
