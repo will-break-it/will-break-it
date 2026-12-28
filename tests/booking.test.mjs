@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 import { CALLS, candidates, freeSlots, zonedToUtc, verifyStripe, manageToken, readToken, forgetGoogleToken } from '../lib/booking.js';
+import { notifySite } from '../lib/enquiry.js';
 import { book, paymentDone, paymentExpired, change, slots, describe, forgetBookingCounts } from '../lib/booking-flow.js';
 import { onRequest as bookingEndpoint } from '../functions/api/booking/index.js';
 import { onRequest as webhook } from '../functions/api/booking/stripe.js';
@@ -159,6 +160,48 @@ test('a free intro call is booked at once and Google invites the guest', async (
     assert.equal(shown.body.call, 'intro');
 });
 
+test('the owner gets a readable card and plain text for a new intro and its cancellation', async () => {
+    const guest = { ...visitor, name: 'Ada <Example>', topic: 'First & second\n<img src=x>', locale: 'de' };
+    const result = await book({ ...guest, call: 'intro', start: new Date(TUE_10).toISOString() }, env, '1.1.1.1', NOW);
+    const token = result.body.manage;
+    await change(env, { token, action: 'cancel' }, NOW);
+    const [booked, cancelled] = sent('api.brevo.com').map(c => c.body);
+    assert.equal(booked.replyTo.email, visitor.email);
+    assert.match(booked.htmlContent, /A new call is booked/);
+    assert.match(cancelled.htmlContent, /The guest cancelled the call/);
+    assert.doesNotMatch(cancelled.htmlContent, /Stripe|refund/);
+    for (const mail of [booked, cancelled]) {
+        assert.match(mail.htmlContent, /5 Jan 2027/);
+        assert.match(mail.htmlContent, /10:00 CET/);
+        assert.match(mail.htmlContent, /Intro call, 15 minutes/);
+        assert.match(mail.htmlContent, /Ada &lt;Example&gt;/);
+        assert.match(mail.htmlContent, /First &amp; second<br>&lt;img src=x&gt;/);
+        assert.match(mail.htmlContent, /mailto:ada@example.com\?subject=Ihr%20Termin/);
+        assert.doesNotMatch(mail.htmlContent, /<img|manage=/);
+        assert.ok(!mail.htmlContent.includes(token));
+        assert.ok(mail.textContent.includes(guest.topic));
+    }
+});
+
+test('a rendering failure still sends the note with escaped HTML', async t => {
+    t.mock.method(console, 'error', () => {});
+    const text = 'Booking for <Ada>';
+    const render = () => { throw new Error('render failed'); };
+    assert.equal(await notifySite(env, { subject: 'Booking', text, render }), true);
+    const mail = sent('api.brevo.com')[0].body;
+    assert.equal(mail.textContent, text);
+    assert.match(mail.htmlContent, /Booking for &lt;Ada&gt;/);
+});
+
+test('a payment without a hold carries the refund warning and no guest action', async () => {
+    const result = await paymentDone(env, { client_reference_id: 'gone', id: 'cs_7', payment_status: 'paid', payment_intent: 'pi_7', customer_email: '<unexpected>' });
+    assert.equal(result, 'orphan');
+    const mail = sent('api.brevo.com')[0].body;
+    assert.match(mail.htmlContent, /Refund or rebook/);
+    assert.match(mail.htmlContent, /nothing was refunded.*pi_7.*cs_7.*&lt;unexpected&gt;/);
+    assert.doesNotMatch(mail.htmlContent, /mailto:|<unexpected>/);
+});
+
 test('booking discovery advertises only calls that accept new bookings', async () => {
     const request = new Request('https://williwolff.com/api/booking');
     const response = await bookingEndpoint({ request, env });
@@ -210,6 +253,7 @@ test('a paid call is held silently and sent to Stripe; payment confirms it', asy
     assert.deepEqual(confirmed.attendees, [{ email: 'ada@example.com', displayName: 'Ada' }]);
     const patch = sent('www.googleapis.com').filter(c => c.method === 'PATCH').pop();
     assert.equal(patch.url.searchParams.get('sendUpdates'), 'all');
+    assert.match(sent('api.brevo.com').at(-1).body.htmlContent, /paid call is booked.*Stripe session: cs_test_1/);
     // A second delivery of the same event changes nothing.
     assert.equal(await paymentDone(env, { id: 'cs_test_1', client_reference_id: hold.id, payment_status: 'paid', payment_intent: 'pi_1' }), 'already');
 });
@@ -261,6 +305,7 @@ test('cancelling a paid call in time removes the event and leaves the refund to 
     assert.equal(done.status, 200);
     assert.equal(sent('api.stripe.com', 'refunds').length, 0, 'no automatic refund');
     assert.match(sent('api.brevo.com').at(-1).body.textContent, /pi_9/);
+    assert.match(sent('api.brevo.com').at(-1).body.htmlContent, /Paid, not refunded.*pi_9/);
     assert.equal(events.size, 0);
 });
 
@@ -272,6 +317,7 @@ test('moving a booking checks the new time and updates the event', async () => {
     const moved = await change(env, { token, action: 'move', start: target }, NOW);
     assert.equal(moved.status, 200, JSON.stringify(moved.body));
     assert.equal(events.get(event.id).start.dateTime, target);
+    assert.match(sent('api.brevo.com').at(-1).body.htmlContent, /6 Jan 2027.*12:00 CET.*Previously scheduled for .*5 Jan 2027 at 10:00 CET/);
     assert.equal((await change(env, { token: token + 'x', action: 'cancel' }, NOW)).status, 403);
 });
 
