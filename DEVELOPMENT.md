@@ -192,6 +192,9 @@ Secrets for the Pages project:
 | `BOOKING_ORIGIN` | Preview only: the preview's address, e.g. `https://claude-project-thread-xt8ahi.wwolff.pages.dev` |
 | `BOOKING_LINK_SECRET` | any long random string; signs the links in the invitation |
 
-The notes to Will use the brief's mail secrets.
+The notes to Will share the brief's mail secrets and the layout in `lib/mail-card.js`.
+`lib/booking-mail.js` renders the booking details in Berlin time. The reply button starts
+a fresh message so the guest does not receive quoted payment details. Plain text stays
+available if rendering fails. Google Calendar sends the guest invitation separately.
 
 To try it before merging, run the deploy workflow by hand on the branch (Actions → Deploy to Cloudflare Pages → Run workflow). It deploys a preview at `https://<branch with - for />.wwolff.pages.dev`, which reads the Preview secrets: use Stripe test-mode keys and a test-mode webhook to the preview there.
