@@ -1,6 +1,8 @@
 // The first screen's intro, once per visit on the home page: "Bring the problem."
 // comes apart into pieces cut from its own letters, which arc round and land as
-// "I'll build the solution." while the words around it change letter by letter.
+// the headline's coloured word while the words around it change letter by letter.
+// It plays only where the final headline fits on one line; a longer headline
+// stands as it is.
 // Then the year of work fills in behind it. Everything else on the first screen
 // stands from the start and does not move.
 //
@@ -128,6 +130,9 @@
         // sentence stays on one line too, into the page's margins if need be. Where it does
         // not fit even then, the page shows without the intro.
         const room = h1.getBoundingClientRect().height;
+        // The morph keeps each sentence on one line. A headline that wraps would run
+        // off the screen while it plays, so it shows at once instead.
+        if (room >= 1.5 * parseFloat(getComputedStyle(h1).lineHeight)) { finish(false); return; }
         h1.style.minHeight = room + 'px';
         if (room < 1.5 * parseFloat(getComputedStyle(h1).lineHeight)) h1.style.whiteSpace = 'nowrap';
         h1.innerHTML = '<span class="intro-pre">' + chars(startPre) + '</span><em class="intro-problem">' + startNoun + '</em><span class="intro-dot">.</span>';
