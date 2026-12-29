@@ -309,6 +309,11 @@
         },
         {
           "@type": "WebPageElement",
+          "name": "How I can help",
+          "url": "https://williwolff.com/#offer"
+        },
+        {
+          "@type": "WebPageElement",
           "name": "What others say",
           "url": "https://williwolff.com/#reviews"
         },

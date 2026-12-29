@@ -1297,6 +1297,23 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .problems svg { width: 20px; height: 20px; color: var(--faint); transition: transform 0.2s ease, color 0.2s ease; }
 .problems li > a:hover svg { color: var(--brand-strong); transform: translateX(3px); }
 .problem-else .problem-q { font-weight: 600; color: var(--muted); }
+/* --- home: core offerings ---------------------------------------- */
+/* Seven lines under one strong rule, two columns where there is room. */
+.offers {
+    list-style: none;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    column-gap: var(--s-7);
+}
+.offers li { border-bottom: 1px solid var(--border); }
+.offers a { display: flex; flex-direction: column; gap: 2px; padding: var(--s-4) 0; color: inherit; }
+.offers a:hover { text-decoration: none; }
+.offers a:hover strong { color: var(--brand); }
+.offers strong { font-size: 1.08rem; color: var(--ink); }
+.offers a > span { font-size: 0.95rem; color: var(--muted); }
+
 .problems-more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); font-size: 0.95rem; }
 
 /* --- home: what Will thinks ---------------------------------------- */

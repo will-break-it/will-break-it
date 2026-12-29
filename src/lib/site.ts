@@ -29,13 +29,13 @@ export const PAGES = {
 
 export const HOME = {
     en: {
-        title: 'Willi Wolff – Freelance Software Engineer & Architect, Berlin',
-        description: 'I build web and mobile apps, automate workflows with AI and lead engineering teams. Hire me for development, architecture or security reviews from Berlin.',
+        title: 'Willi Wolff – Freelance Software Architect for Systems That Hold',
+        description: 'Freelance software architect in Berlin. I design, test and build distributed systems, AI workflows and multi-tenant platforms and lead the teams that ship them.',
         ogLocale: 'en_US',
     },
     de: {
-        title: 'Willi Wolff – Freier Softwareentwickler & Architekt in Berlin',
-        description: 'Softwareentwicklung und technische Leitung aus Berlin. Ich entwickle Webanwendungen und Apps, automatisiere Abläufe mit KI und prüfe Architektur und Sicherheit.',
+        title: 'Willi Wolff – Freier Software-Architekt für Systeme, die halten',
+        description: 'Freier Software-Architekt in Berlin. Ich entwerfe, teste und baue verteilte Systeme, KI-Abläufe und mandantenfähige Plattformen und leite die Teams dazu.',
         ogLocale: 'de_DE',
     },
 } as const;

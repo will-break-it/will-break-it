@@ -43,7 +43,7 @@ I start with a rough version on your real documents. That shows where the risks 
 
 ## Where I have done this
 
-For an M&A firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026; by mid-December it had turned 77 emails and 25 teasers into 45 drafted leads.
+For an M&A advisory firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026; by mid-December it had turned 77 emails and 25 teasers into 45 drafted leads.
 
 For the field-service platform of a renewable energy group I co-wrote the Claude Code skills its developers work with. Merged pull requests per month rose 3.5-fold after the team adopted them.
 
