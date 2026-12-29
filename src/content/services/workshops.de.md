@@ -19,7 +19,7 @@ facts:
 
 **Edinburgh.** Für die Cardano Foundation habe ich Anbieter zusammengebracht, die an unterschiedlichen Teilen von [Ouroboros Leios](@work/leios) arbeiteten. Wir haben den Lösungsraum abgesteckt, Varianten des Ledger-Designs und die Zeitvorgaben verglichen und festgelegt, welche Protokollparameter wir testen und simulieren. Die Ergebnisse flossen in den nächsten Protokollentwurf ein.
 
-**Deloitte.** Über einen Architekturworkshop habe ich ein Entwicklungsteam in Indien für eine [Mainframe-Migration](@work/deloitte) gewonnen. Das Team baute zuerst den Parser für ISA/IDM (Interactive Dialog Manager), eine proprietäre Sprache. Das war der erste Schritt, um die Geschäftslogik auf ein offenes Java-Framework zu bringen.
+**Deloitte.** Über einen Architekturworkshop habe ich ein Entwicklungsteam in Indien für eine [Mainframe-Migration](@work/deloitte) gewonnen. Das Team baute zuerst den Parser für ISA/IDM, eine proprietäre Sprache. Das war der erste Schritt, um die Geschäftslogik auf ein offenes Java-Framework zu bringen.
 
 ## So arbeite ich mit Ihnen
 

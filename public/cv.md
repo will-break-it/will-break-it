@@ -17,7 +17,7 @@ Software architect and engineer with 10+ years in production systems, twice a fo
 - **Frontend & mobile:** React, Next.js, Angular, Astro, Tailwind CSS, React Native, iOS (Swift, SwiftUI), Android (Kotlin, Jetpack Compose), WebAssembly, web workers, offline-first
 - **Data:** PostgreSQL (row-level security), Supabase, Redis, pgvector, Elasticsearch / ELK, Cloudflare KV, chain indexing
 - **Cloud & DevOps:** AWS (EC2), Cloudflare Workers and Pages, Docker, Terraform, Ansible, GitHub Actions, CI/CD, Prometheus, Grafana, Linux
-- **AI & LLM:** Claude API, Claude Code, MCP servers, Claude Skills, AI agents, structured output, embeddings, vector search, Whisper, prompt-injection-safe design
+- **AI & LLM:** Claude API, Claude Code, MCP servers, Claude Skills, AI agents, structured output, embeddings, vector search, Whisper, prompt-injection-resistant design
 - **Architecture:** System design, distributed systems, event-driven architecture, CQRS, event sourcing, API design, multi-tenant SaaS, mainframe modernisation, compilers, ADRs
 - **Quality & security:** TDD, Jest, E2E test architecture, simulation, formal verification, spec-driven development, end-to-end encryption (AES-256-GCM), Secure Enclave, key management
 - **Blockchain & P2P:** Cardano (eUTxO), Plutus smart contracts, wallets (CIP-30), consensus and peer-to-peer protocols, Byzantine fault tolerance, stake pools
@@ -36,7 +36,7 @@ Input Output Global (IOG) · Contract · Oct 2026 – Present
 
 Self-employed, Berlin · as Pagebase 2024 – 2026 · 2024 – Present
 
-- **Field service, renewable energy:** Claude Code skills I co-wrote with the team lifted merged PRs per month 3.5x. Multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS); I own tenant isolation and E2E tests.
+- **Field service, renewable energy:** Merged PRs per month roughly tripled after the team adopted the Claude Code skills I co-wrote. Multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS); I own tenant isolation and E2E tests.
 - **AI intake, M&A advisory firm:** Claude drafts HubSpot leads from emailed deal teasers.
 
 ### Technical Architect – Byzantine-resistant PubSub

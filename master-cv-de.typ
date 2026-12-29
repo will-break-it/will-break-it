@@ -72,7 +72,7 @@ Software-Architekt und Engineer mit über 10 Jahren Erfahrung mit Produktivsyste
 ]
 
 #exp("Freiberuflicher Software Engineer & Architekt", "2024 – heute", [Selbstständig, Berlin · als Pagebase 2024 – 2026])[
-  #b[*Field Service, erneuerbare Energien:* Die mit dem Team entwickelten Claude-Code-Skills steigerten gemergte PRs pro Monat um das 3,5-Fache. Mandantenfähiges Portal mit Offline-App (Next.js, Supabase, PostgreSQL RLS); zuständig für Mandantentrennung und E2E-Tests.]
+  #b[*Field Service, erneuerbare Energien:* Gemergte PRs pro Monat haben sich mit den Claude-Code-Skills, die ich mitentwickelt habe, ungefähr verdreifacht. Mandantenfähiges Portal mit Offline-App (Next.js, Supabase, PostgreSQL RLS); zuständig für Mandantentrennung und E2E-Tests.]
   #b[*KI-Eingang, M&A-Beratungshaus:* Claude erstellt HubSpot-Leads aus Deal-Teasern im Postfach.]
 ]
 
