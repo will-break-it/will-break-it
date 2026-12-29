@@ -42,4 +42,4 @@ Researchers and community members ran their own experiments on the public test n
 
 ## What this means for your system
 
-If your users rely on a system the way they rely on a payment network, you need more than a load test before each release. You need a suite of scenarios you rerun on every release to prove that the properties you care about still hold. My first question is always the same: what should a colleague be able to repeat six months from now? See [reliability and adversarial testing](@service/reliability) for how I would start.
+If your users rely on a system the way they rely on a payment network, you need more than a load test before each release. You need a suite of scenarios you rerun on every release to show that the properties you care about still hold. My first question is always the same: what should a colleague be able to repeat six months from now? See [reliability and adversarial testing](@service/reliability) for how I would start.

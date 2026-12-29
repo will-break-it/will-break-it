@@ -34,6 +34,6 @@ Ein fehlender Test allein belegt keinen Datenabfluss. Ich trenne bestätigte Feh
 
 Sie bekommen einen priorisierten Bericht und besprechen die Befunde mit mir und dem Entwicklungsteam. Wir legen fest, wer welche Änderung umsetzt und wie wir sie prüfen. Auf Wunsch übernehme ich die Umsetzung. Das Review umfasst Code und Architektur. Penetrationstests und Zertifizierungen sind ausgeschlossen.
 
-Derzeit verantworte ich die Mandantentrennung und die End-to-End-Tests einer mandantenfähigen Field-Service-Plattform für eine Gruppe aus dem Bereich erneuerbare Energien, auf der sich mehrere Unternehmen ein Portal und eine Offline-App teilen.
+Bei einer mandantenfähigen Field-Service-Plattform für eine Gruppe aus dem Bereich erneuerbare Energien verantworte ich die Mandantentrennung und die End-to-End-Tests. Mehrere Unternehmen teilen sich dort ein Portal und eine Offline-App.
 
 Liegt bereits ein Prüfbericht vor, kann ich [Maßnahmen umsetzen und die Nachprüfung vorbereiten](@service/cybersecurity). Bei einem neuen Produkt plane ich mit Ihnen die [Mandantentrennung](@service/tenants).

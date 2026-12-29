@@ -47,7 +47,7 @@
       "description": "as Pagebase 2024 – 2026",
       "startDate": "2024",
       "highlights": [
-        "Field service, renewable energy: Claude Code skills I co-wrote with the team lifted merged PRs per month 3.5x. Multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS); I own tenant isolation and E2E tests.",
+        "Field service, renewable energy: Merged PRs per month roughly tripled after the team adopted the Claude Code skills I co-wrote. Multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS); I own tenant isolation and E2E tests.",
         "AI intake, M&A advisory firm: Claude drafts HubSpot leads from emailed deal teasers."
       ]
     },
@@ -247,7 +247,7 @@
         "embeddings",
         "vector search",
         "Whisper",
-        "prompt-injection-safe design"
+        "prompt-injection-resistant design"
       ]
     },
     {

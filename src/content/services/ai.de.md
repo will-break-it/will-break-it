@@ -45,7 +45,7 @@ Ich beginne mit einer ersten Version auf Ihren echten Dokumenten. So zeigen sich
 
 Für ein M&A-Haus habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv und hat bis Mitte Dezember aus 77 E-Mails und 25 Teasern 45 Leads vorbereitet.
 
-Für die Field-Service-Plattform einer Unternehmensgruppe für erneuerbare Energien habe ich die Claude-Code-Skills mitentwickelt, mit denen das Team arbeitet. Danach stieg die Zahl der gemergten Pull Requests pro Monat auf das 3,5-Fache.
+Für die Field-Service-Plattform einer Unternehmensgruppe für erneuerbare Energien habe ich die Claude-Code-Skills mitentwickelt, mit denen das Team arbeitet. Danach hat sich die Zahl der gemergten Pull Requests pro Monat ungefähr verdreifacht.
 
 In Dump it!, meiner eigenen Notiz-App, klassifizierte eine zweistufige Pipeline die Absicht mit Claude, durchsuchte Notizen mit pgvector und transkribierte Sprache mit Whisper. Für Hausnummer habe ich einen Import gebaut, der Kennzahlen einer Immobilienanzeige aus einem eingefügten Link in ein strukturiertes Modell überführt.
 
