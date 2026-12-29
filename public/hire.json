@@ -8,8 +8,8 @@
     "de": "Offen für ausgewählte Projekte, remote aus Berlin oder teilweise vor Ort."
   },
   "rate": {
-    "from": 75,
-    "to": 85,
+    "from": 70,
+    "to": 100,
     "currency": "EUR",
     "unit": "hour",
     "note": {
@@ -24,7 +24,7 @@
   "time_zone": "Europe/Berlin",
   "languages": ["de", "en"],
   "worked_for": ["Input Output Global (IOG)", "Deloitte", "Mobility Data Lab"],
-  "clients": ["Walmart", "Target", "Amazon", "US state agencies for pensions and healthcare", "an M&A firm"],
+  "clients": ["Amazon", "Target", "Talanx", "Cardano Foundation", "Midnight Foundation", "US state agencies for pensions and healthcare", "an M&A firm"],
   "takes_on": [
     "Technical leadership and software subcontracting for agencies and consultancies",
     "AI agents and automation",

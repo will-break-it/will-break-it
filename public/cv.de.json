@@ -6,7 +6,7 @@
     "image": "https://williwolff.com/assets/images/will.jpg",
     "email": "contact@williwolff.com",
     "url": "https://williwolff.com/",
-    "summary": "Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Walmart bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.",
+    "summary": "Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Talanx bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.",
     "location": {
       "city": "Berlin",
       "countryCode": "DE"
@@ -36,7 +36,8 @@
       "description": "Auf Vertragsbasis",
       "startDate": "2026-10",
       "highlights": [
-        "Bringe das Protokoll, das ich spezifiziert habe, von der Spezifikation zur Mainnet-Implementierung."
+        "Bringe das Protokoll, das ich spezifiziert habe, von der Spezifikation zur Mainnet-Implementierung.",
+        "txflow gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust validiert sie; Community-Läufe im Testnet prägten das Mainnet."
       ]
     },
     {
@@ -110,7 +111,7 @@
       "startDate": "2016-09",
       "endDate": "2019-11",
       "highlights": [
-        "Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target, Walmart und einen deutschen Versicherer: 16 Mio. Zeilen, 6 Mio. € pro Jahr eingespart. Team von 3 auf 20 aufgebaut."
+        "Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16 Mio. Zeilen, 6 Mio. € pro Jahr eingespart. Team von 3 auf 20 aufgebaut."
       ]
     },
     {
@@ -149,10 +150,6 @@
     {
       "name": "AlwaysSandy",
       "description": "Beachvolleyball-Netzwerk, React Native für Web, iOS und Android; 170.000+ Spielerprofile."
-    },
-    {
-      "name": "txflow.fun",
-      "description": "ein LLM macht aus Cardano-Transaktionsabläufen eine DSL-Spezifikation, validiert in Rust/WebAssembly."
     },
     {
       "name": "Drip Dropz",
@@ -316,7 +313,7 @@
   "meta": {
     "canonical": "https://williwolff.com/cv.de.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-21",
+    "lastModified": "2026-12-29",
     "language": "de"
   }
 }

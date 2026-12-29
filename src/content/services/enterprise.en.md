@@ -2,8 +2,8 @@
 slug: mainframe-legacy-modernisation
 title: "Mainframe and legacy modernisation"
 seoTitle: "Freelance Architect: Legacy & Mainframe Migration"
-description: "Freelance architect in Berlin for mainframe and legacy migration. Led the move of 16 million lines of mainframe code to Java for a German insurer."
-lead: "Core systems on a mainframe or in a language nobody learns any more, moved to a current platform step by step. As lead engineer I ran the migration of 16 million lines of mainframe code to Java for a German insurer. It saves the insurer 6 million EUR a year in licence costs."
+description: "Freelance architect in Berlin for mainframe and legacy migration. Led the move of 16 million lines of mainframe code to Java for the German insurer Talanx."
+lead: "Core systems on a mainframe or in a language nobody learns any more, moved to a current platform step by step. As lead engineer I ran the migration of 16 million lines of mainframe code to Java for the German insurer Talanx. It saves Talanx 6 million EUR a year in licence costs."
 order: 25
 updated: 2026-12-28
 brief: migration_assessment
@@ -22,7 +22,7 @@ proof:
 
 Lines of code tell me little about the cost. I look at the interfaces other teams depend on, the overnight jobs, the test data we can compare and how long both systems must run in parallel. I separate the cost of the assessment, the implementation and the years of operation that follow.
 
-For example, if we agree on 40 hours to assess one subsystem, my published rate gives a budget of **€3,000–€3,400 for that assessment alone**. The implementation estimate comes after we have tested the hardest assumption. The €6 million in the [insurance project](@work/deloitte) was an annual saving on licences.
+For example, if we agree on 40 hours to assess one subsystem, my published rate gives a budget of **€2,800–€4,000 for that assessment alone**. The implementation estimate comes after we have tested the hardest assumption. The €6 million in the [insurance project](@work/deloitte) was an annual saving on licences.
 
 ## How long will it take?
 
@@ -48,8 +48,8 @@ I start with the system as it is: the code, the data and the incidents. Then I w
 
 ## Where I have done this
 
-- **Deloitte, for a major German insurer.** As lead engineer I ran the programmatic migration of 16 million lines of mainframe code to Java. It saves the insurer 6 million EUR a year in licence costs. The team grew from 3 to 20 engineers.
-- **Deloitte, for a US state pension fund and social security agency, Target and Walmart.** Mainframe-to-Java migrations with Cobol parsing, a custom runtime and end-to-end tests, including a second production go-live.
+- **Deloitte, for Talanx.** As lead engineer I ran the programmatic migration of 16 million lines of mainframe code to Java. It saves Talanx 6 million EUR a year in licence costs. The team grew from 3 to 20 engineers.
+- **Deloitte, for a US state pension fund and social security agency, and Target.** Mainframe-to-Java migrations with Cobol parsing, a custom runtime and end-to-end tests, including a second production go-live.
 - **Lace wallet, IOG.** A younger system that had reached its limits. I led the re-architecture of the backend from polling to events: 45% lower latency and over 60% lower infrastructure cost, in production for the public Lace 1.0 launch.
 
 The Deloitte work was in teams, as an employee and from February 2019 as a contractor. I name it because the same skills apply to contract work today.

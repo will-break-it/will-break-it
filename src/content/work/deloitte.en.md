@@ -2,8 +2,8 @@
 slug: mainframe-to-java-migration
 title: "Migrating 16 million lines of mainframe code to Java"
 seoTitle: "Mainframe to Java migration: 16 million lines"
-description: "Case study: programmatic Cobol and mainframe-to-Java migrations at Deloitte for a German insurer, a US pension fund, Target and Walmart. 6M EUR saved per year."
-lead: "At Deloitte I worked on programmatic migrations that move mainframe applications to Java without rewriting them by hand. As lead engineer I ran the migration of 16 million lines of code for a German insurer, which saves the client 6 million EUR a year in licence costs."
+description: "Case study: programmatic Cobol and mainframe-to-Java migrations at Deloitte for Talanx, a US pension fund and Target. 6M EUR saved per year."
+lead: "At Deloitte I worked on programmatic migrations that move mainframe applications to Java without rewriting them by hand. As lead engineer I ran the migration of 16 million lines of code for the German insurer Talanx, which saves the client 6 million EUR a year in licence costs."
 order: 4
 published: 2026-11-21
 updated: 2026-12-28
@@ -11,7 +11,7 @@ brief: migration_assessment
 cta: "Request an assessment"
 related: [enterprise, subcontracting]
 facts:
-  client: "Deloitte, for a major German insurer, a US state pension fund and social security agency, Target and Walmart"
+  client: "Deloitte, for Talanx, a US state pension fund and social security agency, and Target"
   role: "Software Engineer, then Lead Engineer (employee, contractor from February 2019)"
   period: "September 2016 to November 2019"
   team: "Grew from 3 to 20 engineers, with offshore teams in India"
@@ -30,21 +30,21 @@ Large insurers, pension funds and retailers still run core systems on mainframes
 
 A programmatic migration translates the old code by machine. The translated program must behave exactly like the original, so the business does not notice the change.
 
-- **A three-stage toolchain.** A parser reads the legacy source into a syntax tree, and a code generator writes Java from it. I redesigned this architecture for a functional legacy language at the German insurer.
+- **A three-stage toolchain.** A parser reads the legacy source into a syntax tree, and a code generator writes Java from it. I redesigned this architecture for a functional legacy language at Talanx.
 - **A runtime that behaves like the mainframe.** An emulation layer preserves the behaviour of the original environment, so the generated Java produces the same results.
 - **Tests from end to end.** The migrated system is checked against the original with end-to-end tests. The testing standards we set were adopted across the organisation.
 
 ## My part
 
-I joined as a software engineer in Austin, Texas, and worked onsite with Target and Walmart on mainframe-to-Java migrations: Cobol parsing, the custom runtime and end-to-end tests.
+I joined as a software engineer in Austin, Texas, and worked onsite with Target on mainframe-to-Java migrations: Cobol parsing, the custom runtime and end-to-end tests.
 
-I then moved to Ulm, Germany, and was promoted to lead within 24 months. There I led the migration for a major German insurer, grew the team from 3 to 20 engineers and coordinated with offshore teams in India.
+I then moved to Ulm, Germany, and was promoted to lead within 24 months. There I led the migration for Talanx, grew the team from 3 to 20 engineers and coordinated with offshore teams in India.
 
 ## Result
 
 - 16 million lines of legacy code migrated to Java.
-- 6 million EUR saved per year in licence costs for the insurer.
-- Two production go-lives on separate projects: the German insurer, and a US state pension fund and social security agency.
+- 6 million EUR saved per year in licence costs for Talanx.
+- Two production go-lives on separate projects: Talanx, and a US state pension fund and social security agency.
 
 This was work in teams at Deloitte, as an employee and from February 2019 as a contractor. I name it here because the same skills apply to contract work today: reading a large legacy system, changing it safely and proving that it still does what it did.
 
