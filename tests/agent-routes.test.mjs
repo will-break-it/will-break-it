@@ -1066,8 +1066,8 @@ test('the home page is short, and everything that left it still has an address',
     };
     for (const [home, to] of Object.entries(homes)) {
         const html = file(home);
-        // The first screen and three sections under it.
-        assert.deepEqual([...html.matchAll(/<section[^>]*\bid="([a-z]+)"/g)].map(m => m[1]), ['home', 'work', 'reviews', 'start'], home);
+        // The first screen and four sections under it.
+        assert.deepEqual([...html.matchAll(/<section[^>]*\bid="([a-z]+)"/g)].map(m => m[1]), ['home', 'work', 'view', 'reviews', 'start'], home);
         // The main button books a call.
         assert.ok(html.includes(`<a href="${to.book}" class="btn btn-primary btn-lg">`), home + ' main button');
         // Links from other sites into the old long page are forwarded to where the section is now.
