@@ -5,7 +5,7 @@ seoTitle: "KI-Automatisierung und KI-Agenten | Freelancer Berlin"
 description: "KI-Agenten und Integrationen für Entwicklungsteams und Fachabteilungen. Ich verbinde Sprachmodelle mit Ihren APIs, Testsystemen und Daten."
 lead: "Ich verbinde KI-Agenten mit Ihren Werkzeugen. Aus einer Frage wird ein ausführbarer Test, aus einer E-Mail ein Entwurf im CRM. Ihr Team kann jeden Schritt prüfen."
 order: 1
-updated: 2026-12-28
+updated: 2026-12-29
 brief: ai_automation
 related: [experiments, deal-sourcing]
 facts:
@@ -43,7 +43,7 @@ Ich beginne mit einer ersten Version auf Ihren echten Dokumenten. So zeigen sich
 
 ## Wo ich das gemacht habe
 
-Für ein M&A-Haus habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv und hat bis Mitte Dezember 3.819 E-Mails verarbeitet und 45 Leads vorbereitet.
+Für ein M&A-Haus habe ich eine Pipeline gebaut, die Deal-Teaser aus dem E-Mail-Eingang liest, mit Claude die Kennzahlen aus den PDFs zieht und HubSpot-Leads als Entwurf anlegt, die das Team prüft. Sie läuft seit September 2026 produktiv und hat bis Mitte Dezember aus 77 E-Mails und 25 Teasern 45 Leads vorbereitet.
 
 Für die Field-Service-Plattform einer Unternehmensgruppe für erneuerbare Energien habe ich die Claude-Code-Skills mitentwickelt, mit denen das Team arbeitet. Danach stieg die Zahl der gemergten Pull Requests pro Monat auf das 3,5-Fache.
 
