@@ -1,5 +1,5 @@
 // Willi Wolff – CV (English). German version: master-cv-de.typ; keep both in step.
-// Aimed at software engineering and solution/technical architect roles, permanent or contract.
+// Aimed at software engineering and solution/technical architect roles, freelance or contract.
 // Rules: no invented metrics; smaller freelance clients by industry, not by name;
 // Target, Talanx, Amazon stay named. In Typst write \~ for a literal tilde. Design A (Dec 2026): one column, short.
 
@@ -16,7 +16,7 @@
 #v(-4pt)
 #text(size: 10pt, fill: muted)[Senior Software Engineer · Solution & Technical Architect · Founder]
 #v(-2pt)
-#text(size: 8.8pt, fill: muted)[Berlin · remote or on-site · permanent or contract · German (native), English (fluent)] \
+#text(size: 8.8pt, fill: muted)[Berlin · remote or on-site · freelance / contract · German (native), English (fluent)] \
 #text(size: 8.8pt, fill: accent)[#link("mailto:contact@williwolff.com")[contact\@williwolff.com] #h(10pt) #link("https://williwolff.com")[williwolff.com] #h(10pt) #link("https://linkedin.com/in/wwolff")[linkedin.com/in/wwolff] #h(10pt) #link("https://github.com/will-break-it")[github.com/will-break-it]]
 
 #let section(title) = {
@@ -47,7 +47,7 @@
 
 #section("Profile")
 
-Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Talanx to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
+Software architect and engineer with 10+ years in production systems, twice a founder. I design distributed, event-driven systems that must hold under load and attack, build them hands-on in TypeScript, Java and Rust and test them that way, from mainframe migrations for Target and Talanx to CIP-0164, the architecture standard for Cardano's throughput upgrade. I run workshops that turn into decisions, for Amazon, the Cardano Foundation and multi-vendor teams, and build LLM systems in production with Claude and MCP.
 
 #section("Skills")
 
@@ -72,8 +72,8 @@ Software engineer and solution architect with 10+ years in production systems, t
 ]
 
 #exp("Freelance Software Engineer & Architect", "2024 – Present", [Self-employed, Berlin · as Pagebase 2024 – 2026])[
-  #b[*AI intake, private equity:* Claude turns mailbox leads (Microsoft Graph) into schema-checked HubSpot drafts and Planner cards. 45 leads and 3,819 emails triaged since Sep 2026.]
-  #b[*Field service, renewable energy:* multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS). I own tenant isolation and E2E tests; the team's Claude Code skills I co-wrote lifted merged PRs per month 3.5x.]
+  #b[*Field service, renewable energy:* Claude Code skills I co-wrote with the team lifted merged PRs per month 3.5x. Multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS); I own tenant isolation and E2E tests.]
+  #b[*AI intake, M&A advisory firm:* Claude drafts HubSpot leads from emailed deal teasers.]
 ]
 
 #exp("Technical Architect – Byzantine-resistant PubSub", "Feb 2026 – Oct 2026", [Input Output Global (IOG) · Contract])[
@@ -81,7 +81,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 ]
 
 #exp("Technical Architect – Ouroboros Leios", "Nov 2024 – Feb 2026", [Input Output Global (IOG) · Contract])[
-  #b[Led up to 12 researchers and engineers across three vendors and independent experts; authored CIP-0164, the public architecture spec implementation teams build against.]
+  #b[Led up to 12 researchers and engineers across three vendors and independent experts; authored CIP-0164, the public architecture spec implementation teams build against. Brought the vendors together in Edinburgh for a design workshop for the Cardano Foundation.]
   #b[Validated the protocol with large-scale network simulations on AWS EC2 instances I provisioned; monthly public demos (5k+ views each).]
 ]
 
@@ -91,7 +91,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 ]
 
 #exp("Solutions Architect", "Nov 2021 – Nov 2022", [Input Output Global (IOG) · Contract · Enterprise partners incl. Amazon])[
-  #b[Helped Amazon design node provisioning for Cardano and Midnight; trained 100+ Amazon engineers.]
+  #b[Workshops for 100+ Amazon engineers and managers on ledger design and node provisioning; Amazon went on to support one-click cloud deployment of Cardano nodes.]
 ]
 
 #exp("Founding Engineer", "Feb 2020 – Nov 2021", [Mobility Data Lab, Berlin · Rust, Java, Vert.x])[
@@ -99,7 +99,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 ]
 
 #exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019])[
-  #b[Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Led up to 16 engineers: our own team plus two vendor teams.]
+  #b[Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Led up to 16 engineers: our own team plus two vendor teams, incl. an Indian vendor team I brought onto the parser for the proprietary ISA/IDM language.]
 ]
 
 #exp("Co-Founder & CTO – CityXcape", "Feb 2015 – Sep 2016", [CityXcape Inc., San Francisco · Swift, Angular, Django])[

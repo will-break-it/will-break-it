@@ -9,7 +9,8 @@ function section(title: string, kind: Kind) {
 
 export const GET: APIRoute = () => {
     const profile = [
-        '# Willi Wolff – Freiberuflicher Softwareentwickler und Architekt in Berlin',
+        '# Willi Wolff – Freier Software-Architekt in Berlin',
+        'Ich entwerfe, teste und baue Systeme, die halten müssen: verteilte Systeme, KI-Abläufe und mandantenfähige Plattformen, und ich leite die Teams, die sie ausliefern. Über zehn Jahre, von Mainframe-Migrationen bei Deloitte bis zu Cardanos Durchsatz-Upgrade.',
         'Ich arbeite auf Deutsch und Englisch mit Teams in Deutschland, Österreich, der Schweiz und im übrigen Europa. Remote aus Berlin oder zum Teil vor Ort.',
         'Ich übernehme die technische Leitung oder entwickle in Ihrem Team mit. Bei Deloitte und IOG habe ich Teams geleitet, für Amazon Workshops durchgeführt und für die Forschung KI-Werkzeuge gebaut. Ich entwickle eigene Webanwendungen und mobile Apps und übernehme als Subunternehmer für Agenturen Schnittstellen, Migration und Abnahmetests.',
         `Mein Stundensatz liegt je nach Umfang bei ${RATE.from} bis ${RATE.to} EUR. Auf eine Anfrage antworte ich mit einer Einschätzung zum Umfang, den Kosten und dem möglichen Start.`,

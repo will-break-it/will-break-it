@@ -17,6 +17,7 @@ import { entries } from '../lib/content';
 
 import lead from '../partials/home/lead.html?raw';
 import problems from '../partials/home/problems.html?raw';
+import offer from '../partials/home/offer.html?raw';
 import start from '../partials/home/start.html?raw';
 
 interface Props { lang: Lang }
@@ -29,6 +30,7 @@ const SECTION_NAMES: Record<Lang, Record<string, string>> = {
     en: {},
     de: {
         work: 'Gelöste Probleme',
+        offer: 'Wobei ich helfe',
         reviews: 'Was andere sagen',
         start: 'Drei Wege zum Start',
     },
@@ -68,9 +70,10 @@ for (const node of jsonld['@graph']) {
     <main class="page" id="top">
         <Fragment set:html={localize(lead, lang).replace('<!-- heat -->', heatGrid())} />
         <div class="content">
-            <IndustryLinks lang={lang} compact />
             <Fragment set:html={localize(problems, lang)} />
+            <Fragment set:html={localize(offer, lang)} />
             <Fragment set:html={reviewsSection(lang)} />
+            <IndustryLinks lang={lang} compact />
             <Fragment set:html={localize(start, lang)} />
             <Footer lang={lang} />
         </div>

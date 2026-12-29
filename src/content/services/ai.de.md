@@ -5,7 +5,7 @@ seoTitle: "KI-Automatisierung und KI-Agenten | Freelancer Berlin"
 description: "KI-Agenten und Integrationen für Entwicklungsteams und Fachabteilungen. Ich verbinde Sprachmodelle mit Ihren APIs, Testsystemen und Daten."
 lead: "Ich verbinde KI-Agenten mit Ihren Werkzeugen. Aus einer Frage wird ein ausführbarer Test, aus einer E-Mail ein Entwurf im CRM. Ihr Team kann jeden Schritt prüfen."
 order: 1
-updated: 2026-12-28
+updated: 2026-12-29
 brief: ai_automation
 related: [experiments, deal-sourcing]
 facts:

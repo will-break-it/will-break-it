@@ -5,7 +5,7 @@ seoTitle: "Freelance AI Automation and AI Agent Developer, Berlin"
 description: "I integrate AI agents with your APIs, testing tools and business systems. See how teams use language models to run experiments and process documents."
 lead: "I connect AI agents to the tools your team uses. A question becomes a repeatable test. An email becomes a CRM draft. Your team can inspect what happens in between."
 order: 1
-updated: 2026-12-28
+updated: 2026-12-29
 brief: ai_automation
 related: [experiments, deal-sourcing]
 facts:
@@ -43,7 +43,7 @@ I start with a rough version on your real documents. That shows where the risks 
 
 ## Where I have done this
 
-For an M&A firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026; by mid-December it had triaged 3,819 emails and drafted 45 leads.
+For an M&A advisory firm I built a pipeline that reads deal teasers arriving by email, extracts the key figures from the PDFs with Claude and drafts HubSpot leads for the team to review. It has run in production since September 2026; by mid-December it had triaged 3,819 emails and drafted 45 leads.
 
 For the field-service platform of a renewable energy group I co-wrote the Claude Code skills its developers work with. Merged pull requests per month rose 3.5-fold after the team adopted them.
 

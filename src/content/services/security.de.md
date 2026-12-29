@@ -5,7 +5,7 @@ seoTitle: "SaaS-Sicherheitsreview vom Freelancer"
 description: "Ich prüfe Rechte, Mandantentrennung und Datenzugriffe Ihrer SaaS-Anwendung. Sie erhalten priorisierte Befunde und konkrete Vorschläge für Tests und Korrekturen."
 lead: "Ein Kunde fragt, wer seine Daten sehen kann. Gilt die Antwort für die Webanwendung genauso wie für einen Hintergrundprozess oder einen Export? Das prüfe ich mit Ihrem Team."
 order: 6
-updated: 2026-12-28
+updated: 2026-12-29
 brief: security_review
 related: []
 cta: "Sicherheitsreview anfragen"
@@ -33,5 +33,7 @@ Ein fehlender Test allein belegt keinen Datenabfluss. Ich trenne bestätigte Feh
 ## Was Sie erhalten
 
 Sie bekommen einen priorisierten Bericht und besprechen die Befunde mit mir und dem Entwicklungsteam. Wir legen fest, wer welche Änderung umsetzt und wie wir sie prüfen. Auf Wunsch übernehme ich die Umsetzung. Das Review umfasst Code und Architektur. Penetrationstests und Zertifizierungen sind ausgeschlossen.
+
+Derzeit verantworte ich die Mandantentrennung und die End-to-End-Tests einer mandantenfähigen Field-Service-Plattform für eine Gruppe aus dem Bereich erneuerbare Energien, auf der sich mehrere Unternehmen ein Portal und eine Offline-App teilen.
 
 Liegt bereits ein Prüfbericht vor, kann ich [Maßnahmen umsetzen und die Nachprüfung vorbereiten](@service/cybersecurity). Bei einem neuen Produkt plane ich mit Ihnen die [Mandantentrennung](@service/tenants).
