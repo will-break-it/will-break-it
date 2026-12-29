@@ -21,7 +21,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 - **Architecture:** System design, distributed systems, event-driven architecture, CQRS, event sourcing, API design, multi-tenant SaaS, mainframe modernisation, compilers, ADRs
 - **Quality & security:** TDD, Jest, E2E test architecture, simulation, formal verification, spec-driven development, end-to-end encryption (AES-256-GCM), Secure Enclave, key management
 - **Blockchain & P2P:** Cardano (eUTxO), Plutus smart contracts, wallets (CIP-30), consensus and peer-to-peer protocols, Byzantine fault tolerance, stake pools
-- **Leadership:** Tech lead for teams of 4 to 20, offshore teams, workshops, stakeholder management, RFCs, Agile
+- **Leadership:** Tech lead for teams of 4 to 16, including multi-vendor and offshore teams, workshops, stakeholder management, RFCs, Agile
 
 ## Experience
 
@@ -49,7 +49,7 @@ Input Output Global (IOG) · Contract · Feb 2026 – Oct 2026
 
 Input Output Global (IOG) · Contract · Nov 2024 – Feb 2026
 
-- Led 8 researchers and engineers; authored CIP-0164, the public architecture spec implementation teams build against.
+- Led up to 12 researchers and engineers across three vendors and independent experts; authored CIP-0164, the public architecture spec implementation teams build against.
 - Validated the protocol with large-scale network simulations on AWS EC2 instances I provisioned; monthly public demos (5k+ views each).
 
 ### Technical Architect – Lace Wallet
@@ -57,7 +57,7 @@ Input Output Global (IOG) · Contract · Nov 2024 – Feb 2026
 Input Output Global (IOG) · Contract · TypeScript, CQRS, AWS · Nov 2022 – Nov 2024
 
 - Moved the backend to an event-driven design for Lace 1.0 (peak ~50k users): 45% lower latency, 60%+ lower infrastructure cost.
-- Chain indexer on AWS: 2,000+ transactions/s, wallet sync under 1 s. Led a 7-person team that shipped Lace's first revenue feature.
+- Chain indexer on AWS: 2,000+ transactions/s, wallet sync under 1 s. Led a 7-person team of freelance engineers and one vendor that shipped Lace's first revenue feature.
 
 ### Solutions Architect
 
@@ -75,7 +75,7 @@ Mobility Data Lab, Berlin · Rust, Java, Vert.x · Feb 2020 – Nov 2021
 
 Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019 · Sep 2016 – Nov 2019
 
-- Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Grew the team from 3 to 20.
+- Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Led up to 16 engineers: our own team plus two vendor teams.
 
 ### Co-Founder & CTO – CityXcape
 

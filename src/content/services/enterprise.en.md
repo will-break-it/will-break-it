@@ -48,7 +48,7 @@ I start with the system as it is: the code, the data and the incidents. Then I w
 
 ## Where I have done this
 
-- **Deloitte, for Talanx.** As lead engineer I ran the programmatic migration of 16 million lines of mainframe code to Java. It saves Talanx 6 million EUR a year in licence costs. The team grew from 3 to 20 engineers.
+- **Deloitte, for Talanx.** As lead engineer I ran the programmatic migration of 16 million lines of mainframe code to Java. It saves Talanx 6 million EUR a year in licence costs. I led up to 16 engineers: our own team plus two vendor teams.
 - **Deloitte, for a US state pension fund and social security agency, and Target.** Mainframe-to-Java migrations with Cobol parsing, a custom runtime and end-to-end tests, including a second production go-live.
 - **Lace wallet, IOG.** A younger system that had reached its limits. I led the re-architecture of the backend from polling to events: 45% lower latency and over 60% lower infrastructure cost, in production for the public Lace 1.0 launch.
 

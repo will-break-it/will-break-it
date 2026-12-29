@@ -13,7 +13,7 @@ facts:
   client: "Input Output Global (IOG)"
   role: "Technical Architect"
   period: "November 2022 bis November 2024"
-  team: "Leitung eines 7-köpfigen Teams für das Swap-Feature"
+  team: "Leitung eines 7-köpfigen Teams aus freiberuflichen Engineers und einem Dienstleister für das Swap-Feature"
   stack: "TypeScript, CQRS, Event Sourcing, Bloom-Filter, AWS"
   result: "45 % weniger Latenz, über 60 % geringere Infrastrukturkosten, 2.000+ Tx/s"
 proof:
@@ -42,7 +42,7 @@ Das neue Backend ging zum öffentlichen Start von Lace 1.0 in Produktion.
 
 ## Leitung des Swap-Features
 
-Außerdem habe ich ein siebenköpfiges Team geleitet, drei Frontend-Engineers, zwei Backend-Engineers, ein QA-Engineer und ein Produktmanager, das das Swap-Feature MetaDex geliefert hat.
+Außerdem habe ich ein siebenköpfiges Team aus freiberuflichen Engineers und einem Dienstleister geleitet: drei Frontend-Engineers, zwei Backend-Engineers, ein QA-Engineer und ein Produktmanager, das das Swap-Feature MetaDex geliefert hat.
 
 ## Aufgeschrieben, nicht nur gebaut
 

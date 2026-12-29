@@ -2,7 +2,7 @@
 slug: ouroboros-leios-cip-0164
 title: "Ouroboros Leios: von offener Forschung zu CIP-0164"
 description: "Fallstudie: Leitung von Forschung und Entwicklung für Ouroboros Leios, Cardanos Hochdurchsatz-Protokoll, bei IOG, und Autor der Spezifikation CIP-0164."
-lead: "Ouroboros Leios ist das Protokoll, das Cardanos Durchsatz erhöht. Ich habe Forschung und Entwicklung bei IOG mit einem achtköpfigen Team geleitet und bin Hauptautor von CIP-0164, der Spezifikation, nach der die Teams implementieren."
+lead: "Ouroboros Leios ist das Protokoll, das Cardanos Durchsatz erhöht. Ich habe Forschung und Entwicklung bei IOG mit bis zu 12 Forschern und Engineers von drei Dienstleistern und unabhängigen Experten geleitet und bin Hauptautor von CIP-0164, der Spezifikation, nach der die Teams implementieren."
 order: 3
 published: 2026-11-21
 updated: 2026-12-28
@@ -12,7 +12,7 @@ facts:
   client: "Input Output Global (IOG)"
   role: "Technical Architect. Seit Oktober 2026 wieder als Engineer und Architekt bei Leios"
   period: "November 2024 bis Februar 2026"
-  team: "8 Forscher und Engineers"
+  team: "Bis zu 12 Forscher und Engineers: drei Dienstleister und unabhängige Experten"
   stack: "Protokolldesign, große Netzwerksimulationen auf AWS EC2, Agda, technisches Schreiben"
   result: "CIP-0164, eine öffentliche Spezifikation mit konkreten Parametern"
 proof:

@@ -61,7 +61,7 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
   [*Architektur*], [Systemdesign, verteilte Systeme, eventgetriebene Architektur, CQRS, Event Sourcing, API-Design, mandantenfähige SaaS, Mainframe-Modernisierung, Compilerbau, ADRs],
   [*Qualität & Sicherheit*], [TDD, Jest, E2E-Testarchitektur, Simulation, formale Verifikation, Spec-driven Development, Ende-zu-Ende-Verschlüsselung (AES-256-GCM), Secure Enclave, Key Management],
   [*Blockchain & P2P*], [Cardano (eUTxO), Plutus Smart Contracts, Wallets (CIP-30), Konsens- und Peer-to-Peer-Protokolle, byzantinische Fehlertoleranz, Stake Pools],
-  [*Führung*], [Tech Lead für Teams von 4 bis 20, Offshore-Teams, Workshops, Stakeholder-Management, RFCs, Agile],
+  [*Führung*], [Tech Lead für Teams von 4 bis 16, auch mit mehreren Dienstleistern und Offshore-Teams, Workshops, Stakeholder-Management, RFCs, Agile],
 )
 
 #section("Berufserfahrung")
@@ -81,13 +81,13 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 ]
 
 #exp("Technical Architect – Ouroboros Leios", "Nov 2024 – Feb 2026", [Input Output Global (IOG) · Auf Vertragsbasis])[
-  #b[8 Forscher und Engineers geleitet; CIP-0164 verfasst, die öffentliche Architekturspezifikation, nach der die Implementierungsteams bauen.]
+  #b[Bis zu 12 Forscher und Engineers von drei Dienstleistern und unabhängige Experten geleitet; CIP-0164 verfasst, die öffentliche Architekturspezifikation, nach der die Implementierungsteams bauen.]
   #b[Protokoll mit großen Netzwerksimulationen auf selbst provisionierten AWS-EC2-Instanzen validiert; monatliche öffentliche Demos (je 5k+ Aufrufe).]
 ]
 
 #exp("Technical Architect – Lace Wallet", "Nov 2022 – Nov 2024", [Input Output Global (IOG) · Auf Vertragsbasis · TypeScript, CQRS, AWS])[
   #b[Backend für Lace 1.0 eventgetrieben neu aufgebaut (Spitze \~50k Nutzer): 45~% weniger Latenz, über 60~% geringere Infrastrukturkosten.]
-  #b[Chain-Indexer auf AWS: 2.000+ Transaktionen/s, Wallet-Sync unter 1 s. 7-köpfiges Team geführt, das Laces erste Einnahmequelle auslieferte.]
+  #b[Chain-Indexer auf AWS: 2.000+ Transaktionen/s, Wallet-Sync unter 1 s. 7-köpfiges Team aus freiberuflichen Engineers und einem Dienstleister geführt, das Laces erste Einnahmequelle auslieferte.]
 ]
 
 #exp("Solutions Architect", "Nov 2021 – Nov 2022", [Input Output Global (IOG) · Auf Vertragsbasis · Enterprise-Partner inkl. Amazon])[
@@ -99,7 +99,7 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 ]
 
 #exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm · ab Feb 2019 als Externer])[
-  #b[Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16~Mio. Zeilen, 6~Mio.~€ pro Jahr eingespart. Team von 3 auf 20 aufgebaut.]
+  #b[Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16~Mio. Zeilen, 6~Mio.~€ pro Jahr eingespart. Bis zu 16 Engineers geführt: eigenes Team plus zwei Dienstleister.]
 ]
 
 #exp("Mitgründer & CTO – CityXcape", "Feb 2015 – Sep 2016", [CityXcape Inc., San Francisco · Swift, Angular, Django])[

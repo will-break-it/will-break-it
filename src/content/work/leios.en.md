@@ -2,7 +2,7 @@
 slug: ouroboros-leios-cip-0164
 title: "Ouroboros Leios: from open research to CIP-0164"
 description: "Case study: leading research and development of Ouroboros Leios, Cardano's high-throughput protocol, at IOG, and writing CIP-0164, its public specification."
-lead: "Ouroboros Leios is the protocol that raises Cardano's throughput. I led its research and development at IOG with a team of eight and am the principal author of CIP-0164, the specification implementation teams build from."
+lead: "Ouroboros Leios is the protocol that raises Cardano's throughput. I led its research and development at IOG with up to 12 researchers and engineers from three vendors and independent experts, and am the principal author of CIP-0164, the specification implementation teams build from."
 order: 3
 published: 2026-11-21
 updated: 2026-12-28
@@ -12,7 +12,7 @@ facts:
   client: "Input Output Global (IOG)"
   role: "Technical Architect. Back on Leios as engineer and architect since October 2026"
   period: "November 2024 to February 2026"
-  team: "8 researchers and engineers"
+  team: "Up to 12 researchers and engineers: three vendors and independent experts"
   stack: "Protocol design, large-scale network simulation on AWS EC2, Agda, technical writing"
   result: "CIP-0164, a public specification with concrete parameters"
 proof:
