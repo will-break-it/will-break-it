@@ -1265,40 +1265,51 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     .client-logo { height: calc(var(--h) * 0.9); }
 }
 /* --- home: problems solved ---------------------------------------- */
-/* One row per problem: the question a client arrives with on the left, the
-   project that answered it on the right. Flat, under one strong rule. */
+/* One row per problem under one strong rule: the figure that answered it on the
+   left, the client and the question a client arrives with on the right. Numbers
+   only, no icons (Will, Dec 29 2026). */
 .problems { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
 .problems li { border-bottom: 1px solid var(--border); }
-.problems li > a {
+.problems a {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 24px;
-    gap: var(--s-2) var(--s-7);
+    grid-template-columns: 15rem minmax(0, 1fr) 24px;
+    gap: var(--s-6);
     align-items: center;
     padding: var(--s-5) 0;
     color: inherit;
 }
-.problem-service { margin: 0 0 var(--s-4); font-size: 0.9rem; }
-.problems li:has(.problem-service) > a { padding-bottom: var(--s-2); }
-.problem-service a, .lane-services a, .lead-sub a { text-decoration: underline; text-underline-offset: 0.2em; }
-.lane-services { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: 0.92rem; }
-.problems li > a:hover { text-decoration: none; }
-.problem-q {
-    font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.6rem);
+.problems a:hover { text-decoration: none; }
+.problem-num b {
+    display: block;
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--brand-strong);
+    font-variant-numeric: tabular-nums;
+}
+.problem-num small { display: block; margin-top: 6px; max-width: 15rem; font-size: 0.82rem; line-height: 1.35; color: var(--muted); }
+.problem-q { display: flex; flex-direction: column; gap: 4px; }
+.problem-client { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--faint); }
+.problem-title {
+    font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.45rem);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
     color: var(--ink);
     text-wrap: balance;
     transition: color 0.2s ease;
 }
-.problems li > a:hover .problem-q { color: var(--brand-strong); }
-.problem-proof { font-size: 0.95rem; color: var(--muted); text-wrap: pretty; }
-.problem-proof strong { color: var(--ink); }
-.problems svg { width: 20px; height: 20px; color: var(--faint); transition: transform 0.2s ease, color 0.2s ease; }
-.problems li > a:hover svg { color: var(--brand-strong); transform: translateX(3px); }
-.problem-else .problem-q { font-weight: 600; color: var(--muted); }
+.problems a:hover .problem-title { color: var(--brand-strong); }
+.problem-else .problem-num b { font-size: 1.6rem; color: var(--muted); }
+.problem-else .problem-title { font-weight: 600; color: var(--muted); }
+.go { width: 20px; height: 20px; color: var(--faint); transition: transform 0.2s ease, color 0.2s ease; }
+a:hover > .go { color: var(--brand-strong); transform: translateX(3px); }
+.lane-services a, .lead-sub a { text-decoration: underline; text-underline-offset: 0.2em; }
+.lane-services { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: 0.92rem; }
 /* --- home: core offerings ---------------------------------------- */
-/* Seven lines under one strong rule, two columns where there is room. */
+/* Seven titles under one strong rule, two columns where there is room. */
 .offers {
     list-style: none;
     padding: 0;
@@ -1308,17 +1319,13 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
     column-gap: var(--s-7);
 }
 .offers li { border-bottom: 1px solid var(--border); }
-.offers a { display: flex; flex-direction: column; gap: 2px; padding: var(--s-4) 0; color: inherit; }
-.offers a:hover { text-decoration: none; }
-.offers a:hover strong { color: var(--brand); }
-.offers strong { font-size: 1.08rem; color: var(--ink); }
-.offers .offer-desc { font-size: 0.95rem; color: var(--muted); }
+.offers a { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+.offers a:hover { text-decoration: none; color: var(--brand-strong); }
 
 .problems-more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); font-size: 0.95rem; }
 
 /* --- home: what Will thinks ---------------------------------------- */
-/* An opinion, not a list: heading left, text right, in the columns of the
-   problems above it. */
+/* An opinion: heading left, text right, with the two facts behind it as figures. */
 .view {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 24px;
@@ -1327,7 +1334,12 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .view-text p { color: var(--muted); text-wrap: pretty; }
 .view-text p + p { margin-top: var(--s-4); }
 .view-text .view-lead { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
-.view-text a { text-decoration: underline; text-underline-offset: 0.2em; }
+.view-text .view-close { color: var(--ink); font-weight: 500; }
+.view-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); margin: var(--s-5) 0; }
+.view-stats a { display: flex; flex-direction: column; gap: 6px; padding-top: var(--s-3); border-top: 2px solid var(--brand-line); color: inherit; }
+.view-stats a:hover { text-decoration: none; }
+.view-stats b { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; color: var(--brand-strong); }
+.view-stats span { font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
 
 /* --- home: three ways to start ------------------------------------- */
 .ways {
@@ -1357,9 +1369,13 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 
 @media (max-width: 860px) {
     .ways, .ways-two, .view { grid-template-columns: minmax(0, 1fr); }
-    .problems li > a { grid-template-columns: minmax(0, 1fr) 24px; }
-    .problem-proof { grid-column: 1; grid-row: 2; }
-    .problems svg { grid-column: 2; grid-row: 1 / span 2; }
+    .problems a { grid-template-columns: minmax(0, 1fr) 24px; gap: var(--s-2) var(--s-4); }
+    .problem-q { grid-row: 1; }
+    .problem-num { grid-column: 1; grid-row: 2; display: flex; align-items: baseline; gap: var(--s-3); }
+    .problem-num b { flex: none; font-size: 1.7rem; }
+    .problem-num small { margin-top: 0; }
+    .problems a .go { grid-column: 2; grid-row: 1 / span 2; }
+    .view-stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 }
 
 /* --- about and brief pages ----------------------------------------- */
