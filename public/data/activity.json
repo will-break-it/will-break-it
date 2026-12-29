@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-29T07:14:42Z",
+  "generated": "2026-12-29T20:01:11Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 19814,
+    "total": 20084,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -50,20 +50,20 @@
       },
       {
         "month": "2026-11",
-        "total": 2706
+        "total": 2707
       },
       {
         "month": "2026-12",
-        "total": 3989
+        "total": 4258
       }
     ]
   },
   "streakDays": 40,
   "totals": {
-    "contributions": 25175,
+    "contributions": 25445,
     "private": 85,
-    "commits": 19609,
-    "pullRequests": 4512,
+    "commits": 19823,
+    "pullRequests": 4563,
     "reviews": 161,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 19814,
+      "total": 20084,
       "private": 0,
-      "commits": 14644,
-      "prs": 4307,
+      "commits": 14858,
+      "prs": 4358,
       "reviews": 129
     }
   ],
@@ -517,13 +517,13 @@
     },
     {
       "month": "2026-11",
-      "total": 2706,
-      "commits": 1985
+      "total": 2707,
+      "commits": 1986
     },
     {
       "month": "2026-12",
-      "total": 3989,
-      "commits": 2897
+      "total": 4258,
+      "commits": 3110
     }
   ],
   "days": [
@@ -2004,8 +2004,8 @@
     },
     {
       "date": "2026-11-30",
-      "total": 135,
-      "commits": 103
+      "total": 136,
+      "commits": 104
     },
     {
       "date": "2026-12-01",
@@ -2069,8 +2069,8 @@
     },
     {
       "date": "2026-12-13",
-      "total": 50,
-      "commits": 43
+      "total": 51,
+      "commits": 44
     },
     {
       "date": "2026-12-14",
@@ -2134,29 +2134,29 @@
     },
     {
       "date": "2026-12-26",
-      "total": 5,
-      "commits": 4
+      "total": 8,
+      "commits": 7
     },
     {
       "date": "2026-12-27",
-      "total": 150,
-      "commits": 98
+      "total": 178,
+      "commits": 126
     },
     {
       "date": "2026-12-28",
-      "total": 124,
-      "commits": 96
+      "total": 149,
+      "commits": 122
     },
     {
       "date": "2026-12-29",
-      "total": 28,
-      "commits": 25
+      "total": 240,
+      "commits": 180
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "share": 70.5
+      "share": 71
     },
     {
       "name": "PLpgSQL",
@@ -2164,15 +2164,15 @@
     },
     {
       "name": "HTML",
-      "share": 8.2
+      "share": 8
     },
     {
       "name": "JavaScript",
-      "share": 2.2
+      "share": 2.1
     },
     {
       "name": "Astro",
-      "share": 1.6
+      "share": 1.5
     },
     {
       "name": "CSS",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-29T05:18:26Z",
+    "at": "2026-12-29T20:01:03Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-28T22:34:59Z",
+      "pushedAt": "2026-12-29T18:47:54Z",
       "language": "JavaScript"
     },
     {
