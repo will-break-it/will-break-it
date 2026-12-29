@@ -31,10 +31,10 @@ A language model turns a question into a draft specification. Rust code checks t
 - **Progress under load.** Do legitimate transactions keep landing in blocks while competing traffic fills the network?
 - **Fairness.** Does a transaction submitted by a local client get ahead of one relayed by a peer? Do some transactions wait behind others at the head of the queue? Do transactions from one region wait longer as load rises?
 - **Throughput and inclusion latency.** How much work the network processes, and how many slots a transaction waits before inclusion.
-- **Conflict resolution.** Double spends and competing chains resolve the same way every time, and never with both halves of a conflict in one block.
-- **Adversarial behaviour.** Scenarios for front-running, transactions withheld or passed on selectively, and relays acting together against honest traffic.
+- **Conflict resolution.** After a double spend, do all relays settle on the same side, and how long does that take? Exactly one side may end up on chain.
+- **Adversarial behaviour.** Can someone who sees a transaction get a competing one in ahead of it?
 
-Runs went through relays in Frankfurt, Virginia and Tokyo. An experiment can declare its expectations, such as an inclusion bound in slots, and every run reports each one as pass or fail. Each run also records the node version, the network, the schedule, the seed and the tool version, so a colleague can repeat it months later.
+Runs went through relays in Frankfurt, Virginia and Tokyo. Each run keeps its specification, the seed, the network and what happened to every transaction at each relay, so a colleague can repeat it months later.
 
 ## Who used it
 
