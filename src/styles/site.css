@@ -1282,6 +1282,19 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .problem-else .problem-q { font-weight: 600; color: var(--muted); }
 .problems-more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); font-size: 0.95rem; }
 
+/* --- home: what Will thinks ---------------------------------------- */
+/* An opinion, not a list: heading left, text right, in the columns of the
+   problems above it. */
+.view {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 24px;
+    gap: 0 var(--s-7);
+}
+.view-text p { color: var(--muted); text-wrap: pretty; }
+.view-text p + p { margin-top: var(--s-4); }
+.view-text .view-lead { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.view-text a { text-decoration: underline; text-underline-offset: 0.2em; }
+
 /* --- home: three ways to start ------------------------------------- */
 .ways {
     display: grid;
@@ -1309,7 +1322,7 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 }
 
 @media (max-width: 860px) {
-    .ways, .ways-two { grid-template-columns: minmax(0, 1fr); }
+    .ways, .ways-two, .view { grid-template-columns: minmax(0, 1fr); }
     .problems li > a { grid-template-columns: minmax(0, 1fr) 24px; }
     .problem-proof { grid-column: 1; grid-row: 2; }
     .problems svg { grid-column: 2; grid-row: 1 / span 2; }

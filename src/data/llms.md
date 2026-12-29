@@ -61,6 +61,13 @@ development. Works end to end: builds a rough working version early, finds the r
 iterates. Best in small teams on hard problems, and takes on more than pure engineering when
 a project needs it. Berlin, Germany. German and English.
 
+In his view, two questions get too little attention in AI projects: does the code do what was
+asked, and what happens when someone attacks it? At Deloitte he led the move of 16 million
+lines of insurance code to Java; nobody can read that much, so the new system was tested
+against the old one. He has also spent five years on blockchains, where anyone can attack and
+stolen money rarely comes back. So before any code is written, he settles two things with the
+client: how they will know it works, and what it must never do.
+
 <!-- pages -->
 
 ## Site structure
@@ -69,7 +76,7 @@ English at `/`, German at `/de/`. Each service page and case study has its own U
 languages; the lists above give the English ones, and every page links its German twin.
 The pages, each in both languages:
 
-- `/` (German `/de/`) — home: who he is, five problems he has solved with the project behind each, what colleagues and clients say, and three ways to start
+- `/` (German `/de/`) — home: who he is, five problems he has solved with the project behind each, what he thinks gets too little attention in AI projects, what colleagues and clients say, and three ways to start
 - `/work/` (`/de/projekte/`) — the case studies, projects at a glance (counts that filter the
   project list, a GitHub contribution grid for the last 12 months) and every project grouped as
   Research & Development, Products, Commercial and Open-Source Tooling, each with its status

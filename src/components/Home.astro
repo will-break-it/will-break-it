@@ -1,6 +1,6 @@
 ---
-// The home page: who Willi is, problems he has solved, what clients say and how
-// to start. Its sections are HTML partials that hold both languages side by
+// The home page: who Willi is, problems he has solved, what he thinks, what clients
+// say and how to start. Its sections are HTML partials that hold both languages side by
 // side; localize() keeps one of them for this page. Career, technologies, CV,
 // projects and the brief form live on their own pages (About, Work, Brief).
 import IndustryLinks from './IndustryLinks.astro';
@@ -17,6 +17,7 @@ import { entries } from '../lib/content';
 
 import lead from '../partials/home/lead.html?raw';
 import problems from '../partials/home/problems.html?raw';
+import view from '../partials/home/view.html?raw';
 import start from '../partials/home/start.html?raw';
 
 interface Props { lang: Lang }
@@ -29,6 +30,7 @@ const SECTION_NAMES: Record<Lang, Record<string, string>> = {
     en: {},
     de: {
         work: 'Gelöste Probleme',
+        view: 'Was bei KI-Projekten oft zu kurz kommt',
         reviews: 'Was andere sagen',
         start: 'Drei Wege zum Start',
     },
@@ -70,6 +72,7 @@ for (const node of jsonld['@graph']) {
         <div class="content">
             <IndustryLinks lang={lang} compact />
             <Fragment set:html={localize(problems, lang)} />
+            <Fragment set:html={localize(view, lang)} />
             <Fragment set:html={reviewsSection(lang)} />
             <Fragment set:html={localize(start, lang)} />
             <Footer lang={lang} />
