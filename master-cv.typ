@@ -68,7 +68,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 
 #exp("Software Engineer & Architect – Ouroboros Leios", "Oct 2026 – Present", [Input Output Global (IOG) · Contract])[
   #b[Taking the protocol I specified from specification to mainnet implementation.]
-  #b[Built *txflow*, a test framework with its own DSL: specs rerun across node builds to check liveness, fairness and throughput under load. An LLM drafts them, Rust validates them; community testnet runs fed the mainnet release.]
+  #b[Built *txflow*, a test framework with its own DSL: specs rerun across node builds to check liveness, fairness and throughput under load. An LLM drafts them, Rust checks them; community testnet runs informed the mainnet release.]
 ]
 
 #exp("Freelance Software Engineer & Architect", "2024 – Present", [Self-employed, Berlin · as Pagebase 2024 – 2026])[

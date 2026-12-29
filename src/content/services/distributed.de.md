@@ -5,7 +5,7 @@ seoTitle: "Freelancer für Blockchain & verteilte Systeme"
 description: "Freiberuflicher Architekt in Berlin für Protokolldesign, event-getriebene Backends und Chain-Indexing. Fünf Jahre Cardano bei IOG, von Wallets bis Konsens."
 lead: "Protokolldesign, event-getriebene Backends und Chain-Indexing. Fünf Jahre Cardano bei IOG, von Wallet-Infrastruktur bis Konsensforschung, davor Enterprise-Migrationen."
 order: 4
-updated: 2026-12-28
+updated: 2026-12-29
 brief: blockchain_distributed
 related: [lace, leios, deloitte]
 facts:

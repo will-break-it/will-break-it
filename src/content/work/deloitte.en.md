@@ -6,7 +6,7 @@ description: "Case study: programmatic Cobol and mainframe-to-Java migrations at
 lead: "At Deloitte I worked on programmatic migrations that move mainframe applications to Java without rewriting them by hand. As lead engineer I ran the migration of 16 million lines of code for the German insurer Talanx, which saves the client 6 million EUR a year in licence costs."
 order: 4
 published: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 brief: migration_assessment
 cta: "Request an assessment"
 related: [enterprise, subcontracting]

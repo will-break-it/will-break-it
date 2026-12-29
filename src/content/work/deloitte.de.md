@@ -6,7 +6,7 @@ description: "Fallstudie: Cobol- und Mainframe-Migrationen nach Java bei Deloitt
 lead: "Bei Deloitte habe ich an programmatischen Migrationen gearbeitet, die Mainframe-Anwendungen nach Java überführen, ohne sie von Hand neu zu schreiben. Als Lead Engineer habe ich die Migration von 16 Millionen Zeilen Code für den Versicherer Talanx geleitet. Sie spart dem Kunden 6 Millionen EUR Lizenzkosten pro Jahr."
 order: 4
 published: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 brief: migration_assessment
 cta: "Bestandsaufnahme anfragen"
 related: [enterprise, subcontracting]

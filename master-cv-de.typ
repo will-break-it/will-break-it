@@ -68,7 +68,7 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 
 #exp("Software Engineer & Architekt – Ouroboros Leios", "Okt 2026 – heute", [Input Output Global (IOG) · Auf Vertragsbasis])[
   #b[Bringe das Protokoll, das ich spezifiziert habe, von der Spezifikation zur Mainnet-Implementierung.]
-  #b[*txflow* gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust validiert sie; Community-Läufe im Testnet prägten das Mainnet.]
+  #b[*txflow* gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust prüft sie; Testnet-Läufe der Community flossen ins Mainnet-Release.]
 ]
 
 #exp("Freiberuflicher Software Engineer & Architekt", "2024 – heute", [Selbstständig, Berlin · als Pagebase 2024 – 2026])[
