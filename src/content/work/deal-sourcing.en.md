@@ -6,7 +6,7 @@ description: "Case study: an LLM pipeline for an M&A firm that reads emailed dea
 lead: "An M&A firm receives deal teasers from advisors by email. A pipeline now reads them, extracts the key figures and drafts the lead in HubSpot. The team reviews before anything is saved."
 order: 1
 published: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 brief: document_automation
 related: [documents, ai]
 facts:
@@ -39,4 +39,6 @@ An email is text written by a stranger. A teaser could contain a sentence such a
 
 ## Result
 
-The pipeline has run in production since September 2026. By mid-December it had triaged 3,819 emails and drafted 45 leads for review. Teasers arrive as drafted leads with their figures filled in, and the team spends its time on the decision instead of on data entry.
+The pipeline has run in production since September 2026. By mid-December it had turned 77 emails and 25 teasers into 45 leads for review. Teasers arrive as drafted leads with their figures filled in, and the team spends its time on the decision instead of on data entry.
+
+A second automation for the same firm reads a shared inbox and puts the tasks in it on a Microsoft Planner board. By mid-December it had read 3,819 emails.

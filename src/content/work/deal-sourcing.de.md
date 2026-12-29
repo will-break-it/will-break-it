@@ -6,7 +6,7 @@ description: "Fallstudie: eine LLM-Pipeline für ein M&A-Haus, die Deal-Teaser a
 lead: "Ein M&A-Haus erhält Deal-Teaser von M&A-Beratern per E-Mail. Eine Pipeline liest sie jetzt, extrahiert die Kennzahlen und bereitet den Lead in HubSpot vor. Das Team prüft, bevor etwas gespeichert wird."
 order: 1
 published: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 brief: document_automation
 related: [documents, ai]
 facts:
@@ -39,4 +39,6 @@ Eine E-Mail ist Text von einem Fremden. Ein Teaser könnte einen Satz enthalten 
 
 ## Ergebnis
 
-Die Pipeline läuft seit September 2026 produktiv. Bis Mitte Dezember hat sie 3.819 E-Mails gesichtet und 45 Leads zur Prüfung vorbereitet. Teaser kommen als vorbereitete Leads mit ausgefüllten Kennzahlen an, und das Team verbringt seine Zeit mit der Entscheidung statt mit Dateneingabe.
+Die Pipeline läuft seit September 2026 produktiv. Bis Mitte Dezember hat sie aus 77 E-Mails und 25 Teasern 45 Leads zur Prüfung vorbereitet. Teaser kommen als vorbereitete Leads mit ausgefüllten Kennzahlen an, und das Team verbringt seine Zeit mit der Entscheidung statt mit Dateneingabe.
+
+Eine zweite Automatisierung für dasselbe Haus liest ein gemeinsames Postfach und legt die Aufgaben daraus auf ein Board in Microsoft Planner. Bis Mitte Dezember hat sie 3.819 E-Mails gelesen.
