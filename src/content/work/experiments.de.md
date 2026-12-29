@@ -31,10 +31,10 @@ Ein Sprachmodell übersetzt die Frage in einen ersten Entwurf. Rust-Code prüft 
 - **Fortschritt unter Last.** Landen legitime Transaktionen weiter in Blöcken, während konkurrierender Verkehr das Netz füllt?
 - **Fairness.** Kommt eine Transaktion von einem lokalen Client vor einer, die ein Peer weiterleitet? Warten manche Transaktionen vorn in der Warteschlange hinter anderen? Warten Transaktionen aus einer Region bei steigender Last länger?
 - **Durchsatz und Wartezeit.** Wie viel Arbeit das Netz verarbeitet und wie viele Slots eine Transaktion bis zur Aufnahme in einen Block wartet.
-- **Auflösung von Konflikten.** Double Spends und konkurrierende Ketten werden jedes Mal gleich aufgelöst, und nie landen beide Hälften eines Konflikts im selben Block.
-- **Feindliches Verhalten.** Szenarien für Front-Running, zurückgehaltene oder nur selektiv weitergegebene Transaktionen und Relays, die gemeinsam gegen ehrlichen Verkehr arbeiten.
+- **Auflösung von Konflikten.** Einigen sich nach einem Double Spend alle Relays auf dieselbe Seite, und wie lange dauert das? Nur eine Seite darf in die Blockchain gelangen.
+- **Feindliches Verhalten.** Kann jemand, der eine Transaktion sieht, ihr mit einer konkurrierenden zuvorkommen?
 
-Die Läufe gingen über Relays in Frankfurt, Virginia und Tokio. Ein Experiment kann seine Erwartungen festlegen, etwa eine Obergrenze in Slots bis zur Aufnahme, und jeder Lauf meldet jede davon als bestanden oder nicht bestanden. Jeder Lauf hält außerdem Node-Version, Netzwerk, Zeitplan, Seed und Werkzeugversion fest, damit ein Kollege ihn Monate später wiederholen kann.
+Die Läufe gingen über Relays in Frankfurt, Virginia und Tokio. Jeder Lauf hält seine Spezifikation, den Seed, das Netzwerk und das Ergebnis jeder Transaktion an jedem Relay fest, damit ein Kollege ihn Monate später wiederholen kann.
 
 ## Wer damit gearbeitet hat
 
