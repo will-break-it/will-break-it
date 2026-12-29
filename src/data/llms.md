@@ -82,17 +82,17 @@ The pages, each in both languages:
 ## Recent work
 
 Software Engineer & Architect, Ouroboros Leios, IOG (Oct 2026–present): back on Cardano's high-throughput
-protocol, building it towards mainnet. https://leios.cardano-scaling.org/
+protocol, building it towards mainnet. https://leios.cardano-scaling.org/ There he built txflow, a
+declarative test framework with its own DSL for reproducible end-to-end network experiments.
 
 Also building, on his own time:
 
-- https://txflow.fun — Cardano transaction-flow experiments on the Leios test network: describe a flow, see its UTxO graph, run it on relays across three continents
 - https://alwayssandy.com — matches beach volleyball players with coaches across Berlin's sand courts
 
 ## Experience
 
 - **Freelance Software Engineer & Architect**, self-employed, Berlin (2024–present; under the studio name Pagebase until 2026): an AI intake pipeline for an M&A firm, with 45 leads drafted and 3,819 emails triaged between September and mid-December 2026; tenant isolation, end-to-end tests and Claude Code skills for the field-service platform of a renewable energy group (Next.js, Supabase, PostgreSQL), where monthly merged pull requests rose 3.5-fold after the team adopted the skills; websites and booking systems for small businesses.
-- **Software Engineer & Architect — Ouroboros Leios**, IOG (Oct 2026–present): back on Leios, building it towards mainnet.
+- **Software Engineer & Architect — Ouroboros Leios**, IOG (Oct 2026–present): back on Leios, building it towards mainnet; built txflow, a declarative network test framework whose plain-language specs researchers and the community reran across node builds.
 - **Technical Architect — Byzantine-Resistant PubSub Network**, IOG (Feb 2026–Oct 2026): led the team through formal verification of the SecureCyclon peer-sampling stack and built the prototype via spec-driven development.
 - **Technical Architect — Ouroboros Leios**, IOG (Nov 2024–Feb 2026): led R&D for Cardano's high-throughput overlay protocol with up to 12 researchers and engineers from three vendors and independent experts; principal author of CIP-0164; ran monthly public demo and review sessions (~5k views per session, sustained over 1.5 years).
 - **Technical Architect — Lace Wallet**, IOG (Nov 2022–Nov 2024): event-driven re-architecture using CQRS and event sourcing (45% latency reduction, 60%+ infrastructure savings), custom chain indexer with bloom filters and credential-based indexing (2,000+ tx/s, sub-second wallet sync), led a 7-person team of freelance engineers and one vendor delivering the MetaDex swap feature.
@@ -118,7 +118,7 @@ Protocol and infrastructure:
 
 - **Byzantine-Resistant PubSub** — Cardano-anchored publish/subscribe layer: identifiable publishers, verifiable events, on-chain registered topics. https://pubsub.cardano-scaling.org/
 - **Ouroboros Leios** — protocol architecture and CIP-0164, interactive simulator, Agda specification rendered for the web. https://leios.cardano-scaling.org/
-- **txflow** — Cardano transaction-flow experiments on the Leios Musashi test network: describe a flow in plain words, get a checked spec (Rust compiled to WebAssembly) and its UTxO graph, then run it: the site funds and signs the transactions, sends each to a relay in Frankfurt, Virginia or Tokyo on schedule and shows where it landed. In progress. https://txflow.fun
+- **txflow** — declarative network test framework built at IOG, with its own DSL: a spec describes how transactions depend on and conflict with one another and when each relay gets them, never transaction ids, so the same experiment reruns unchanged on the next node build or another network. Runs check liveness under load, fairness, throughput, conflict resolution and inclusion latency, also under adversarial traffic. A language model turns a plain-language question into a spec that the Rust checker validates. Researchers and the community ran their own experiments on the public test network, and their findings informed the mainnet release and node deployment. Interfaces: a CLI, a relay bridge and the browser editor at https://txflow.fun. Case study: https://williwolff.com/work/ai-network-testing/
 - **Lace Wallet indexing architecture** — the CQRS and event-sourcing design behind Cardano's light wallet, published as a CIP and a problem statement. https://github.com/will-break-it/wallet-architecture
 - **Leios mempool simulation** — interactive mempool visualisation exploring front-running and attack vectors. https://leios.cardano-scaling.org/mempool-viz/
 - **Upstream Cardano libraries** — extensions to Dolos (chain indexer), Lucid (UTXO chaining), Scrolls (multi-DEX indexing), and a DEX order serialization library.

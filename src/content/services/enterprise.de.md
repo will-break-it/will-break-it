@@ -5,7 +5,7 @@ seoTitle: "Freelancer: Mainframe-Ablösung & Legacy-Migration"
 description: "Freiberuflicher Architekt in Berlin für Mainframe-Ablösung und Legacy-Migration. Als Lead Engineer 16 Mio. Zeilen für den Versicherer Talanx nach Java migriert."
 lead: "Kernsysteme auf dem Mainframe oder in einer Sprache, die niemand mehr lernt, Schritt für Schritt auf eine aktuelle Plattform gebracht. Als Lead Engineer habe ich für den Versicherer Talanx die Migration von 16 Millionen Zeilen Mainframe-Code nach Java geleitet. Sie spart Talanx 6 Millionen EUR Lizenzkosten pro Jahr."
 order: 25
-updated: 2026-12-28
+updated: 2026-12-29
 brief: migration_assessment
 cta: "Bestandsaufnahme anfragen"
 related: [deloitte, lace]

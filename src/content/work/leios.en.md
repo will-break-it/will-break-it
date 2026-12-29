@@ -5,7 +5,7 @@ description: "Case study: leading research and development of Ouroboros Leios, C
 lead: "Ouroboros Leios is the protocol that raises Cardano's throughput. I led its research and development at IOG with up to 12 researchers and engineers from three vendors and independent experts, and am the principal author of CIP-0164, the specification implementation teams build from."
 order: 3
 published: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 brief: blockchain_distributed
 related: [distributed, workshops]
 facts:

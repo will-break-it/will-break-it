@@ -30,7 +30,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 Input Output Global (IOG) · Contract · Oct 2026 – Present
 
 - Taking the protocol I specified from specification to mainnet implementation.
-- Built **txflow**, a test framework with its own DSL: specs rerun across node builds to check liveness, fairness and throughput under load. An LLM drafts them, Rust validates them; community testnet runs fed the mainnet release.
+- Built **txflow**, a test framework with its own DSL: specs rerun across node builds to check liveness, fairness and throughput under load. An LLM drafts them, Rust checks them; community testnet runs informed the mainnet release.
 
 ### Freelance Software Engineer & Architect
 

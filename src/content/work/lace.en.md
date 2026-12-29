@@ -6,7 +6,7 @@ description: "Case study: event-driven re-architecture of the Lace Cardano walle
 lead: "Lace is IOG's light wallet for Cardano. Its backend polled the chain for every wallet. I led the move to an event-driven design that cut latency by 45% and infrastructure cost by more than 60%."
 order: 2
 published: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 brief: blockchain_distributed
 related: [performance, distributed, architecture]
 facts:

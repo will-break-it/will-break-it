@@ -37,7 +37,7 @@
       "startDate": "2026-10",
       "highlights": [
         "Bringe das Protokoll, das ich spezifiziert habe, von der Spezifikation zur Mainnet-Implementierung.",
-        "txflow gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust validiert sie; Community-Läufe im Testnet prägten das Mainnet."
+        "txflow gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust prüft sie; Testnet-Läufe der Community flossen ins Mainnet-Release."
       ]
     },
     {

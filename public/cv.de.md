@@ -30,7 +30,7 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 Input Output Global (IOG) · Auf Vertragsbasis · Okt 2026 – heute
 
 - Bringe das Protokoll, das ich spezifiziert habe, von der Spezifikation zur Mainnet-Implementierung.
-- **txflow** gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust validiert sie; Community-Läufe im Testnet prägten das Mainnet.
+- **txflow** gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust prüft sie; Testnet-Läufe der Community flossen ins Mainnet-Release.
 
 ### Freiberuflicher Software Engineer & Architekt
 

@@ -5,7 +5,7 @@ seoTitle: "Freelance Architect: Legacy & Mainframe Migration"
 description: "Freelance architect in Berlin for mainframe and legacy migration. Led the move of 16 million lines of mainframe code to Java for the German insurer Talanx."
 lead: "Core systems on a mainframe or in a language nobody learns any more, moved to a current platform step by step. As lead engineer I ran the migration of 16 million lines of mainframe code to Java for the German insurer Talanx. It saves Talanx 6 million EUR a year in licence costs."
 order: 25
-updated: 2026-12-28
+updated: 2026-12-29
 brief: migration_assessment
 cta: "Request an assessment"
 related: [deloitte, lace]
