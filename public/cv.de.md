@@ -8,7 +8,7 @@ Weitere Formate: [PDF](https://williwolff.com/willi-wolff-cv-de.pdf) · [JSON](h
 
 ## Profil
 
-Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Talanx bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.
+Software-Architekt und Engineer mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme, die unter Last und Angriffen halten müssen, baue sie selbst in TypeScript, Java und Rust und teste sie genau so, von Mainframe-Migrationen für Target und Talanx bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Ich leite Workshops, die in Entscheidungen münden, für Amazon, die Cardano Foundation und Teams mehrerer Dienstleister, und baue LLM-Systeme in Produktion mit Claude und MCP.
 
 ## Kenntnisse
 
@@ -36,8 +36,8 @@ Input Output Global (IOG) · Auf Vertragsbasis · Okt 2026 – heute
 
 Selbstständig, Berlin · als Pagebase 2024 – 2026 · 2024 – heute
 
-- **KI-Eingang, Private Equity:** Claude macht aus Leads im Postfach (Microsoft Graph) schemageprüfte HubSpot-Entwürfe und Planner-Karten. Seit Sep 2026: 45 Leads, 3.819 Mails verarbeitet.
-- **Field Service, erneuerbare Energien:** mandantenfähiges Portal mit Offline-App (Next.js, Supabase, PostgreSQL RLS). Zuständig für Mandantentrennung und E2E-Tests; die mitentwickelten Claude-Code-Skills des Teams steigerten gemergte PRs pro Monat um das 3,5-Fache.
+- **Field Service, erneuerbare Energien:** Die mit dem Team entwickelten Claude-Code-Skills steigerten gemergte PRs pro Monat um das 3,5-Fache. Mandantenfähiges Portal mit Offline-App (Next.js, Supabase, PostgreSQL RLS); zuständig für Mandantentrennung und E2E-Tests.
+- **KI-Eingang, M&A-Beratungshaus:** Claude erstellt HubSpot-Leads aus Deal-Teasern im Postfach.
 
 ### Technical Architect – Byzantine-resistentes PubSub
 
@@ -49,7 +49,7 @@ Input Output Global (IOG) · Auf Vertragsbasis · Feb 2026 – Okt 2026
 
 Input Output Global (IOG) · Auf Vertragsbasis · Nov 2024 – Feb 2026
 
-- Bis zu 12 Forscher und Engineers von drei Dienstleistern und unabhängige Experten geleitet; CIP-0164 verfasst, die öffentliche Architekturspezifikation, nach der die Implementierungsteams bauen.
+- Bis zu 12 Forscher und Engineers von drei Dienstleistern und unabhängige Experten geleitet; CIP-0164 verfasst, die öffentliche Architekturspezifikation, nach der die Implementierungsteams bauen. Die Dienstleister in Edinburgh zu einem Design-Workshop für die Cardano Foundation zusammengebracht.
 - Protokoll mit großen Netzwerksimulationen auf selbst provisionierten AWS-EC2-Instanzen validiert; monatliche öffentliche Demos (je 5k+ Aufrufe).
 
 ### Technical Architect – Lace Wallet
@@ -63,7 +63,7 @@ Input Output Global (IOG) · Auf Vertragsbasis · TypeScript, CQRS, AWS · Nov 2
 
 Input Output Global (IOG) · Auf Vertragsbasis · Enterprise-Partner inkl. Amazon · Nov 2021 – Nov 2022
 
-- Amazon beim Node-Provisioning für Cardano und Midnight unterstützt; 100+ Amazon Engineers geschult.
+- Workshops für 100+ Amazon Engineers und Manager zu Ledger-Design und Node-Provisioning; danach unterstützte Amazon das Cloud-Deployment von Cardano-Knoten per Klick.
 
 ### Founding Engineer
 
@@ -75,7 +75,7 @@ Mobility Data Lab, Berlin · Rust, Java, Vert.x · Feb 2020 – Nov 2021
 
 Deloitte Consulting · Austin, TX → Ulm · ab Feb 2019 als Externer · Sep 2016 – Nov 2019
 
-- Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16 Mio. Zeilen, 6 Mio. € pro Jahr eingespart. Bis zu 16 Engineers geführt: eigenes Team plus zwei Dienstleister.
+- Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16 Mio. Zeilen, 6 Mio. € pro Jahr eingespart. Bis zu 16 Engineers geführt: eigenes Team plus zwei Dienstleister, darunter ein indisches Team, das ich für den Parser der proprietären Sprache ISA/IDM gewonnen habe.
 
 ### Mitgründer & CTO – CityXcape
 

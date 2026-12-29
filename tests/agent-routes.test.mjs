@@ -1066,8 +1066,8 @@ test('the home page is short, and everything that left it still has an address',
     };
     for (const [home, to] of Object.entries(homes)) {
         const html = file(home);
-        // The first screen and four sections under it.
-        assert.deepEqual([...html.matchAll(/<section[^>]*\bid="([a-z]+)"/g)].map(m => m[1]), ['home', 'work', 'view', 'reviews', 'start'], home);
+        // The first screen and five sections under it.
+        assert.deepEqual([...html.matchAll(/<section[^>]*\bid="([a-z]+)"/g)].map(m => m[1]), ['home', 'work', 'view', 'offer', 'reviews', 'start'], home);
         // The main button books a call.
         assert.ok(html.includes(`<a href="${to.book}" class="btn btn-primary btn-lg">`), home + ' main button');
         // Links from other sites into the old long page are forwarded to where the section is now.
@@ -1370,7 +1370,7 @@ test('statistics: Umami on every page, without query strings, and booking events
 });
 
 test('the home intro: final headline in the HTML, script only on the home pages, off for reduced motion and repeat visits', () => {
-    for (const [path, text] of [['/', 'I’ll build the</span> <em>solution</em>.'], ['/de/', 'Ich baue die</span> <em>Lösung</em>.']]) {
+    for (const [path, text] of [['/', 'that have to <em>hold</em>.</span>'], ['/de/', 'die <em>halten müssen</em>.</span>']]) {
         const html = file(path);
         const h1 = html.match(/<h1 class="lead-title"[^>]*>([\s\S]*?)<\/h1>/);
         assert.ok(h1 && h1[1].includes(text), path + ' headline is not the final text');

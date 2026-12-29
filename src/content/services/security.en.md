@@ -5,7 +5,7 @@ seoTitle: "Freelance SaaS Security and Tenant Isolation Review"
 description: "I review permissions, tenant isolation and data access in your SaaS product. Get prioritised findings, practical fixes and regression tests for your team."
 lead: "A customer asks who can see their records. Can your team give the same answer for the web app, a background job and an export? I review that boundary with you."
 order: 6
-updated: 2026-12-28
+updated: 2026-12-29
 brief: security_review
 related: []
 cta: "Request a security review"
@@ -33,5 +33,7 @@ A missing test alone does not establish a data leak. I distinguish confirmed iss
 ## What the engagement covers
 
 You receive a prioritised report, a walkthrough with engineering and a plan for fixing and verifying the agreed items. I can stay to implement the fixes. This is a scoped code and architecture review. Penetration testing and compliance certification are outside its scope.
+
+I currently own tenant isolation and the end-to-end tests on a multi-tenant field-service platform for a renewable energy group, where several companies share one portal and offline app.
 
 If you already have a report, I can [implement the agreed changes and document the retest](@service/cybersecurity). For a new product I can [design tenant isolation with you](@service/tenants).

@@ -24,7 +24,7 @@
   "time_zone": "Europe/Berlin",
   "languages": ["de", "en"],
   "worked_for": ["Input Output Global (IOG)", "Deloitte", "Mobility Data Lab"],
-  "clients": ["Amazon", "Target", "Talanx", "Cardano Foundation", "Midnight Foundation", "US state agencies for pensions and healthcare", "an M&A firm"],
+  "clients": ["Amazon", "Target", "Talanx", "Cardano Foundation", "Midnight Foundation", "US state agencies for pensions and healthcare", "an M&A advisory firm"],
   "takes_on": [
     "Technical leadership and software subcontracting for agencies and consultancies",
     "AI agents and automation",
@@ -32,6 +32,9 @@
     "Multi-tenant SaaS and procurement portals",
     "Application security remediation",
     "Architecture review",
+    "Reliability and adversarial testing for distributed systems",
+    "Protocol and smart-contract security review",
+    "Technical lead for multi-vendor programmes",
     "SaaS security review",
     "Technical workshop",
     "Performance and cloud costs",

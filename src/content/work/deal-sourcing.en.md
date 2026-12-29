@@ -2,15 +2,15 @@
 slug: ai-deal-sourcing
 title: "Deal teasers from the inbox into the CRM"
 seoTitle: "AI deal sourcing: PDF teasers into HubSpot"
-description: "Case study: an LLM pipeline for an M&A firm that reads emailed deal teasers, extracts the key figures from PDFs and drafts HubSpot leads for human review."
-lead: "An M&A firm receives deal teasers from advisors by email. A pipeline now reads them, extracts the key figures and drafts the lead in HubSpot. The team reviews before anything is saved."
+description: "Case study: an LLM pipeline that reads an M&A advisory firm's emailed deal teasers, extracts the key figures from PDFs and drafts HubSpot leads for review."
+lead: "An M&A advisory firm receives deal teasers from advisors by email. A pipeline now reads them, extracts the key figures and drafts the lead in HubSpot. The team reviews before anything is saved."
 order: 1
 published: 2026-11-21
 updated: 2026-12-29
 brief: document_automation
 related: [documents, ai]
 facts:
-  client: "M&A firm"
+  client: "M&A advisory firm"
   role: "Design and implementation"
   period: "In production since September 2026"
   stack: "TypeScript, Claude, Microsoft Graph, HubSpot API, Zod"

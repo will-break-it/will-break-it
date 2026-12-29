@@ -8,7 +8,7 @@ order: 0
 published: 2026-12-28
 updated: 2026-12-29
 brief: ai_automation
-related: [ai, distributed, workshops]
+related: [reliability, ai, distributed]
 facts:
   role: "Design and implementation at Input Output Global"
   period: "2026"
@@ -18,22 +18,28 @@ facts:
 
 ## The problem with yesterday’s test
 
-At Input Output Global we needed to compare network behaviour across node builds. A script tied to transaction IDs from the last run was little help once the network changed. And every new question put another script on an engineer’s desk.
+A public blockchain network is critical infrastructure: people move value over it and expect it to keep working under heavy load and when some participants misbehave. At Input Output Global we needed to show that a new node build still had the properties users rely on. A script tied to transaction IDs from the last run was little help once the network changed. And every new question put another script on an engineer’s desk.
 
 ## Keep the question, replace the IDs
 
-I built a small language for describing an experiment in YAML. A test describes how transactions depend on one another. The runner resolves those references afresh on each network. We could keep the same scenario under version control and rerun it after a change.
+I built txflow, a test framework with its own small language for describing an experiment in YAML. A test describes how transactions depend on and conflict with one another, and which relay receives each one when. It names no transaction IDs: the runner resolves the references afresh on each network. We could keep the same scenario under version control and rerun it after every change.
 
-A language model turns a question into a draft specification. Rust code checks the specification before the runner accepts it. The specification stays visible, so a researcher can see what the model understood and change it.
+A language model turns a question into a draft specification. Rust code checks the specification before the runner accepts it. The specification stays visible, so a researcher can see what the model understood and change it. A command-line tool, a relay bridge and a browser editor at [txflow.fun](https://txflow.fun) all work from the same specification.
 
-## What we measured
+## What it checks
 
-We measured how long transactions waited for inclusion, how the network resolved conflicts, how much work it processed and whether some participants consistently waited longer than others, also under adversarial traffic. The same test could run against different node versions under comparable load.
+- **Progress under load.** Do legitimate transactions keep landing in blocks while competing traffic fills the network?
+- **Fairness.** Does a transaction submitted by a local client get ahead of one relayed by a peer? Do some transactions wait behind others at the head of the queue? Do transactions from one region wait longer as load rises?
+- **Throughput and inclusion latency.** How much work the network processes, and how many slots a transaction waits before inclusion.
+- **Conflict resolution.** Double spends and competing chains resolve the same way every time, and never with both halves of a conflict in one block.
+- **Adversarial behaviour.** Scenarios for front-running, transactions withheld or passed on selectively, and relays acting together against honest traffic.
 
-For example, do transactions from one region wait longer than others as load rises? We could compare runs through relays in Frankfurt, Virginia and Tokyo, then use the same specification to check the next node build.
+Runs went through relays in Frankfurt, Virginia and Tokyo. An experiment can declare its expectations, such as an inclusion bound in slots, and every run reports each one as pass or fail. Each run also records the node version, the network, the schedule, the seed and the tool version, so a colleague can repeat it months later.
 
 ## Who used it
 
 Researchers and community members ran their own experiments on the public test network. Their findings helped inform the mainnet release and node deployment.
 
-For teams building a tool like this, my first question is always the same. What should a colleague be able to repeat six months from now?
+## What this means for your system
+
+If your users rely on a system the way they rely on a payment network, you need more than a load test before each release. You need a suite of scenarios you rerun on every release to prove that the properties you care about still hold. My first question is always the same: what should a colleague be able to repeat six months from now? See [reliability and adversarial testing](@service/reliability) for how I would start.

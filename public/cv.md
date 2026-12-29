@@ -8,7 +8,7 @@ Other formats: [PDF](https://williwolff.com/willi-wolff-cv-en.pdf) · [JSON](htt
 
 ## Profile
 
-Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Talanx to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
+Software architect and engineer with 10+ years in production systems, twice a founder. I design distributed, event-driven systems that must hold under load and attack, build them hands-on in TypeScript, Java and Rust and test them that way, from mainframe migrations for Target and Talanx to CIP-0164, the architecture standard for Cardano's throughput upgrade. I run workshops that turn into decisions, for Amazon, the Cardano Foundation and multi-vendor teams, and build LLM systems in production with Claude and MCP.
 
 ## Skills
 
@@ -36,8 +36,8 @@ Input Output Global (IOG) · Contract · Oct 2026 – Present
 
 Self-employed, Berlin · as Pagebase 2024 – 2026 · 2024 – Present
 
-- **AI intake, private equity:** Claude turns mailbox leads (Microsoft Graph) into schema-checked HubSpot drafts and Planner cards. 45 leads and 3,819 emails triaged since Sep 2026.
-- **Field service, renewable energy:** multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS). I own tenant isolation and E2E tests; the team's Claude Code skills I co-wrote lifted merged PRs per month 3.5x.
+- **Field service, renewable energy:** Claude Code skills I co-wrote with the team lifted merged PRs per month 3.5x. Multi-tenant portal and offline app (Next.js, Supabase, PostgreSQL RLS); I own tenant isolation and E2E tests.
+- **AI intake, M&A advisory firm:** Claude drafts HubSpot leads from emailed deal teasers.
 
 ### Technical Architect – Byzantine-resistant PubSub
 
@@ -49,7 +49,7 @@ Input Output Global (IOG) · Contract · Feb 2026 – Oct 2026
 
 Input Output Global (IOG) · Contract · Nov 2024 – Feb 2026
 
-- Led up to 12 researchers and engineers across three vendors and independent experts; authored CIP-0164, the public architecture spec implementation teams build against.
+- Led up to 12 researchers and engineers across three vendors and independent experts; authored CIP-0164, the public architecture spec implementation teams build against. Brought the vendors together in Edinburgh for a design workshop for the Cardano Foundation.
 - Validated the protocol with large-scale network simulations on AWS EC2 instances I provisioned; monthly public demos (5k+ views each).
 
 ### Technical Architect – Lace Wallet
@@ -63,7 +63,7 @@ Input Output Global (IOG) · Contract · TypeScript, CQRS, AWS · Nov 2022 – N
 
 Input Output Global (IOG) · Contract · Enterprise partners incl. Amazon · Nov 2021 – Nov 2022
 
-- Helped Amazon design node provisioning for Cardano and Midnight; trained 100+ Amazon engineers.
+- Workshops for 100+ Amazon engineers and managers on ledger design and node provisioning; Amazon went on to support one-click cloud deployment of Cardano nodes.
 
 ### Founding Engineer
 
@@ -75,7 +75,7 @@ Mobility Data Lab, Berlin · Rust, Java, Vert.x · Feb 2020 – Nov 2021
 
 Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019 · Sep 2016 – Nov 2019
 
-- Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Led up to 16 engineers: our own team plus two vendor teams.
+- Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Led up to 16 engineers: our own team plus two vendor teams, incl. an Indian vendor team I brought onto the parser for the proprietary ISA/IDM language.
 
 ### Co-Founder & CTO – CityXcape
 
