@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-28T22:33:10Z",
+  "generated": "2026-12-29T07:14:42Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 19756,
+    "total": 19814,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
@@ -54,16 +54,16 @@
       },
       {
         "month": "2026-12",
-        "total": 3921
+        "total": 3989
       }
     ]
   },
-  "streakDays": 39,
+  "streakDays": 40,
   "totals": {
-    "contributions": 25107,
+    "contributions": 25175,
     "private": 85,
-    "commits": 19544,
-    "pullRequests": 4509,
+    "commits": 19609,
+    "pullRequests": 4512,
     "reviews": 161,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,10 +167,10 @@
     },
     {
       "year": 2026,
-      "total": 19746,
+      "total": 19814,
       "private": 0,
-      "commits": 14579,
-      "prs": 4304,
+      "commits": 14644,
+      "prs": 4307,
       "reviews": 129
     }
   ],
@@ -522,16 +522,11 @@
     },
     {
       "month": "2026-12",
-      "total": 3921,
-      "commits": 2832
+      "total": 3989,
+      "commits": 2897
     }
   ],
   "days": [
-    {
-      "date": "2025-11-28",
-      "total": 41,
-      "commits": 41
-    },
     {
       "date": "2025-11-29",
       "total": 2,
@@ -2149,14 +2144,19 @@
     },
     {
       "date": "2026-12-28",
-      "total": 84,
-      "commits": 56
+      "total": 124,
+      "commits": 96
+    },
+    {
+      "date": "2026-12-29",
+      "total": 28,
+      "commits": 25
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "share": 70.4
+      "share": 70.5
     },
     {
       "name": "PLpgSQL",
@@ -2180,7 +2180,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-28T22:23:24Z",
+    "at": "2026-12-29T05:18:26Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2189,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-28T19:47:02Z",
+      "pushedAt": "2026-12-28T22:34:59Z",
       "language": "JavaScript"
     },
     {
