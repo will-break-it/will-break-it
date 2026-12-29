@@ -2,11 +2,11 @@
 slug: ki-netzwerktests
 title: "Von der Frage zum wiederholbaren Netzwerktest"
 seoTitle: "Netzwerktests mit KI über mehrere Releases hinweg"
-description: "Wie ich bei IOG ein Testsystem gebaut habe, mit dem Forscher Fragen in wiederholbare Experimente für unterschiedliche Softwareversionen übersetzen."
-lead: "Wenn sich zwei Knoten widersprechen, wie lange dauert es, bis sie sich einig sind? Forscher sollten solche Fragen selbst untersuchen und das Experiment beim nächsten Release wiederholen können."
+description: "Wie ich bei IOG txflow gebaut habe: KI macht aus einer Frage eine geprüfte, versionierte Testspezifikation, die Forscher lesen, ändern und erneut ausführen."
+lead: "Wenn sich zwei Knoten widersprechen, wie lange dauert es, bis sie sich einig sind? Ich habe ein Framework gebaut, in dem Forscher so eine Frage in eigenen Worten stellen. KI übersetzt sie in eine geprüfte, versionierte Spezifikation, die sie lesen und ändern können, und derselbe Test läuft beim nächsten Release erneut."
 order: 0
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 brief: ai_automation
 related: [ai, distributed, workshops]
 facts:
@@ -28,7 +28,7 @@ Ein Sprachmodell übersetzt die Frage in einen ersten Entwurf. Rust-Code prüft 
 
 ## Was wir gemessen haben
 
-Wie lange wartet eine Transaktion auf die Aufnahme in einen Block? Wie löst das Netz Konflikte? Welchen Durchsatz erreicht es und warten bestimmte Teilnehmer regelmäßig länger? Mit demselben Test konnten wir die Versionen unter vergleichbarer Last prüfen.
+Wie lange wartet eine Transaktion auf die Aufnahme in einen Block? Wie löst das Netz Konflikte? Welchen Durchsatz erreicht es und warten bestimmte Teilnehmer regelmäßig länger, auch unter feindlichem Verkehr? Mit demselben Test konnten wir die Versionen unter vergleichbarer Last prüfen.
 
 Ein Beispiel für eine Frage aus der Praxis wäre „Warten Transaktionen aus einer Region bei steigender Last länger als die anderen?“ Dazu lassen sich Testläufe über Relays in Frankfurt, Virginia und Tokio vergleichen. Bei der nächsten Knotenversion bleibt die Versuchsbeschreibung gleich.
 

@@ -8,7 +8,7 @@ Other formats: [PDF](https://williwolff.com/willi-wolff-cv-en.pdf) · [JSON](htt
 
 ## Profile
 
-Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Walmart to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
+Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Talanx to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
 
 ## Skills
 
@@ -30,6 +30,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 Input Output Global (IOG) · Contract · Oct 2026 – Present
 
 - Taking the protocol I specified from specification to mainnet implementation.
+- Built **txflow**, a test framework with its own DSL: specs rerun across node builds to check liveness, fairness and throughput under load. An LLM drafts them, Rust validates them; community testnet runs fed the mainnet release.
 
 ### Freelance Software Engineer & Architect
 
@@ -74,7 +75,7 @@ Mobility Data Lab, Berlin · Rust, Java, Vert.x · Feb 2020 – Nov 2021
 
 Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019 · Sep 2016 – Nov 2019
 
-- Migrated Cobol to Java (parser, AST, code generation) for Target, Walmart and a German insurer: 16M lines, €6M a year saved. Grew the team from 3 to 20.
+- Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Grew the team from 3 to 20.
 
 ### Co-Founder & CTO – CityXcape
 
@@ -86,7 +87,6 @@ CityXcape Inc., San Francisco · Swift, Angular, Django · Feb 2015 – Sep 2016
 
 - **Dump it!:** AI notes with end-to-end encryption (Claude, pgvector, Whisper); 200+ users, 70% weekly retention.
 - **AlwaysSandy:** beach volleyball network, React Native for web, iOS and Android; 170,000+ player profiles.
-- **txflow.fun:** an LLM turns Cardano transaction flows into a DSL spec validated in Rust/WebAssembly.
 - **Drip Dropz:** NFT marketplace (React, TypeScript, Tailwind CSS, Plutus); 10k+ listings.
 - **Berlin Pool:** Cardano stake pool (Terraform, Ansible, Docker); 2,000+ blocks, 99.9% uptime.
 
@@ -97,4 +97,4 @@ CityXcape Inc., San Francisco · Swift, Angular, Django · Feb 2015 – Sep 2016
 
 ---
 
-Last updated: 2026-12-21
+Last updated: 2026-12-29

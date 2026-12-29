@@ -1,7 +1,7 @@
 // Willi Wolff – CV (English). German version: master-cv-de.typ; keep both in step.
 // Aimed at software engineering and solution/technical architect roles, permanent or contract.
 // Rules: no invented metrics; smaller freelance clients by industry, not by name;
-// Target, Walmart, Amazon stay named. In Typst write \~ for a literal tilde. Design A (Dec 2026): one column, short.
+// Target, Talanx, Amazon stay named. In Typst write \~ for a literal tilde. Design A (Dec 2026): one column, short.
 
 #set document(title: "Willi Wolff – CV – Software Engineer & Solution Architect", author: "Willi Wolff", keywords: ("Software Engineer", "Senior Software Engineer", "Staff Engineer", "Solution Architect", "Solutions Architect", "Technical Architect", "Software Architect", "Founder", "CTO", "Full Stack", "Backend", "Distributed Systems", "Event-driven Architecture", "TypeScript", "Java", "Rust", "React", "Node.js", "PostgreSQL", "AWS", "AWS EC2", "Tailwind CSS", "AI", "LLM", "Claude", "MCP", "Berlin", "Remote"))
 #set page(margin: (x: 1.6cm, y: 1.3cm))
@@ -47,7 +47,7 @@
 
 #section("Profile")
 
-Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Walmart to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
+Software engineer and solution architect with 10+ years in production systems, twice a founder. I design distributed, event-driven systems and build them hands-on in TypeScript, Java and Rust, from mainframe migrations for Target and Talanx to CIP-0164, the architecture standard for Cardano's throughput upgrade. I also build LLM systems in production with Claude and MCP.
 
 #section("Skills")
 
@@ -68,6 +68,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 
 #exp("Software Engineer & Architect – Ouroboros Leios", "Oct 2026 – Present", [Input Output Global (IOG) · Contract])[
   #b[Taking the protocol I specified from specification to mainnet implementation.]
+  #b[Built *txflow*, a test framework with its own DSL: specs rerun across node builds to check liveness, fairness and throughput under load. An LLM drafts them, Rust validates them; community testnet runs fed the mainnet release.]
 ]
 
 #exp("Freelance Software Engineer & Architect", "2024 – Present", [Self-employed, Berlin · as Pagebase 2024 – 2026])[
@@ -98,7 +99,7 @@ Software engineer and solution architect with 10+ years in production systems, t
 ]
 
 #exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm · contractor from Feb 2019])[
-  #b[Migrated Cobol to Java (parser, AST, code generation) for Target, Walmart and a German insurer: 16M lines, €6M a year saved. Grew the team from 3 to 20.]
+  #b[Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Grew the team from 3 to 20.]
 ]
 
 #exp("Co-Founder & CTO – CityXcape", "Feb 2015 – Sep 2016", [CityXcape Inc., San Francisco · Swift, Angular, Django])[
@@ -109,7 +110,6 @@ Software engineer and solution architect with 10+ years in production systems, t
 
 #b[*Dump it!:* AI notes with end-to-end encryption (Claude, pgvector, Whisper); 200+ users, 70% weekly retention.]
 #b[*AlwaysSandy:* beach volleyball network, React Native for web, iOS and Android; 170,000+ player profiles.]
-#b[*txflow.fun:* an LLM turns Cardano transaction flows into a DSL spec validated in Rust/WebAssembly.]
 #b[*Drip Dropz:* NFT marketplace (React, TypeScript, Tailwind CSS, Plutus); 10k+ listings.]
 #b[*Berlin Pool:* Cardano stake pool (Terraform, Ansible, Docker); 2,000+ blocks, 99.9% uptime.]
 

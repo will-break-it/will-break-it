@@ -163,8 +163,8 @@
           },
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
-            "minPrice": 75,
-            "maxPrice": 85,
+            "minPrice": 70,
+            "maxPrice": 100,
             "priceCurrency": "EUR",
             "unitCode": "HUR",
             "unitText": "hour"

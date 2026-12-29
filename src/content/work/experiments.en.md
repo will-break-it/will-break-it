@@ -2,11 +2,11 @@
 slug: ai-network-testing
 title: "From a question to a repeatable network test"
 seoTitle: "AI-assisted network testing across releases"
-description: "How I built a test framework at IOG that lets engineers and researchers turn plain language into repeatable network experiments across builds."
-lead: "If two nodes disagree, how long does it take them to converge? I wanted researchers to be able to ask a question like that, run an experiment and repeat it on the next release."
+description: "How I built txflow at IOG: AI turns a plain-language question into a checked, versioned test spec that researchers can read, change and rerun on every build."
+lead: "If two nodes disagree, how long does it take them to converge? I built a framework where a researcher asks a question like that in plain words. AI turns it into a checked, versioned specification they can read and change, and the same test reruns on the next release."
 order: 0
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 brief: ai_automation
 related: [ai, distributed, workshops]
 facts:
@@ -28,7 +28,7 @@ A language model turns a question into a draft specification. Rust code checks t
 
 ## What we measured
 
-We measured how long transactions waited for inclusion, how the network resolved conflicts, how much work it processed and whether some participants consistently waited longer than others. The same test could run against different node versions under comparable load.
+We measured how long transactions waited for inclusion, how the network resolved conflicts, how much work it processed and whether some participants consistently waited longer than others, also under adversarial traffic. The same test could run against different node versions under comparable load.
 
 For example, do transactions from one region wait longer than others as load rises? We could compare runs through relays in Frankfurt, Virginia and Tokyo, then use the same specification to check the next node build.
 

@@ -105,31 +105,27 @@
         </div>
             <div class="project-card" id="p-txflow" data-tags="blockchain,ai,infrastructure">
             <div class="project-logo">
-                <img src="/assets/previews/txflow.webp" alt="txflow: describe a transaction flow, run it on Musashi" class="project-logo-img cover" loading="lazy">
+                <img src="/assets/previews/txflow.webp" alt="txflow: a test spec drawn as a transaction graph" class="project-logo-img cover" loading="lazy">
             </div>
             <div class="project-header">
                 <div class="project-title-row">
                     <h3>
-                        <a href="https://txflow.fun" target="_blank" rel="noopener" class="project-title-link">
-                            <span lang="en">txflow – Transaction Flow Experiments</span><span lang="de">txflow – Experimente mit Transaktionen</span>
-                            <svg class="external-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
+                        <a href="@work/experiments" class="project-title-link">
+                            <span lang="en">txflow – Declarative Network Test Framework</span><span lang="de">txflow – Deklaratives Framework für Netzwerktests</span>
                         </a>
                     </h3>
                 </div>
                 <div class="project-tech">
                     <span class="tech-tag">Rust</span>
+                    <span class="tech-tag">DSL</span>
                     <span class="tech-tag">WebAssembly</span>
                     <span class="tech-tag">Leios</span>
                     <span class="tech-tag">Claude</span>
                 </div>
             </div>
             <p class="project-description">
-                <span lang="en">Describe a Cardano transaction flow in plain words and run it on the Leios Musashi test network. The model writes a declarative spec (chains, double spends, competing chains), the page checks it with the same Rust code compiled to WebAssembly and draws the UTxO graph. A run funds the experiment, signs every transaction, sends each to its relay in Frankfurt, Virginia or Tokyo on schedule, and shows when it reached each mempool and which block it landed in. Specs carry no transaction ids, so an experiment reruns on the next node build.</span>
-                <span lang="de">Eine Cardano-Transaktionsfolge in Alltagssprache beschreiben und im Leios-Testnetz Musashi ausführen. Das Modell schreibt eine deklarative Spezifikation (Ketten, Double Spends, konkurrierende Ketten), die Seite prüft sie mit demselben Rust-Code als WebAssembly und zeichnet den UTxO-Graphen. Ein Lauf finanziert das Experiment, signiert jede Transaktion, schickt sie planmäßig an ihr Relay in Frankfurt, Virginia oder Tokio und zeigt, wann sie welchen Mempool erreicht hat und in welchem Block sie gelandet ist. Specs enthalten keine Transaktions-IDs, also läuft ein Experiment auf dem nächsten Node-Build erneut.</span>
+                <span lang="en">A test framework with its own DSL for reproducible end-to-end network experiments. A spec describes how transactions depend on and conflict with one another and when each relay gets them, never transaction ids, so the same experiment reruns unchanged on the next node build or another network. Runs check liveness under load, fairness, throughput, conflict resolution and inclusion latency, also under adversarial traffic. A language model turns a plain-language question into a spec, the Rust checker validates it, and the spec stays readable. Researchers and the community ran their own experiments on the public test network, and their findings fed the mainnet release. A CLI, a relay bridge and the browser editor at <a href="https://txflow.fun" target="_blank" rel="noopener">txflow.fun</a> are its interfaces.</span>
+                <span lang="de">Ein Testframework mit eigener DSL für reproduzierbare End-to-End-Experimente im Netzwerk. Eine Spezifikation beschreibt, wie Transaktionen voneinander abhängen und sich widersprechen und wann welches Relay sie bekommt, aber keine Transaktions-IDs. Dasselbe Experiment läuft deshalb unverändert auf dem nächsten Node-Build oder in einem anderen Netzwerk. Die Läufe prüfen Liveness unter Last, Fairness, Durchsatz, die Auflösung von Konflikten und die Wartezeit bis zur Aufnahme in einen Block, auch unter feindlichem Verkehr. Ein Sprachmodell übersetzt eine Frage in Alltagssprache in eine Spezifikation, der Rust-Checker prüft sie, und die Spezifikation bleibt lesbar. Forscher und Community haben eigene Experimente im öffentlichen Testnetz gefahren, ihre Ergebnisse flossen in das Mainnet-Release ein. Eine CLI, eine Relay-Bridge und der Editor im Browser unter <a href="https://txflow.fun" target="_blank" rel="noopener">txflow.fun</a> sind ihre Oberflächen.</span>
             </p>
         </div>
             <div class="project-card" id="p-lace-architecture" data-tags="blockchain,architecture,infrastructure">

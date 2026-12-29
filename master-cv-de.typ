@@ -1,7 +1,7 @@
 // Willi Wolff – Lebenslauf (Deutsch). Englische Fassung: master-cv.typ; beide gleich halten.
 // Für Rollen in Softwareentwicklung und Solution-/Technical-Architektur, fest oder freiberuflich.
 // Regeln: keine erfundenen Zahlen; kleinere Freelance-Kunden nach Branche, nicht namentlich;
-// Target, Walmart, Amazon bleiben genannt. In Typst \~ für eine echte Tilde schreiben. Design A (Dez 2026): einspaltig, kurz.
+// Target, Talanx, Amazon bleiben genannt. In Typst \~ für eine echte Tilde schreiben. Design A (Dez 2026): einspaltig, kurz.
 
 #set document(title: "Willi Wolff – Lebenslauf – Software Engineer & Solution Architect", author: "Willi Wolff", keywords: ("Software Engineer", "Softwareentwickler", "Senior Software Engineer", "Solution Architect", "Solutions Architect", "Technical Architect", "Softwarearchitekt", "Gründer", "CTO", "Full Stack", "Backend", "Verteilte Systeme", "Eventgetriebene Architektur", "TypeScript", "Java", "Rust", "React", "Node.js", "PostgreSQL", "AWS", "AWS EC2", "Tailwind CSS", "KI", "LLM", "Claude", "MCP", "Berlin", "Remote"))
 #set page(margin: (x: 1.6cm, y: 1.3cm))
@@ -47,7 +47,7 @@
 
 #section("Profil")
 
-Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Walmart bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.
+Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produktivsystemen, zweimal Gründer. Ich entwerfe verteilte, eventgetriebene Systeme und baue sie selbst in TypeScript, Java und Rust, von Mainframe-Migrationen für Target und Talanx bis zu CIP-0164, dem Architekturstandard für Cardanos Durchsatz-Upgrade. Außerdem baue ich LLM-Systeme in Produktion mit Claude und MCP.
 
 #section("Kenntnisse")
 
@@ -68,6 +68,7 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 
 #exp("Software Engineer & Architekt – Ouroboros Leios", "Okt 2026 – heute", [Input Output Global (IOG) · Auf Vertragsbasis])[
   #b[Bringe das Protokoll, das ich spezifiziert habe, von der Spezifikation zur Mainnet-Implementierung.]
+  #b[*txflow* gebaut, ein Testframework mit eigener DSL: Specs prüfen auf jeder Node-Version Liveness, Fairness und Durchsatz unter Last. Ein LLM entwirft sie, Rust validiert sie; Community-Läufe im Testnet prägten das Mainnet.]
 ]
 
 #exp("Freiberuflicher Software Engineer & Architekt", "2024 – heute", [Selbstständig, Berlin · als Pagebase 2024 – 2026])[
@@ -98,7 +99,7 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 ]
 
 #exp("Software Engineer → Lead Engineer", "Sep 2016 – Nov 2019", [Deloitte Consulting · Austin, TX → Ulm · ab Feb 2019 als Externer])[
-  #b[Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target, Walmart und einen deutschen Versicherer: 16~Mio. Zeilen, 6~Mio.~€ pro Jahr eingespart. Team von 3 auf 20 aufgebaut.]
+  #b[Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16~Mio. Zeilen, 6~Mio.~€ pro Jahr eingespart. Team von 3 auf 20 aufgebaut.]
 ]
 
 #exp("Mitgründer & CTO – CityXcape", "Feb 2015 – Sep 2016", [CityXcape Inc., San Francisco · Swift, Angular, Django])[
@@ -109,7 +110,6 @@ Software Engineer und Solution Architect mit über 10 Jahren Erfahrung mit Produ
 
 #b[*Dump it!:* KI-Notizen mit Ende-zu-Ende-Verschlüsselung (Claude, pgvector, Whisper); 200+ Nutzer, 70~% wöchentliche Retention.]
 #b[*AlwaysSandy:* Beachvolleyball-Netzwerk, React Native für Web, iOS und Android; 170.000+ Spielerprofile.]
-#b[*txflow.fun:* ein LLM macht aus Cardano-Transaktionsabläufen eine DSL-Spezifikation, validiert in Rust/WebAssembly.]
 #b[*Drip Dropz:* NFT-Marktplatz (React, TypeScript, Tailwind CSS, Plutus); 10k+ Angebote.]
 #b[*Berlin Pool:* Cardano-Stake-Pool (Terraform, Ansible, Docker); 2.000+ Blöcke, 99,9~% Uptime.]
 
