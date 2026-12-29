@@ -37,7 +37,7 @@ The model is the easy part. The work is in everything around it.
 1. **Typed outputs.** Every model answer is parsed against a schema. What does not fit is rejected, not guessed.
 2. **Untrusted input stays data.** Text from an email or a PDF is never followed as an instruction.
 3. **A person decides.** The pipeline drafts, a person reviews, and only then is anything saved or sent.
-4. **Measured, not assumed.** A fixed set of real examples shows whether a change made extraction better or worse.
+4. **Measured, not assumed.** Before it goes live, we count how many fields were right and how many a person had to correct.
 
 I start with a rough version on your real documents. That shows where the risks are before the budget is spent.
 
