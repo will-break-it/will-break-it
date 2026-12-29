@@ -37,7 +37,7 @@ Das Modell ist der einfache Teil. Die Arbeit steckt in allem darum herum.
 1. **Typisierte Ausgaben.** Jede Modellantwort wird gegen ein Schema geprüft. Was nicht passt, wird verworfen und nicht geraten.
 2. **Fremde Eingaben bleiben Daten.** Text aus einer E-Mail oder einem PDF wird nie als Anweisung befolgt.
 3. **Ein Mensch entscheidet.** Die Pipeline bereitet vor, ein Mensch prüft, erst dann wird gespeichert oder gesendet.
-4. **Gemessen statt vermutet.** Ein fester Satz echter Beispiele zeigt, ob eine Änderung die Extraktion verbessert oder verschlechtert hat.
+4. **Gemessen statt vermutet.** Bevor das System live geht, zählen wir, wie viele Felder richtig waren und wie viele ein Mensch korrigieren musste.
 
 Ich beginne mit einer ersten Version auf Ihren echten Dokumenten. So zeigen sich die Risiken, bevor das Budget verbraucht ist.
 
