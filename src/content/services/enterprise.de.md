@@ -48,7 +48,7 @@ Ich beginne mit dem System, wie es ist: dem Code, den Daten und den Störungen. 
 
 ## Wo ich das gemacht habe
 
-- **Deloitte, für Talanx.** Als Lead Engineer habe ich die programmatische Migration von 16 Millionen Zeilen Mainframe-Code nach Java geleitet. Sie spart Talanx 6 Millionen EUR Lizenzkosten pro Jahr. Das Team wuchs von 3 auf 20 Engineers.
+- **Deloitte, für Talanx.** Als Lead Engineer habe ich die programmatische Migration von 16 Millionen Zeilen Mainframe-Code nach Java geleitet. Sie spart Talanx 6 Millionen EUR Lizenzkosten pro Jahr. Ich habe bis zu 16 Engineers geführt: eigenes Team plus zwei Dienstleister.
 - **Deloitte, für Pensionsfonds und Sozialversicherung eines US-Bundesstaats und Target.** Mainframe-Migrationen nach Java mit Cobol-Parsing, eigener Laufzeit und End-to-End-Tests, darunter ein zweiter Go-Live.
 - **Lace Wallet, IOG.** Ein jüngeres System, das an seine Grenzen kam. Ich habe den Umbau des Backends von Polling auf Events geleitet: 45 % weniger Latenz und über 60 % geringere Infrastrukturkosten, produktiv zum öffentlichen Start von Lace 1.0.
 

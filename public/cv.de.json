@@ -68,7 +68,7 @@
       "startDate": "2024-11",
       "endDate": "2026-02",
       "highlights": [
-        "8 Forscher und Engineers geleitet; CIP-0164 verfasst, die öffentliche Architekturspezifikation, nach der die Implementierungsteams bauen.",
+        "Bis zu 12 Forscher und Engineers von drei Dienstleistern und unabhängige Experten geleitet; CIP-0164 verfasst, die öffentliche Architekturspezifikation, nach der die Implementierungsteams bauen.",
         "Protokoll mit großen Netzwerksimulationen auf selbst provisionierten AWS-EC2-Instanzen validiert; monatliche öffentliche Demos (je 5k+ Aufrufe)."
       ]
     },
@@ -80,7 +80,7 @@
       "endDate": "2024-11",
       "highlights": [
         "Backend für Lace 1.0 eventgetrieben neu aufgebaut (Spitze ~50k Nutzer): 45 % weniger Latenz, über 60 % geringere Infrastrukturkosten.",
-        "Chain-Indexer auf AWS: 2.000+ Transaktionen/s, Wallet-Sync unter 1 s. 7-köpfiges Team geführt, das Laces erste Einnahmequelle auslieferte."
+        "Chain-Indexer auf AWS: 2.000+ Transaktionen/s, Wallet-Sync unter 1 s. 7-köpfiges Team aus freiberuflichen Engineers und einem Dienstleister geführt, das Laces erste Einnahmequelle auslieferte."
       ]
     },
     {
@@ -111,7 +111,7 @@
       "startDate": "2016-09",
       "endDate": "2019-11",
       "highlights": [
-        "Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16 Mio. Zeilen, 6 Mio. € pro Jahr eingespart. Team von 3 auf 20 aufgebaut."
+        "Cobol nach Java migriert (Parser, AST, Codegenerierung) für Target und Talanx: 16 Mio. Zeilen, 6 Mio. € pro Jahr eingespart. Bis zu 16 Engineers geführt: eigenes Team plus zwei Dienstleister."
       ]
     },
     {
@@ -293,8 +293,8 @@
     {
       "name": "Führung",
       "keywords": [
-        "Tech Lead für Teams von 4 bis 20",
-        "Offshore-Teams",
+        "Tech Lead für Teams von 4 bis 16",
+        "auch mit mehreren Dienstleistern und Offshore-Teams",
         "Workshops",
         "Stakeholder-Management",
         "RFCs",

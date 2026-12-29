@@ -14,7 +14,7 @@ facts:
   client: "Deloitte, for Talanx, a US state pension fund and social security agency, and Target"
   role: "Software Engineer, then Lead Engineer (employee, contractor from February 2019)"
   period: "September 2016 to November 2019"
-  team: "Grew from 3 to 20 engineers, with offshore teams in India"
+  team: "Up to 16 engineers: our own team plus two vendor teams, offshore in India"
   stack: "Java, Cobol, parser and code generation toolchain, runtime emulation"
   result: "16M lines migrated, 6M EUR licence cost saved per year, two production go-lives"
 proof:
@@ -38,7 +38,7 @@ A programmatic migration translates the old code by machine. The translated prog
 
 I joined as a software engineer in Austin, Texas, and worked onsite with Target on mainframe-to-Java migrations: Cobol parsing, the custom runtime and end-to-end tests.
 
-I then moved to Ulm, Germany, and was promoted to lead within 24 months. There I led the migration for Talanx, grew the team from 3 to 20 engineers and coordinated with offshore teams in India.
+I then moved to Ulm, Germany, and was promoted to lead within 24 months. There I led the migration for Talanx, led up to 16 engineers, our own team plus two vendor teams, and coordinated with offshore teams in India.
 
 ## Result
 

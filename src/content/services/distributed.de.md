@@ -34,7 +34,7 @@ Ich schreibe das Design zuerst auf, in einer Form, über die sich streiten läss
 ## Wo ich das gemacht habe
 
 - **Lace Wallet, IOG.** Ich habe die Neuarchitektur vom Polling- zum event-getriebenen Backend geleitet: 45 % weniger Latenz und über 60 % geringere Infrastrukturkosten. Der eigene Chain-Indexer verarbeitet mehr als 2.000 Transaktionen pro Sekunde.
-- **Ouroboros Leios, IOG.** Ich habe Forschung und Entwicklung mit einem achtköpfigen Team geleitet und bin Hauptautor von CIP-0164, der Spezifikation für Cardanos Hochdurchsatz-Protokoll.
+- **Ouroboros Leios, IOG.** Ich habe Forschung und Entwicklung mit bis zu 12 Forschern und Engineers von drei Dienstleistern und unabhängigen Experten geleitet und bin Hauptautor von CIP-0164, der Spezifikation für Cardanos Hochdurchsatz-Protokoll.
 - **Cardano PubSub, IOG.** Ich habe ein vierköpfiges Team durch die formale Verifikation eines Peer-Sampling-Protokolls geführt und den Prototyp gebaut.
 - **Amazon, über IOG.** [Workshops](@service/workshops) für über 100 Entwickler und Führungskräfte zum eUTxO-Modell und Unterstützung beim Deployment-Konzept für Cardano- und Midnight-Nodes.
 - **Mobility Data Lab.** Eine Over-the-Air-Update-Pipeline für vernetzte Fahrzeuge, mit Embedded Rust auf dem Gerät und Rollback.

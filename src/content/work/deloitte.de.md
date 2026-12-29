@@ -14,7 +14,7 @@ facts:
   client: "Deloitte, für Talanx, einen US-Pensionsfonds mit Sozialversicherungsbehörde und Target"
   role: "Software Engineer, dann Lead Engineer (angestellt, ab Februar 2019 als externer Auftragnehmer)"
   period: "September 2016 bis November 2019"
-  team: "Von 3 auf 20 Engineers gewachsen, mit Offshore-Teams in Indien"
+  team: "Bis zu 16 Engineers: eigenes Team plus zwei Dienstleister, offshore in Indien"
   stack: "Java, Cobol, Toolchain aus Parser und Codegenerierung, Laufzeit-Emulation"
   result: "16 Mio. Zeilen migriert, 6 Mio. EUR Lizenzkosten pro Jahr gespart, zwei Go-Lives"
 proof:
@@ -38,7 +38,7 @@ Eine programmatische Migration übersetzt den alten Code maschinell. Das überse
 
 Ich bin als Software Engineer in Austin, Texas, eingestiegen und habe vor Ort bei Target an Mainframe-Migrationen nach Java gearbeitet: Cobol-Parsing, die eigene Laufzeit und End-to-End-Tests.
 
-Danach bin ich nach Ulm gewechselt und wurde innerhalb von 24 Monaten zum Lead befördert. Dort habe ich die Migration für Talanx geleitet, das Team von 3 auf 20 Engineers ausgebaut und mit Offshore-Teams in Indien koordiniert.
+Danach bin ich nach Ulm gewechselt und wurde innerhalb von 24 Monaten zum Lead befördert. Dort habe ich die Migration für Talanx geleitet, bis zu 16 Engineers geführt, eigenes Team plus zwei Dienstleister, und mit Offshore-Teams in Indien koordiniert.
 
 ## Ergebnis
 

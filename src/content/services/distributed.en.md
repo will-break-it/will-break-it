@@ -34,7 +34,7 @@ I write the design down first, in a form others can argue with: a problem statem
 ## Where I have done this
 
 - **Lace wallet, IOG.** I led the re-architecture from a poll-based to an event-driven backend: 45% lower latency and over 60% lower infrastructure cost. The custom chain indexer ingests more than 2,000 transactions per second.
-- **Ouroboros Leios, IOG.** I led research and development with a team of eight and am the principal author of CIP-0164, the specification for Cardano's high-throughput protocol.
+- **Ouroboros Leios, IOG.** I led research and development with up to 12 researchers and engineers from three vendors and independent experts, and am the principal author of CIP-0164, the specification for Cardano's high-throughput protocol.
 - **Cardano PubSub, IOG.** I led a team of four through formal verification of a peer-sampling protocol stack and built the prototype.
 - **Amazon, through IOG.** [Workshops](@service/workshops) for more than 100 engineers and managers on the eUTxO model, and help designing their deployment scheme for Cardano and Midnight nodes.
 - **Mobility Data Lab.** An over-the-air update pipeline for connected vehicles, with embedded Rust on the device and rollback.

@@ -68,7 +68,7 @@
       "startDate": "2024-11",
       "endDate": "2026-02",
       "highlights": [
-        "Led 8 researchers and engineers; authored CIP-0164, the public architecture spec implementation teams build against.",
+        "Led up to 12 researchers and engineers across three vendors and independent experts; authored CIP-0164, the public architecture spec implementation teams build against.",
         "Validated the protocol with large-scale network simulations on AWS EC2 instances I provisioned; monthly public demos (5k+ views each)."
       ]
     },
@@ -80,7 +80,7 @@
       "endDate": "2024-11",
       "highlights": [
         "Moved the backend to an event-driven design for Lace 1.0 (peak ~50k users): 45% lower latency, 60%+ lower infrastructure cost.",
-        "Chain indexer on AWS: 2,000+ transactions/s, wallet sync under 1 s. Led a 7-person team that shipped Lace's first revenue feature."
+        "Chain indexer on AWS: 2,000+ transactions/s, wallet sync under 1 s. Led a 7-person team of freelance engineers and one vendor that shipped Lace's first revenue feature."
       ]
     },
     {
@@ -111,7 +111,7 @@
       "startDate": "2016-09",
       "endDate": "2019-11",
       "highlights": [
-        "Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Grew the team from 3 to 20."
+        "Migrated Cobol to Java (parser, AST, code generation) for Target and Talanx: 16M lines, €6M a year saved. Led up to 16 engineers: our own team plus two vendor teams."
       ]
     },
     {
@@ -293,8 +293,8 @@
     {
       "name": "Leadership",
       "keywords": [
-        "Tech lead for teams of 4 to 20",
-        "offshore teams",
+        "Tech lead for teams of 4 to 16",
+        "including multi-vendor and offshore teams",
         "workshops",
         "stakeholder management",
         "RFCs",
