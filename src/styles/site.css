@@ -1218,8 +1218,9 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 /* The dot sits in the text, so it never wraps onto a line of its own. */
 .lead-now-text .now-pulse { display: inline-block; margin-right: var(--s-2); vertical-align: 0.05em; }
 
-/* Names only, set in the site's own type: no logo files, since most of these
-   companies allow their marks only with written permission. */
+/* Logos in one quiet row, all in the muted text colour: each file is a mask
+   over currentColor, so the row follows the theme and no brand colour shows.
+   The company name stays in aria-label and title. */
 .lead-clients {
     margin-top: clamp(var(--s-7), 1.6rem + 2.6vw, var(--s-8));
     padding-top: var(--s-5);
@@ -1233,20 +1234,36 @@ button.btn[disabled] { opacity: 0.6; cursor: progress; }
 .lead-clients-list {
     list-style: none;
     padding: 0;
-    margin: var(--s-3) 0 0;
+    margin: var(--s-4) 0 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--s-2) var(--s-6);
+    align-items: center;
+    gap: var(--s-5) var(--s-6);
 }
-.lead-clients-list li {
-    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--muted);
-    white-space: nowrap;
+.lead-clients-list li { display: flex; align-items: center; }
+.client-logo {
+    --logo: none;
+    display: block;
+    height: var(--h);
+    aspect-ratio: var(--ratio);
+    background-color: var(--muted);
+    opacity: 0.85;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
 }
-
+/* Heights balance the marks by eye: wide wordmarks smaller, square marks larger. */
+.client-amazon { --logo: url("/assets/logos/amazon.svg"); --ratio: 603 / 182; --h: 26px; }
+.client-deloitte { --logo: url("/assets/logos/deloitte.svg"); --ratio: 892.4 / 170.5; --h: 19px; }
+.client-talanx { --logo: url("/assets/logos/talanx.svg"); --ratio: 446 / 106; --h: 19px; }
+.client-target { --logo: url("/assets/logos/target.svg"); --ratio: 1; --h: 28px; }
+.client-iog { --logo: url("/assets/logos/iog.svg"); --ratio: 214.5 / 31; --h: 22px; }
+.client-cardano-foundation { --logo: url("/assets/logos/cardano-foundation.svg"); --ratio: 180 / 48; --h: 32px; }
+.client-midnight { --logo: url("/assets/logos/midnight.svg"); --ratio: 116 / 26; --h: 25px; }
+@media (min-width: 900px) {
+    .lead-clients-list { flex-wrap: nowrap; justify-content: space-between; }
+    .client-logo { height: calc(var(--h) * 0.9); }
+}
 /* --- home: problems solved ---------------------------------------- */
 /* One row per problem: the question a client arrives with on the left, the
    project that answered it on the right. Flat, under one strong rule. */
