@@ -1,17 +1,13 @@
 {
-  "generated": "2026-12-31T19:54:52Z",
+  "generated": "2027-01-01T07:01:29Z",
   "login": "will-break-it",
   "scope": "public+private",
   "since": "2014-10-08",
   "last12Months": {
-    "total": 20353,
+    "total": 20354,
     "activeWeeks": 52,
     "weeksInWindow": 52,
     "months": [
-      {
-        "month": "2026-01",
-        "total": 481
-      },
       {
         "month": "2026-02",
         "total": 1308
@@ -54,16 +50,20 @@
       },
       {
         "month": "2026-12",
-        "total": 4527
+        "total": 4530
+      },
+      {
+        "month": "2027-01",
+        "total": 0
       }
     ]
   },
   "streakDays": 42,
   "totals": {
-    "contributions": 25714,
+    "contributions": 25717,
     "private": 85,
     "commits": 20023,
-    "pullRequests": 4618,
+    "pullRequests": 4619,
     "reviews": 166,
     "repositories": 49,
     "publicRepositories": 11
@@ -167,11 +167,19 @@
     },
     {
       "year": 2026,
-      "total": 20353,
+      "total": 20356,
       "private": 0,
       "commits": 15058,
-      "prs": 4413,
+      "prs": 4414,
       "reviews": 134
+    },
+    {
+      "year": 2027,
+      "total": 0,
+      "private": 0,
+      "commits": 0,
+      "prs": 0,
+      "reviews": 0
     }
   ],
   "monthly": [
@@ -522,7 +530,7 @@
     },
     {
       "month": "2026-12",
-      "total": 4527,
+      "total": 4530,
       "commits": 3310
     }
   ],
@@ -2149,7 +2157,7 @@
     },
     {
       "date": "2026-12-31",
-      "total": 71,
+      "total": 74,
       "commits": 60
     }
   ],
@@ -2180,7 +2188,7 @@
     }
   ],
   "lastPush": {
-    "at": "2026-12-31T19:46:57Z",
+    "at": "2027-01-01T06:41:39Z",
     "repo": null,
     "url": null,
     "private": true
@@ -2189,7 +2197,7 @@
     {
       "name": "will-break-it",
       "url": "https://github.com/will-break-it/will-break-it",
-      "pushedAt": "2026-12-31T06:34:18Z",
+      "pushedAt": "2026-12-31T19:56:42Z",
       "language": "JavaScript"
     },
     {
